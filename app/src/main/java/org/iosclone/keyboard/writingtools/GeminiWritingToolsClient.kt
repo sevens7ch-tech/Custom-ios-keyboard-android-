@@ -314,6 +314,16 @@ class GeminiWritingToolsClient(private val context: Context) {
             WritingToolsTask.COMPOSE ->
                 "You are Apple Intelligence Writing Tools. Compose a well-written draft based on the following request: $instruction\n\nContext text:\n$text\n\nReturn ONLY the composed text:"
 
+            WritingToolsTask.TRANSLATE -> {
+                val from = instruction.substringBefore('|').ifBlank { "the source language" }
+                val to = instruction.substringAfter('|', "English")
+                "You are a professional translator and a native speaker of $to. Translate the text below from $from into $to. " +
+                    "Write natural, fluent $to with correct grammar: word order, gender, case, verb forms and agreement, " +
+                    "as a native speaker would write it. Keep the meaning, tone and level of formality (for example du/Sie, tu/vous), " +
+                    "names, numbers, emoji, links and line breaks. The text was typed on a phone and may miss capital letters " +
+                    "or punctuation: translate what is meant. Return ONLY the translation, with no notes, quotes or explanations:\n\n$text"
+            }
+
             WritingToolsTask.CUSTOM ->
                 "You are Apple Intelligence Writing Tools. Apply the following change to the text:\nChange instruction: $instruction\n\nOriginal text:\n$text\n\nReturn ONLY the modified text with no preamble or quotes:"
         }
@@ -342,5 +352,6 @@ enum class WritingToolsTask {
     LIST,
     TABLE,
     COMPOSE,
-    CUSTOM
+    CUSTOM,
+    TRANSLATE
 }

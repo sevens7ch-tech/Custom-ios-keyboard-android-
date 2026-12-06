@@ -754,3 +754,6 @@ Muestra la barra de sugerencias de iOS sobre las teclas
 5 palabras
 Sugerencias
 Cuántas palabras muestra la barra de predicción
+Mejor traducción con IA
+Gramática natural: cuando dejas de escribir, tu servicio de IA vuelve a traducir el texto (necesita internet; el texto se envía a ese servicio)
+Configura un servicio de IA (Herramientas de escritura) para traducir con gramática natural; mientras tanto, la traducción se hace en tu teléfono

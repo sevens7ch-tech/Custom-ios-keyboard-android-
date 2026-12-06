@@ -754,5 +754,8 @@
 "4 Words": "4 ord",
 "5 Words": "5 ord",
 "Suggestions": "Förslag",
-"How many words the prediction bar shows": "Hur många ord förslagsfältet visar"
+"How many words the prediction bar shows": "Hur många ord förslagsfältet visar",
+"Better Translation with AI": "Bättre översättning med AI",
+"Natural grammar: once you pause typing, your AI service translates the text again (needs internet; the text is sent to that service)": "Naturlig grammatik: när du pausar skrivandet översätter din AI-tjänst texten igen (kräver internet; texten skickas till den tjänsten)",
+"Set up an AI service (Writing Tools) to translate with natural grammar; until then translation runs on your phone": "Konfigurera en AI-tjänst (Skrivverktyg) för att översätta med naturlig grammatik; tills dess översätter telefonen"
 }

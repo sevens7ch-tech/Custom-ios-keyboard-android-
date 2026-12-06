@@ -754,5 +754,8 @@
 "4 Words": "4 个词",
 "5 Words": "5 个词",
 "Suggestions": "候选词",
-"How many words the prediction bar shows": "候选栏显示的词数"
+"How many words the prediction bar shows": "候选栏显示的词数",
+"Better Translation with AI": "用 AI 获得更好的翻译",
+"Natural grammar: once you pause typing, your AI service translates the text again (needs internet; the text is sent to that service)": "自然的语法：停止输入后，你的 AI 服务会重新翻译文本（需要联网；文本会发送到该服务）",
+"Set up an AI service (Writing Tools) to translate with natural grammar; until then translation runs on your phone": "设置 AI 服务（写作工具）即可用自然的语法翻译；在此之前在手机上翻译"
 }

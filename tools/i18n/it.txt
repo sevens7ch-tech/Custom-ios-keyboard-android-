@@ -754,3 +754,6 @@ Mostra la barra dei suggerimenti iOS sopra i tasti
 5 parole
 Suggerimenti
 Quante parole mostra la barra dei suggerimenti
+Traduzione migliore con l’IA
+Grammatica naturale: quando smetti di scrivere, il tuo servizio di IA traduce di nuovo il testo (serve internet; il testo viene inviato a quel servizio)
+Configura un servizio di IA (Strumenti di scrittura) per tradurre con una grammatica naturale; fino ad allora la traduzione avviene sul telefono

@@ -758,6 +758,9 @@ class DictionaryEngine(private val context: Context) {
         return v >= 3 || (v >= 0 && nounCaps && looksLikeGermanNoun(w))
     }
 
+    /** How [word] is written inside a sentence ("haus" → "Haus" on the German keyboard). */
+    fun writtenForm(word: String) = preferredForm(word.lowercase(), currentLanguage == LanguageLayout.QWERTZ)
+
     /** Tests: how [word] would be written inside a sentence. */
     fun preferredFormForTest(word: String) = preferredForm(word.lowercase(), currentLanguage == LanguageLayout.QWERTZ)
 

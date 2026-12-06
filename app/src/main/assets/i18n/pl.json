@@ -754,5 +754,8 @@
 "4 Words": "4 słowa",
 "5 Words": "5 słów",
 "Suggestions": "Podpowiedzi",
-"How many words the prediction bar shows": "Ile słów pokazuje pasek podpowiedzi"
+"How many words the prediction bar shows": "Ile słów pokazuje pasek podpowiedzi",
+"Better Translation with AI": "Lepsze tłumaczenie z AI",
+"Natural grammar: once you pause typing, your AI service translates the text again (needs internet; the text is sent to that service)": "Naturalna gramatyka: gdy przerwiesz pisanie, Twoja usługa AI przetłumaczy tekst ponownie (wymaga internetu; tekst jest wysyłany do tej usługi)",
+"Set up an AI service (Writing Tools) to translate with natural grammar; until then translation runs on your phone": "Skonfiguruj usługę AI (Narzędzia pisania), aby tłumaczyć z naturalną gramatyką; do tego czasu tłumaczy telefon"
 }

@@ -754,3 +754,6 @@ Show the iOS suggestion strip above the keys
 5 Words
 Suggestions
 How many words the prediction bar shows
+Better Translation with AI
+Natural grammar: once you pause typing, your AI service translates the text again (needs internet; the text is sent to that service)
+Set up an AI service (Writing Tools) to translate with natural grammar; until then translation runs on your phone

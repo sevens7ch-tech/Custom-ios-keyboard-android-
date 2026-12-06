@@ -754,3 +754,6 @@ Visar iOS-förslagsfältet ovanför tangenterna
 5 ord
 Förslag
 Hur många ord förslagsfältet visar
+Bättre översättning med AI
+Naturlig grammatik: när du pausar skrivandet översätter din AI-tjänst texten igen (kräver internet; texten skickas till den tjänsten)
+Konfigurera en AI-tjänst (Skrivverktyg) för att översätta med naturlig grammatik; tills dess översätter telefonen

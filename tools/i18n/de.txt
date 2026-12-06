@@ -754,3 +754,6 @@ Zeigt die iOS-Vorschlagsleiste über den Tasten
 5 Wörter
 Vorschläge
 Wie viele Wörter die Vorschlagsleiste zeigt
+Bessere Übersetzung mit KI
+Natürliche Grammatik: Sobald du beim Tippen pausierst, übersetzt dein KI-Dienst den Text noch einmal (braucht Internet; der Text wird an diesen Dienst gesendet)
+Richte einen KI-Dienst ein (Schreibwerkzeuge), um mit natürlicher Grammatik zu übersetzen; bis dahin übersetzt dein Handy

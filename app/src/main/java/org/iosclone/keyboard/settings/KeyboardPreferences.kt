@@ -109,6 +109,14 @@ class KeyboardPreferences(context: Context) {
         get() = prefs.getBoolean("clipboard_auto_suggest", true)
         set(value) = prefs.edit().putBoolean("clipboard_auto_suggest", value).apply()
 
+    /**
+     * Translate: with an AI service set up, the translation is refined by it once typing
+     * pauses (natural grammar). The text being translated is sent to that service.
+     */
+    var aiTranslate: Boolean
+        get() = prefs.getBoolean("ai_translate", true)
+        set(value) = prefs.edit().putBoolean("ai_translate", value).apply()
+
     var translationEnabled: Boolean
         get() = prefs.getBoolean("translation_enabled", false)
         set(value) = prefs.edit().putBoolean("translation_enabled", value).apply()

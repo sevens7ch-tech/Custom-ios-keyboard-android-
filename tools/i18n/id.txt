@@ -754,3 +754,6 @@ Menampilkan bilah saran iOS di atas tombol
 5 kata
 Saran
 Berapa banyak kata yang ditampilkan bilah prediksi
+Terjemahan lebih baik dengan AI
+Tata bahasa alami: saat kamu berhenti mengetik, layanan AI menerjemahkan teks lagi (perlu internet; teks dikirim ke layanan itu)
+Siapkan layanan AI (Alat Menulis) untuk menerjemahkan dengan tata bahasa alami; sampai saat itu terjemahan berjalan di ponsel

@@ -754,5 +754,8 @@
 "4 Words": "4 слова",
 "5 Words": "5 слів",
 "Suggestions": "Підказки",
-"How many words the prediction bar shows": "Скільки слів показує панель підказок"
+"How many words the prediction bar shows": "Скільки слів показує панель підказок",
+"Better Translation with AI": "Кращий переклад з ШІ",
+"Natural grammar: once you pause typing, your AI service translates the text again (needs internet; the text is sent to that service)": "Природна граматика: коли ви робите паузу, ваш сервіс ШІ перекладає текст ще раз (потрібен інтернет; текст надсилається цьому сервісу)",
+"Set up an AI service (Writing Tools) to translate with natural grammar; until then translation runs on your phone": "Налаштуйте сервіс ШІ (Інструменти письма), щоб перекладати з природною граматикою; доти переклад виконується на телефоні"
 }

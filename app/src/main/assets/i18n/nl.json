@@ -754,5 +754,8 @@
 "4 Words": "4 woorden",
 "5 Words": "5 woorden",
 "Suggestions": "Suggesties",
-"How many words the prediction bar shows": "Hoeveel woorden de voorspellingsbalk toont"
+"How many words the prediction bar shows": "Hoeveel woorden de voorspellingsbalk toont",
+"Better Translation with AI": "Betere vertaling met AI",
+"Natural grammar: once you pause typing, your AI service translates the text again (needs internet; the text is sent to that service)": "Natuurlijke grammatica: zodra je pauzeert met typen, vertaalt je AI-dienst de tekst opnieuw (internet nodig; de tekst wordt naar die dienst gestuurd)",
+"Set up an AI service (Writing Tools) to translate with natural grammar; until then translation runs on your phone": "Stel een AI-dienst in (Schrijfhulpmiddelen) om met natuurlijke grammatica te vertalen; tot die tijd vertaalt je telefoon"
 }

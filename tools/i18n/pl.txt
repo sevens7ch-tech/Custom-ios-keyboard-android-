@@ -754,3 +754,6 @@ Pokazuje pasek podpowiedzi iOS nad klawiszami
 5 słów
 Podpowiedzi
 Ile słów pokazuje pasek podpowiedzi
+Lepsze tłumaczenie z AI
+Naturalna gramatyka: gdy przerwiesz pisanie, Twoja usługa AI przetłumaczy tekst ponownie (wymaga internetu; tekst jest wysyłany do tej usługi)
+Skonfiguruj usługę AI (Narzędzia pisania), aby tłumaczyć z naturalną gramatyką; do tego czasu tłumaczy telefon

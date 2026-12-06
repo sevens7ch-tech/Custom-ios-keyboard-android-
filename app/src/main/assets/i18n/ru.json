@@ -754,5 +754,8 @@
 "4 Words": "4 слова",
 "5 Words": "5 слов",
 "Suggestions": "Подсказки",
-"How many words the prediction bar shows": "Сколько слов показывает панель подсказок"
+"How many words the prediction bar shows": "Сколько слов показывает панель подсказок",
+"Better Translation with AI": "Лучший перевод с ИИ",
+"Natural grammar: once you pause typing, your AI service translates the text again (needs internet; the text is sent to that service)": "Естественная грамматика: когда вы делаете паузу, ваш ИИ-сервис переводит текст заново (нужен интернет; текст отправляется в этот сервис)",
+"Set up an AI service (Writing Tools) to translate with natural grammar; until then translation runs on your phone": "Настройте ИИ-сервис (Инструменты письма), чтобы переводить с естественной грамматикой; до тех пор перевод выполняется на телефоне"
 }

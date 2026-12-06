@@ -754,5 +754,8 @@
 "4 Words": "4 كلمات",
 "5 Words": "5 كلمات",
 "Suggestions": "الاقتراحات",
-"How many words the prediction bar shows": "عدد الكلمات التي يعرضها شريط التوقعات"
+"How many words the prediction bar shows": "عدد الكلمات التي يعرضها شريط التوقعات",
+"Better Translation with AI": "ترجمة أفضل بالذكاء الاصطناعي",
+"Natural grammar: once you pause typing, your AI service translates the text again (needs internet; the text is sent to that service)": "قواعد طبيعية: عندما تتوقف عن الكتابة، تعيد خدمة الذكاء الاصطناعي ترجمة النص (يتطلب الإنترنت؛ يُرسل النص إلى تلك الخدمة)",
+"Set up an AI service (Writing Tools) to translate with natural grammar; until then translation runs on your phone": "أعد خدمة ذكاء اصطناعي (أدوات الكتابة) للترجمة بقواعد طبيعية؛ حتى ذلك الحين تتم الترجمة على هاتفك"
 }

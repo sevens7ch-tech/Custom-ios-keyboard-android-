@@ -256,6 +256,7 @@ private fun IOSSettingsScreenContent(prefs: KeyboardPreferences, onAutoUpdateCha
     var clipboardAutoSuggest by remember { mutableStateOf(prefs.clipboardAutoSuggest) }
 
     var translationEnabled by remember { mutableStateOf(prefs.translationEnabled) }
+    var aiTranslate by remember { mutableStateOf(prefs.aiTranslate) }
     var showDownloads by remember { mutableStateOf(false) }
     var showLayoutEditor by remember { mutableStateOf(false) }
     var shareSummary by remember { mutableStateOf<org.iosclone.keyboard.settings.ShareSetup.Summary?>(null) }
@@ -1452,6 +1453,14 @@ private fun IOSSettingsScreenContent(prefs: KeyboardPreferences, onAutoUpdateCha
                             prefs.translationTargetLang = codes[which]
                         }
                     }
+                )
+                IOSSettingsToggleRow(
+                    title = "Better Translation with AI",
+                    subtitle = if (prefs.aiConfigured) "Natural grammar: once you pause typing, your AI service translates the text again (needs internet; the text is sent to that service)"
+                        else "Set up an AI service (Writing Tools) to translate with natural grammar; until then translation runs on your phone",
+                    checked = aiTranslate,
+                    enabled = translationEnabled,
+                    onCheckedChange = { aiTranslate = it; prefs.aiTranslate = it }
                 )
                 IOSSettingsToggleRow(
                     title = "Translate Button",

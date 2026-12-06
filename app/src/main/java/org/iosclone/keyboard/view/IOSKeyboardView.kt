@@ -408,6 +408,9 @@ class IOSKeyboardView @JvmOverloads constructor(
 
     // ---------------------------------------------------------------- drawing
 
+    /** Settings › Hint Size, read once per frame (not once per key). */
+    private var hintScale = 1f
+
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
         val l = layout ?: return
@@ -417,6 +420,7 @@ class IOSKeyboardView @JvmOverloads constructor(
         // Key Press Animation (Settings): Bounce dips the key and springs it back,
         // Glow lights it up and fades out. iOS (default) draws nothing extra.
         val anim = if (previewMode) "ios" else preferences.keyPressAnimation
+        hintScale = preferences.hintSizePercent / 100f
         val now = android.os.SystemClock.uptimeMillis()
         val cur = if (isTrackpadMode || isGliding) null else pressedKey
         lastDrawnPressed?.let { if (it !== cur) released[it] = now }
@@ -591,7 +595,7 @@ class IOSKeyboardView @JvmOverloads constructor(
                 // Tools Key: a small ⋯ hint that holding 123 opens the Tools bar.
                 if (key.keyType == KeyType.SWITCH_NUMERIC && l.toolsOnSwitchKey) {
                     tagPaint.color = hintColor(t.textSecondary, fg)
-                    tagPaint.textSize = 14f * d * preferences.hintSizePercent / 100f
+                    tagPaint.textSize = 14f * d * hintScale
                     tagPaint.typeface = hintTypeface
                     tagPaint.textAlign = Paint.Align.RIGHT
                     canvas.drawText("⋯", b.right - 7f * d, b.top + 13f * d, tagPaint)
@@ -607,7 +611,7 @@ class IOSKeyboardView @JvmOverloads constructor(
                     // Bigger and darker than before (10 dp condensed grey was hard to read);
                     // capped so it never runs into the letter on short keys.
                     // Settings › Keys & Popups › Hint Size scales it (70–160 %).
-                    val scale = preferences.hintSizePercent / 100f
+                    val scale = hintScale
                     val hs = minOf(12.5f * d * scale, l.rowHeight * 0.28f * maxOf(1f, scale * 0.85f))
                     tagPaint.color = hintColor(t.textSecondary, fg)
                     tagPaint.textSize = hs
