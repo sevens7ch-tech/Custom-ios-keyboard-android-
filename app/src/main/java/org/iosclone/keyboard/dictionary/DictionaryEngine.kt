@@ -946,6 +946,50 @@ class DictionaryEngine(private val context: Context) {
     }
 
     /** Spelling suggestions for a word under the cursor (tap-to-fix callout). */
+    /**
+     * The cursor was put on [word] in the middle of a text: other words that may have been
+     * meant there, best first, judged by the words before ([previousWords]) and after
+     * ([nextWord]) it. A misspelt word gets its fixes; a real word gets the near words that
+     * fit the sentence better ("das" → "dass", "seid" → "seit", "their" → "there"), its
+     * usual capitals ("haus" → "Haus") and its other forms ("gehe" → "gehen", "geht").
+     * [word] itself is never in the list.
+     */
+    fun alternativesInContext(word: String, previousWords: List<String>, nextWord: String?, limit: Int = 5): List<String> {
+        val d = data ?: return emptyList()
+        val lower = word.lowercase()
+        if (lower.length < 2 || lower.any { !(it.isLetter() || it == '\'') }) return emptyList()
+        val tu = autocorrectTuning
+        val known = isKnownWord(lower)
+        val pool = LinkedHashSet<String>()
+        // Near words: one edit for real words (fewer odd ideas), two for typos.
+        (d.lexicon.lookup(lower, maxDistance = if (known || lower.length <= 3) 1 else 2, limit = 40) + learnedLookup(lower))
+            .filter { it.distance > 0 && unigram(d, it.term) > 0 }.forEach { pool += it.term }
+        // Other forms of the same word (same stem, different ending).
+        if (lower.length >= 4) d.lexicon.completions(lower.dropLast(if (lower.length >= 6) 2 else 1), limit = 12, maxScan = 4000)
+            .filter { it.term != lower && kotlin.math.abs(it.term.length - lower.length) <= 3 }.forEach { pool += it.term }
+        CONFUSABLES[lower]?.forEach { if (unigram(d, it) > 0) pool += it }
+        personalFixes[lower]?.let { pool += it }
+        pool.remove(lower)
+        val next = nextWord?.lowercase()?.takeIf { it.isNotEmpty() && it.all { c -> c.isLetter() || c == '\'' } }
+        fun fit(w: String): Double {
+            val here = languageScore(d, w, previousWords, tu)
+            val after = if (next != null) languageScore(d, next, previousWords + w, tu) else 0.0
+            return here + after
+        }
+        val nounCaps = currentLanguage == LanguageLayout.QWERTZ
+        val scored = pool.map { c ->
+            // Fewer changes = more likely meant; the sentence around it decides the rest.
+            c to (fit(c) - 1.0 * SymSpellLexicon.damerauOsa(lower, c, 3))
+        }.sortedByDescending { it.second }
+        val better = scored.map { it.first }
+        val out = ArrayList<String>()
+        // Written with a capital ("haus" → "Haus"): first, it's the likeliest fix.
+        val recased = preferredForm(lower, nounCaps)
+        if (recased != lower && word == lower) out += recased
+        for (w in better) out += applyCasing(preferredForm(w, nounCaps), word)
+        return out.filter { it != word }.distinct().take(limit)
+    }
+
     fun getFuzzySuggestions(word: String, limit: Int = 3): List<String> {
         val lower = word.lowercase().trim()
         val d = data ?: return emptyList()
@@ -1010,6 +1054,16 @@ class DictionaryEngine(private val context: Context) {
             "ung", "ungen", "heit", "heiten", "keit", "keiten", "schaft", "schaften", "tion", "tionen",
             "sion", "sionen", "ität", "itäten", "ismus", "nis", "nisse", "tum", "tümer", "ling", "linge"
         )
+
+        /** Real words that are often swapped for each other (both spelled right). */
+        private val CONFUSABLES: Map<String, List<String>> = listOf(
+            listOf("das", "dass"), listOf("seit", "seid"), listOf("wieder", "wider"), listOf("den", "denn", "dem"),
+            listOf("wen", "wenn", "wem"), listOf("ihn", "ihm"), listOf("viel", "fiel"), listOf("tot", "tod"),
+            listOf("man", "mann"), listOf("war", "wahr"), listOf("lehre", "leere"),
+            listOf("their", "there", "they're"), listOf("your", "you're"), listOf("its", "it's"), listOf("then", "than"),
+            listOf("to", "too"), listOf("were", "where", "we're"), listOf("lose", "loose"), listOf("affect", "effect"),
+            listOf("whose", "who's"), listOf("accept", "except")
+        ).flatMap { g -> g.map { w -> w to g.filter { it != w } } }.toMap()
 
         @Volatile private var sharedInstance: DictionaryEngine? = null
 

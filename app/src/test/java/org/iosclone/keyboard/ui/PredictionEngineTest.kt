@@ -216,4 +216,14 @@ class PredictionEngineTest {
         assertTrue(e.getSuggestions("", listOf("i", "would", "like", "to")).extraCandidates.size == 2)
         assertTrue(e.getSuggestions("th", listOf("i", "think")).extraCandidates.isNotEmpty())
     }
+
+    @Test fun wordInTheMiddleOfATextGetsAlternatives() {
+        val e = engine()
+        // A typo: its fixes.
+        assertTrue(e.alternativesInContext("hause", listOf("i", "like", "this"), "very").take(3).contains("house"))
+        // A real word that doesn't fit the sentence: the one that does comes first-ish.
+        assertTrue(e.alternativesInContext("by", listOf("i", "want", "to"), "a").take(3).contains("buy"))
+        // Never the word itself.
+        assertFalse(e.alternativesInContext("house", listOf("my"), "is").contains("house"))
+    }
 }

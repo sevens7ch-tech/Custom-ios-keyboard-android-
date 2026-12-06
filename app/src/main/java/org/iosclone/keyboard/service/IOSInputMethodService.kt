@@ -831,7 +831,8 @@ class IOSInputMethodService : InputMethodService(), KeyboardActionListener {
         if (keyboardView?.isTrackpadMode == true) return
         noticeAppPaste()
         if (newSelStart == newSelEnd && wordBuffer.isEmpty()) {
-            checkCursorWordForSuggestions()
+            // A jump (tap into the text, cursor keys) rather than the keyboard's own typing.
+            checkCursorWordForSuggestions(jumped = kotlin.math.abs(newSelStart - oldSelStart) > 1 || oldSelStart != oldSelEnd)
             refreshAutoCapitalization()
         } else {
         }
@@ -885,31 +886,40 @@ class IOSInputMethodService : InputMethodService(), KeyboardActionListener {
     private var cursorWordFix: Pair<Int, Int>? = null // (chars before cursor, chars after)
 
     /**
-     * Cursor moved into a misspelled word (or one that was just autocorrected): show
-     * fixes in the prediction bar — tapping one replaces the whole word. No pop-ups.
+     * The cursor was put on a word in the text (tap into the middle of a longer text):
+     * the prediction bar offers other words for it, judged by the words before and after
+     * it: fixes for a typo, and for a real word the near words that fit the sentence
+     * better ("das" → "dass"), its capitals ("haus" → "Haus") and its other forms.
+     * Tapping one replaces the whole word. No pop-ups.
      */
-    private fun checkCursorWordForSuggestions() {
+    private fun checkCursorWordForSuggestions(jumped: Boolean = true) {
         cursorWordFix = null
+        if (!preferences.predictiveTextEnabled) return
         try {
             val ic = currentInputConnection ?: return
-            val textBefore = ic.getTextBeforeCursor(40, 0)?.toString() ?: ""
-            val textAfter = ic.getTextAfterCursor(40, 0)?.toString() ?: ""
+            val textBefore = ic.getTextBeforeCursor(200, 0)?.toString() ?: ""
+            val textAfter = ic.getTextAfterCursor(60, 0)?.toString() ?: ""
             val wordBefore = textBefore.takeLastWhile { it.isLetter() || it == '\'' }
             val wordAfter = textAfter.takeWhile { it.isLetter() || it == '\'' }
             val currentWord = wordBefore + wordAfter
-            if (currentWord.length < 2 || wordAfter.isEmpty() && wordBefore.isEmpty()) return
-            // Only inside a word (not right after it while typing on).
-            if (wordAfter.isEmpty()) return
+            if (currentWord.length < 2) return
+            // Right after a word: only when the cursor was moved there (not while typing on).
+            if (wordAfter.isEmpty() && !jumped) return
             val undoRecord = dictionaryEngine.undoManager.shouldUndoOnDelete(textBefore)
-            if (dictionaryEngine.isKnownWord(currentWord) && undoRecord == null) return
-            val fixes = dictionaryEngine.getFuzzySuggestions(currentWord, limit = 3).toMutableList()
-            undoRecord?.originalTyped?.let { if (it !in fixes) fixes.add(0, it) }
-            if (fixes.isEmpty()) return
+            val previousWords = extractPreviousWords(textBefore.dropLast(wordBefore.length))
+            val nextWord = textAfter.drop(wordAfter.length).let { rest ->
+                if (rest.firstOrNull()?.isWhitespace() == true) rest.trimStart().takeWhile { it.isLetter() || it == '\'' } else null
+            }
             cursorWordFix = wordBefore.length to wordAfter.length
-            showSuggestions(org.iosclone.keyboard.dictionary.AutocorrectResult(
-                centerCandidate = fixes[0], leftCandidate = fixes.getOrNull(1) ?: "", rightCandidate = fixes.getOrNull(2) ?: "",
-                isExactMatch = true, rawTypedWord = ""
-            ))
+            val original = undoRecord?.originalTyped?.takeIf { it != currentWord }
+            suggestAsync {
+                val alts = (listOfNotNull(original) + dictionaryEngine.alternativesInContext(currentWord, previousWords, nextWord, limit = 6))
+                    .filter { it != currentWord }.distinct()
+                org.iosclone.keyboard.dictionary.AutocorrectResult(
+                    centerCandidate = alts.getOrElse(0) { "" }, leftCandidate = alts.getOrElse(1) { "" }, rightCandidate = alts.getOrElse(2) { "" },
+                    isExactMatch = true, rawTypedWord = "", extraCandidates = alts.drop(3)
+                )
+            }
         } catch (e: Exception) {
             Log.e(tag, "checkCursorWordForSuggestions handled safely", e)
         }
@@ -2297,10 +2307,13 @@ class IOSInputMethodService : InputMethodService(), KeyboardActionListener {
         cursorWordFix?.let { (before, after) ->
             // Replace the word the cursor is in.
             cursorWordFix = null
+            val old = (ic.getTextBeforeCursor(before, 0)?.toString().orEmpty() + ic.getTextAfterCursor(after, 0)?.toString().orEmpty())
             ic.beginBatchEdit()
             ic.deleteSurroundingText(before, after)
             ic.commitText(candidate, 1)
             ic.endBatchEdit()
+            // A typo fixed this way is fixed by itself next time.
+            if (old.isNotEmpty() && !dictionaryEngine.isKnownWord(old) && candidate.all { it.isLetter() || it == '\'' }) dictionaryEngine.learnFix(old, candidate)
             dictionaryEngine.onWordCommitted(candidate)
             updateNextWordPredictions()
             return
