@@ -566,6 +566,11 @@ class KeyboardPreferences(context: Context) {
         get() = prefs.getLong("background_stamp", 0L)
         set(value) = prefs.edit().putLong("background_stamp", value).apply()
 
+    /** Size of the small hint characters on the keys, in % of the standard size (70–160). */
+    var hintSizePercent: Int
+        get() = prefs.getInt("hint_size_percent", 100).coerceIn(70, 160)
+        set(value) = prefs.edit().putInt("hint_size_percent", value.coerceIn(70, 160)).apply()
+
     /** Small symbol hints on letter keys, held for that symbol (Gboard style). */
     var symbolHints: Boolean
         get() = prefs.getBoolean("symbol_hints", false)

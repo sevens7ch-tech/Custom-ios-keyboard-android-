@@ -57,21 +57,29 @@ class ToolsAndTranslateTest {
         }
         h.service.onModeChange(KeyboardMode.LOWERCASE); h.settle()
         val l = h.keyboard.layout!!
-        assertTrue(l.micIsTools)
+        assertTrue(l.toolsOnSwitchKey)
+        assertFalse(l.micIsTools)
         val row = rowTypes(h)
         assertFalse("no globe in the row: $row", KeyType.GLOBE in row)
         assertFalse("no emoji in the row: $row", KeyType.EMOJI in row)
-        assertEquals("one ⋮ key", 1, row.count { it == KeyType.DICTATION })
+        assertFalse("no ⋮ / mic key in the row: $row", KeyType.DICTATION in row)
 
-        // Real tap on ⋮: the bar lists every tool.
-        h.tapKey(h.keyOf(KeyType.DICTATION)); h.settle()
+        // A tap on 123 still opens the numbers page; holding it opens the bar instead.
+        h.tapKey(h.keyOf(KeyType.SWITCH_NUMERIC)); h.settle()
+        assertEquals(KeyboardMode.NUMERIC, h.keyboard.layout!!.mode)
+        assertFalse(ToolsBar.lastForTest()?.isShowing == true)
+        h.service.onModeChange(KeyboardMode.LOWERCASE); h.settle()
+
+        // Real hold on 123: the bar lists every tool, and the page stays on letters.
+        h.holdKey(h.keyOf(KeyType.SWITCH_NUMERIC)); h.settle()
+        assertEquals(KeyboardMode.LOWERCASE, h.keyboard.layout!!.mode)
         val bar = ToolsBar.lastForTest()!!
         assertTrue(bar.isShowing)
         assertEquals(listOf("Next Keyboard", "Emoji", "Dictation", "Translate", "Clipboard", "Floating Keyboard", "Keyboard Settings…"), bar.descriptionsForTest())
 
         // Each icon is a real button in the bar: tap them through their views.
         fun tapTool(name: String) {
-            h.tapKey(h.keyOf(KeyType.DICTATION)); h.settle()
+            h.holdKey(h.keyOf(KeyType.SWITCH_NUMERIC)); h.settle()
             val content = ToolsBar.lastForTest()!!.popupForTest()!!.contentView as android.view.ViewGroup
             val v = (0 until content.childCount).map { content.getChildAt(it) }.first { it.contentDescription == name }
             v.performClick(); h.settle()
@@ -97,7 +105,7 @@ class ToolsAndTranslateTest {
             enabledLanguages = listOf(LanguageLayout.QWERTY, LanguageLayout.SPANISH)
         }
         h.service.onModeChange(KeyboardMode.LOWERCASE); h.settle()
-        h.tapKey(h.keyOf(KeyType.DICTATION)); h.settle()
+        h.holdKey(h.keyOf(KeyType.SWITCH_NUMERIC)); h.settle()
         val bar = ToolsBar.lastForTest()!!
         val p = bar.popupForTest()!!
         assertTrue("wider than tall: ${p.width}x${p.height}", p.width > p.height * 3)
@@ -120,7 +128,7 @@ class ToolsAndTranslateTest {
         bar.dragBy(-10_000, 0); inside()
         val moved = bar.positionForTest()
         ToolsBar.dismissAll()
-        h.tapKey(h.keyOf(KeyType.DICTATION)); h.settle()
+        h.holdKey(h.keyOf(KeyType.SWITCH_NUMERIC)); h.settle()
         assertEquals(moved, ToolsBar.lastForTest()!!.positionForTest())
         // A real finger drag on the bar moves it too, and taps still reach the icons.
         val b2 = ToolsBar.lastForTest()!!

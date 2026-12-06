@@ -602,12 +602,12 @@ Smal
 Serif
 Monospace
 Uformel
-Værktøjstast (⋮)
-Én ⋮-tast i stedet for globus, emoji og mikrofon i nederste række. Tryk på den for en lille bjælke med alle værktøjer
-Slå “Taster under tastaturet” fra for at bruge den: én ⋮-tast rummer så globus, emoji, mikrofon og mere
+Værktøjer på 123 (hold)
+Globus, emoji og mikrofon forlader nederste række, så komma og punktum får mere plads. Hold 123 for en lille bjælke med alle værktøjer
+Slå »Taster under tastaturet« fra for at bruge det: hold 123 for at åbne globus, emoji, mikrofon og mere
 Næste tastatur
 Indsæt
-I værktøjstasten ⋮ (“Taster under tastaturet” er slået fra)
+I værktøjslinjen: hold 123 (»Taster under tastaturet« er slået fra)
 Tastatur
 Skrivning
 Sprog
@@ -747,3 +747,4 @@ Tal og symboler på bogstaver
 Ét tryk: hold q–p for 1–0 og de andre bogstaver for symboler som @ # & ( ) ! ?, popups efter 200 ms
 Tal og symboler er nu på bogstavtasterne
 Popup-forsinkelse
+Størrelse på hints

@@ -603,12 +603,12 @@
 "Serif": "Serif",
 "Monospace": "Monospace",
 "Casual": "Lekfull",
-"Tools Key (⋮)": "Verktygstangent (⋮)",
-"One ⋮ key instead of the globe, emoji and mic in the bottom row. Tap it for a small bar with every tool": "En ⋮-tangent i stället för jordglob, emoji och mikrofon i nedersta raden. Tryck på den för ett litet fält med alla verktyg",
-"Turn off Keys Below the Keyboard to use it: one ⋮ key then holds the globe, emoji, mic and more": "Stäng av ”Tangenter under tangentbordet” för att använda den: en ⋮-tangent rymmer då jordglob, emoji, mikrofon och mer",
+"Tools on 123 (Hold)": "Verktyg på 123 (håll)",
+"Globe, emoji and mic leave the bottom row, so comma and period get more room. Hold 123 for a small bar with every tool": "Jordglob, emoji och mikrofon lämnar den nedersta raden så att komma och punkt får mer plats. Håll 123 för ett litet fält med alla verktyg",
+"Turn off Keys Below the Keyboard to use it: holding 123 then opens the globe, emoji, mic and more": "Stäng av ”Tangenter under tangentbordet” för att använda det: håll 123 för att öppna jordglob, emoji, mikrofon och mer",
 "Next Keyboard": "Nästa tangentbord",
 "Paste": "Klistra in",
-"In the ⋮ Tools key (Keys Below the Keyboard is off)": "I verktygstangenten ⋮ (”Tangenter under tangentbordet” är av)",
+"In the Tools bar: hold 123 (Keys Below the Keyboard is off)": "I verktygsfältet: håll 123 (”Tangenter under tangentbordet” är av)",
 "Keyboard": "Tangentbord",
 "Typing": "Skrivande",
 "Languages": "Språk",
@@ -747,5 +747,6 @@
 "Numbers & Symbols on Letters": "Siffror och symboler på bokstäver",
 "One tap: hold q–p for 1–0 and the other letters for symbols like @ # & ( ) ! ?, with popups after 200 ms": "Ett tryck: håll q–p för 1–0 och övriga bokstäver för symboler som @ # & ( ) ! ?, popup efter 200 ms",
 "Numbers and symbols are now on the letter keys": "Siffror och symboler finns nu på bokstavstangenterna",
-"Popup Delay": "Popupfördröjning"
+"Popup Delay": "Popupfördröjning",
+"Hint Size": "Storlek på tips"
 }

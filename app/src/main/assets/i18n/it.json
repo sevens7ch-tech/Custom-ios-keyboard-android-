@@ -603,12 +603,12 @@
 "Serif": "Serif",
 "Monospace": "Monospazio",
 "Casual": "Informale",
-"Tools Key (⋮)": "Tasto Strumenti (⋮)",
-"One ⋮ key instead of the globe, emoji and mic in the bottom row. Tap it for a small bar with every tool": "Un tasto ⋮ al posto di globo, emoji e microfono nella riga in basso. Toccalo per una piccola barra con tutti gli strumenti",
-"Turn off Keys Below the Keyboard to use it: one ⋮ key then holds the globe, emoji, mic and more": "Disattiva «Tasti sotto la tastiera» per usarlo: un tasto ⋮ raccoglie globo, emoji, microfono e altro",
+"Tools on 123 (Hold)": "Strumenti su 123 (tieni premuto)",
+"Globe, emoji and mic leave the bottom row, so comma and period get more room. Hold 123 for a small bar with every tool": "Globo, emoji e microfono escono dalla riga in basso, così virgola e punto hanno più spazio. Tieni premuto 123 per una piccola barra con tutti gli strumenti",
+"Turn off Keys Below the Keyboard to use it: holding 123 then opens the globe, emoji, mic and more": "Disattiva «Tasti sotto la tastiera» per usarlo: tenendo premuto 123 si aprono globo, emoji, microfono e altro",
 "Next Keyboard": "Tastiera successiva",
 "Paste": "Incolla",
-"In the ⋮ Tools key (Keys Below the Keyboard is off)": "Nel tasto Strumenti ⋮ («Tasti sotto la tastiera» è disattivato)",
+"In the Tools bar: hold 123 (Keys Below the Keyboard is off)": "Nella barra Strumenti: tieni premuto 123 («Tasti sotto la tastiera» è disattivato)",
 "Keyboard": "Tastiera",
 "Typing": "Scrittura",
 "Languages": "Lingue",
@@ -747,5 +747,6 @@
 "Numbers & Symbols on Letters": "Numeri e simboli sulle lettere",
 "One tap: hold q–p for 1–0 and the other letters for symbols like @ # & ( ) ! ?, with popups after 200 ms": "Un tocco: tieni premuto q–p per 1–0 e le altre lettere per simboli come @ # & ( ) ! ?, popup dopo 200 ms",
 "Numbers and symbols are now on the letter keys": "Numeri e simboli ora sono sui tasti delle lettere",
-"Popup Delay": "Ritardo dei popup"
+"Popup Delay": "Ritardo dei popup",
+"Hint Size": "Dimensione dei suggerimenti"
 }

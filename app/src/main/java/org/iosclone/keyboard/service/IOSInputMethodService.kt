@@ -1197,9 +1197,10 @@ class IOSInputMethodService : InputMethodService(), KeyboardActionListener {
             showNumberRow = preferences.showNumberRow,
             showPeriodKey = preferences.showPeriodKey,
             showCommaKey = preferences.showCommaKey,
-            // Tools Key: one ⋮ key (in the mic's place) instead of globe, emoji and mic in the row.
+            // Tools Key: globe, emoji and mic leave the row; holding 123 opens them in the Tools bar
+            // (the row keeps only 123, "," / ".", space and return, so the punctuation keys get room).
             emojiInRow = !tools && (shortLand || emojiInRowPref || !preferences.keysBelowKeyboard),
-            dictationInRow = tools || (shortLand || !preferences.keysBelowKeyboard) && micSlotShown(),
+            dictationInRow = !tools && (shortLand || !preferences.keysBelowKeyboard) && micSlotShown(),
             // 2+ keyboards with the emoji key under the keys: the globe moves next to 123.
             globeInRow = !tools && multi && !shortLand && (!preferences.keysBelowKeyboard || !emojiInRowPref),
             numberHints = preferences.longPressNumbers,
@@ -1226,7 +1227,8 @@ class IOSInputMethodService : InputMethodService(), KeyboardActionListener {
             }
             barShowsMic = micSlotShown() && preferences.keysBelowKeyboard
             micIsTranslate = !tools && translateKeyOn()
-            micIsTools = tools
+            micIsTools = false
+            toolsOnSwitchKey = tools
             barShowsLayoutMenu = wide
             // Nothing left in the bar under the keys (emoji key moved in, mic hidden): collapse it.
             if (!shortLand && barLeftKey == null && !barShowsMic && !wide) barHeightDp = 14f * preferences.spaceBelowPercent / 100f
@@ -1831,6 +1833,11 @@ class IOSInputMethodService : InputMethodService(), KeyboardActionListener {
     override fun accentIndexAt(screenX: Float): Int? = suggestionStripView?.accentIndexAtScreenX(screenX)
 
     /** Globe / emoji held: the iOS keyboard menu (SS: Keyboard Settings…, languages, Emoji…). */
+    /** "123" held on the letters page: the Tools bar. */
+    override fun onToolsLongPress() {
+        showToolsBar(null)
+    }
+
     override fun onGlobeLongPress(anchor: RectF) {
         val kv = keyboardView ?: return
         openMenu?.dismiss()

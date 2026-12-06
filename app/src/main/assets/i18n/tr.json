@@ -603,12 +603,12 @@
 "Serif": "Serif",
 "Monospace": "Eş aralıklı",
 "Casual": "Gündelik",
-"Tools Key (⋮)": "Araçlar Tuşu (⋮)",
-"One ⋮ key instead of the globe, emoji and mic in the bottom row. Tap it for a small bar with every tool": "Alt sırada küre, emoji ve mikrofon yerine tek bir ⋮ tuşu. Tüm araçların olduğu küçük bir çubuk için dokunun",
-"Turn off Keys Below the Keyboard to use it: one ⋮ key then holds the globe, emoji, mic and more": "Kullanmak için “Klavyenin Altındaki Tuşlar”ı kapatın: tek bir ⋮ tuşu küreyi, emojiyi, mikrofonu ve fazlasını toplar",
+"Tools on 123 (Hold)": "Araçlar 123'te (basılı tut)",
+"Globe, emoji and mic leave the bottom row, so comma and period get more room. Hold 123 for a small bar with every tool": "Küre, emoji ve mikrofon alt satırdan çıkar, böylece virgül ve nokta daha fazla yer kazanır. Tüm araçların olduğu küçük çubuk için 123'e basılı tutun",
+"Turn off Keys Below the Keyboard to use it: holding 123 then opens the globe, emoji, mic and more": "Kullanmak için \"Klavyenin Altındaki Tuşlar\"ı kapatın: 123'e basılı tutmak küre, emoji, mikrofon ve daha fazlasını açar",
 "Next Keyboard": "Sonraki Klavye",
 "Paste": "Yapıştır",
-"In the ⋮ Tools key (Keys Below the Keyboard is off)": "⋮ Araçlar tuşunda (“Klavyenin Altındaki Tuşlar” kapalı)",
+"In the Tools bar: hold 123 (Keys Below the Keyboard is off)": "Araç çubuğunda: 123'e basılı tutun (\"Klavyenin Altındaki Tuşlar\" kapalı)",
 "Keyboard": "Klavye",
 "Typing": "Yazma",
 "Languages": "Diller",
@@ -747,5 +747,6 @@
 "Numbers & Symbols on Letters": "Harflerde sayılar ve semboller",
 "One tap: hold q–p for 1–0 and the other letters for symbols like @ # & ( ) ! ?, with popups after 200 ms": "Tek dokunuş: 1–0 için q–p'yi, @ # & ( ) ! ? gibi semboller için diğer harfleri basılı tutun, açılır pencereler 200 ms'de",
 "Numbers and symbols are now on the letter keys": "Sayılar ve semboller artık harf tuşlarında",
-"Popup Delay": "Açılır pencere gecikmesi"
+"Popup Delay": "Açılır pencere gecikmesi",
+"Hint Size": "İpucu boyutu"
 }

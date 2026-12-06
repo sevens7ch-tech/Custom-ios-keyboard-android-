@@ -1310,9 +1310,9 @@ private fun IOSSettingsScreenContent(prefs: KeyboardPreferences, onAutoUpdateCha
                     onCheckedChange = { keysBelow = it; prefs.keysBelowKeyboard = it }
                 )
                 IOSSettingsToggleRow(
-                    title = "Tools Key (⋮)",
-                    subtitle = if (!keysBelow) "One ⋮ key instead of the globe, emoji and mic in the bottom row. Tap it for a small bar with every tool"
-                        else "Turn off Keys Below the Keyboard to use it: one ⋮ key then holds the globe, emoji, mic and more",
+                    title = "Tools on 123 (Hold)",
+                    subtitle = if (!keysBelow) "Globe, emoji and mic leave the bottom row, so comma and period get more room. Hold 123 for a small bar with every tool"
+                        else "Turn off Keys Below the Keyboard to use it: holding 123 then opens the globe, emoji, mic and more",
                     enabled = !keysBelow,
                     checked = toolsKey,
                     onCheckedChange = { toolsKey = it; prefs.toolsKey = it }
@@ -1326,7 +1326,7 @@ private fun IOSSettingsScreenContent(prefs: KeyboardPreferences, onAutoUpdateCha
                 IOSSettingsToggleRow(
                     title = "Emoji Key in Keyboard",
                     subtitle = if (keysBelow) "Next to 123 in the bottom row instead of below the keys"
-                        else if (toolsKey) "In the ⋮ Tools key (Keys Below the Keyboard is off)"
+                        else if (toolsKey) "In the Tools bar: hold 123 (Keys Below the Keyboard is off)"
                         else "Already in the bottom row (Keys Below the Keyboard is off)",
                     enabled = keysBelow,
                     checked = emojiKeyInRow || !keysBelow,

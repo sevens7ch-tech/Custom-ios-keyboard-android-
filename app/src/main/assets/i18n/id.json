@@ -603,12 +603,12 @@
 "Serif": "Serif",
 "Monospace": "Monospace",
 "Casual": "Santai",
-"Tools Key (⋮)": "Tombol Alat (⋮)",
-"One ⋮ key instead of the globe, emoji and mic in the bottom row. Tap it for a small bar with every tool": "Satu tombol ⋮ sebagai ganti globe, emoji, dan mikrofon di baris bawah. Ketuk untuk bilah kecil berisi semua alat",
-"Turn off Keys Below the Keyboard to use it: one ⋮ key then holds the globe, emoji, mic and more": "Matikan Tombol di Bawah Keyboard untuk memakainya: satu tombol ⋮ lalu memuat globe, emoji, mikrofon, dan lainnya",
+"Tools on 123 (Hold)": "Alat di 123 (tahan)",
+"Globe, emoji and mic leave the bottom row, so comma and period get more room. Hold 123 for a small bar with every tool": "Globe, emoji, dan mikrofon keluar dari baris bawah, jadi koma dan titik mendapat lebih banyak ruang. Tahan 123 untuk bilah kecil berisi semua alat",
+"Turn off Keys Below the Keyboard to use it: holding 123 then opens the globe, emoji, mic and more": "Matikan Tombol di Bawah Keyboard untuk memakainya: menahan 123 lalu membuka globe, emoji, mikrofon, dan lainnya",
 "Next Keyboard": "Keyboard Berikutnya",
 "Paste": "Tempel",
-"In the ⋮ Tools key (Keys Below the Keyboard is off)": "Di Tombol Alat ⋮ (Tombol di Bawah Keyboard nonaktif)",
+"In the Tools bar: hold 123 (Keys Below the Keyboard is off)": "Di bilah Alat: tahan 123 (Tombol di Bawah Keyboard nonaktif)",
 "Keyboard": "Keyboard",
 "Typing": "Mengetik",
 "Languages": "Bahasa",
@@ -747,5 +747,6 @@
 "Numbers & Symbols on Letters": "Angka & Simbol di Huruf",
 "One tap: hold q–p for 1–0 and the other letters for symbols like @ # & ( ) ! ?, with popups after 200 ms": "Sekali ketuk: tahan q–p untuk 1–0 dan huruf lain untuk simbol seperti @ # & ( ) ! ?, popup setelah 200 md",
 "Numbers and symbols are now on the letter keys": "Angka dan simbol kini ada di tombol huruf",
-"Popup Delay": "Jeda Popup"
+"Popup Delay": "Jeda Popup",
+"Hint Size": "Ukuran petunjuk"
 }

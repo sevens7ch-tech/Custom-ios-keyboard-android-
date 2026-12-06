@@ -183,6 +183,10 @@ object KeyboardLayoutFactory {
     const val FIELD_EMAIL = 2
     /** What "." offers when held in link and email fields (like iOS's .com key). */
     val WEB_ENDINGS = listOf(".", ".com", ".org", ".net", ".edu", ".io", ".co")
+    /** Hold "." beside the space bar: sentence punctuation without switching to 123. */
+    val PERIOD_POPUP = listOf(".", "?", "!", "…", ":", ";")
+    /** Hold "," beside the space bar. */
+    val COMMA_POPUP = listOf(",", "'", "\"", "-", ";", ":")
     /** Symbol hints for the three letter rows (Gboard style). */
     private val SYMBOL_HINT_ROWS = listOf("%^~|[]<>{}", "@#&*-+=()", "_$\"';:!?")
 
@@ -249,13 +253,13 @@ object KeyboardLayoutFactory {
         if (spec.globe) row.add(KeyDefinition(code = -6, label = "🌐", keyType = KeyType.GLOBE, weight = 1.2f))
         if (spec.emoji) row.add(KeyDefinition(code = -7, label = "🙂", keyType = KeyType.EMOJI, weight = 1.2f))
         if (spec.dictation) row.add(KeyDefinition(code = -11, label = "🎙", keyType = KeyType.DICTATION, weight = 1.2f))
-        if (spec.comma && spec.web == FIELD_TEXT) row.add(KeyDefinition(code = 44, label = ",", keyType = KeyType.CHARACTER, weight = 1.0f))
+        if (spec.comma && spec.web == FIELD_TEXT) row.add(KeyDefinition(code = 44, label = ",", keyType = KeyType.CHARACTER, weight = 1.0f, accents = COMMA_POPUP))
         row.add(KeyDefinition(code = 32, label = "space", keyType = KeyType.SPACE, weight = if (spec.web != FIELD_TEXT) 3.6f else 5.0f))
         if (spec.split) row.add(KeyDefinition(code = 32, label = "space", keyType = KeyType.SPACE, weight = 3.0f))
         // Link fields get "/" and ".", email fields "@" and "." next to the space bar (iOS).
         if (spec.web == FIELD_URL) row.add(KeyDefinition(code = '/'.code, label = "/", keyType = KeyType.CHARACTER, weight = 1.0f, accents = listOf("/", "\\", ":")))
         if (spec.web == FIELD_EMAIL) row.add(KeyDefinition(code = '@'.code, label = "@", keyType = KeyType.CHARACTER, weight = 1.0f))
-        if (spec.period || spec.web != FIELD_TEXT) row.add(KeyDefinition(code = 46, label = ".", keyType = KeyType.CHARACTER, weight = 1.0f))
+        if (spec.period || spec.web != FIELD_TEXT) row.add(KeyDefinition(code = 46, label = ".", keyType = KeyType.CHARACTER, weight = 1.0f, accents = PERIOD_POPUP))
         row.add(KeyDefinition(code = -4, label = "↵", keyType = KeyType.RETURN, weight = 2.45f))
         return row
     }

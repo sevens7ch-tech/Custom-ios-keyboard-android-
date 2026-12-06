@@ -214,6 +214,22 @@ class IOSKeyboardView @JvmOverloads constructor(
     private val shadowRect = RectF()
     private val tmpRect = RectF()
     private val tagTypeface = Typeface.create("sans-serif-condensed", Typeface.NORMAL)
+    /** Small characters on the keys (long-press hints): a heavier face so they stay readable. */
+    private val hintTypeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+
+    /**
+     * Hint colour: the theme's hint colour pulled halfway towards the key label colour.
+     * The plain hint grey (#8A8A8E on white keys) was too faint to read at a glance.
+     */
+    private fun hintColor(secondary: Int, fg: Int): Int {
+        fun mix(a: Int, b: Int) = (a + (b - a) * 0.5f).toInt()
+        return Color.argb(
+            maxOf(Color.alpha(secondary), 0xE0),
+            mix(Color.red(secondary), Color.red(fg)),
+            mix(Color.green(secondary), Color.green(fg)),
+            mix(Color.blue(secondary), Color.blue(fg))
+        )
+    }
 
     // Caches
     private val iconCache = HashMap<String, Drawable>()
@@ -564,14 +580,23 @@ class IOSKeyboardView @JvmOverloads constructor(
                 }
                 val tag = l.spaceTag
                 if (!tag.isNullOrEmpty() && key === l.rows.last().firstOrNull { it.keyType == KeyType.SPACE }) {
-                    tagPaint.color = t.textSecondary
-                    tagPaint.textSize = 9.5f * d
-                    tagPaint.typeface = tagTypeface
+                    tagPaint.color = hintColor(t.textSecondary, fg)
+                    tagPaint.textSize = 11f * d
+                    tagPaint.typeface = hintTypeface
                     canvas.drawText(tag, b.right - 8f * d, b.bottom - 6f * d, tagPaint)
                 }
             }
-            KeyType.SWITCH_NUMERIC, KeyType.SWITCH_ALPHA, KeyType.SWITCH_SYMBOL ->
+            KeyType.SWITCH_NUMERIC, KeyType.SWITCH_ALPHA, KeyType.SWITCH_SYMBOL -> {
                 drawLabel(canvas, key.label, b, fg, (l.rowHeight * 0.39f).coerceAtMost(18f * d))
+                // Tools Key: a small ⋯ hint that holding 123 opens the Tools bar.
+                if (key.keyType == KeyType.SWITCH_NUMERIC && l.toolsOnSwitchKey) {
+                    tagPaint.color = hintColor(t.textSecondary, fg)
+                    tagPaint.textSize = 14f * d * preferences.hintSizePercent / 100f
+                    tagPaint.typeface = hintTypeface
+                    tagPaint.textAlign = Paint.Align.RIGHT
+                    canvas.drawText("⋯", b.right - 5f * d, b.top + 12f * d, tagPaint)
+                }
+            }
             else -> {
                 val size = if (key.label.length > 1) l.rowHeight * 0.4f else (l.rowHeight * 0.54f).coerceAtMost(25f * d)
                 // Lowercase letters sit a touch high on iOS (optical centring on x-height).
@@ -579,11 +604,16 @@ class IOSKeyboardView @JvmOverloads constructor(
                 drawLabel(canvas, key.label, b, fg, size, lift)
                 // Long-press number hint (Settings › Long-Press for Numbers).
                 key.secondaryLabel?.let { hint ->
-                    tagPaint.color = t.textSecondary
-                    tagPaint.textSize = 10f * d
-                    tagPaint.typeface = tagTypeface
+                    // Bigger and darker than before (10 dp condensed grey was hard to read);
+                    // capped so it never runs into the letter on short keys.
+                    // Settings › Keys & Popups › Hint Size scales it (70–160 %).
+                    val scale = preferences.hintSizePercent / 100f
+                    val hs = minOf(12.5f * d * scale, l.rowHeight * 0.28f * maxOf(1f, scale * 0.85f))
+                    tagPaint.color = hintColor(t.textSecondary, fg)
+                    tagPaint.textSize = hs
+                    tagPaint.typeface = hintTypeface
                     tagPaint.textAlign = Paint.Align.RIGHT
-                    canvas.drawText(hint, b.right - 4f * d, b.top + 12f * d, tagPaint)
+                    canvas.drawText(hint, b.right - 3.5f * d, b.top + 3f * d + hs * 0.8f, tagPaint)
                 }
             }
         }
@@ -715,6 +745,15 @@ class IOSKeyboardView @JvmOverloads constructor(
                 longPressHaptic()
                 actionListener?.onTrackpadStateChanged(true)
                 invalidate()
+            }
+            // Hold "123" on the letters page: the Tools bar (globe, emoji, mic, clipboard…).
+            key.keyType == KeyType.SWITCH_NUMERIC && !previewMode &&
+                (l.mode == KeyboardMode.LOWERCASE || l.mode == KeyboardMode.UPPERCASE || l.mode == KeyboardMode.CAPS_LOCK) -> {
+                longPressHaptic()
+                popupOverlay?.hideMagnifier()
+                pressedKey = null
+                invalidate()
+                actionListener?.onToolsLongPress()
             }
             key.keyType == KeyType.GLOBE || key.keyType == KeyType.EMOJI -> {
                 longPressHaptic()

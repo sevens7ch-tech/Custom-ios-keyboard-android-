@@ -603,12 +603,12 @@
 "Serif": "مذيل",
 "Monospace": "ثابت العرض",
 "Casual": "غير رسمي",
-"Tools Key (⋮)": "مفتاح الأدوات (⋮)",
-"One ⋮ key instead of the globe, emoji and mic in the bottom row. Tap it for a small bar with every tool": "مفتاح ⋮ واحد بدلاً من الكرة الأرضية والإيموجي والميكروفون في الصف السفلي. اضغط عليه لشريط صغير فيه كل الأدوات",
-"Turn off Keys Below the Keyboard to use it: one ⋮ key then holds the globe, emoji, mic and more": "أوقف «المفاتيح أسفل لوحة المفاتيح» لاستخدامه: يجمع مفتاح ⋮ واحد الكرة الأرضية والإيموجي والميكروفون والمزيد",
+"Tools on 123 (Hold)": "الأدوات على 123 (اضغط مطولاً)",
+"Globe, emoji and mic leave the bottom row, so comma and period get more room. Hold 123 for a small bar with every tool": "تخرج الكرة الأرضية والإيموجي والميكروفون من الصف السفلي، فتحصل الفاصلة والنقطة على مساحة أكبر. اضغط مطولاً على 123 لشريط صغير بكل الأدوات",
+"Turn off Keys Below the Keyboard to use it: holding 123 then opens the globe, emoji, mic and more": "أوقف «المفاتيح أسفل لوحة المفاتيح» لاستخدامه: الضغط المطوّل على 123 يفتح الكرة الأرضية والإيموجي والميكروفون والمزيد",
 "Next Keyboard": "لوحة المفاتيح التالية",
 "Paste": "لصق",
-"In the ⋮ Tools key (Keys Below the Keyboard is off)": "في مفتاح الأدوات ⋮ (خيار «المفاتيح أسفل لوحة المفاتيح» متوقف)",
+"In the Tools bar: hold 123 (Keys Below the Keyboard is off)": "في شريط الأدوات: اضغط مطولاً على 123 («المفاتيح أسفل لوحة المفاتيح» متوقفة)",
 "Keyboard": "لوحة المفاتيح",
 "Typing": "الكتابة",
 "Languages": "اللغات",
@@ -747,5 +747,6 @@
 "Numbers & Symbols on Letters": "الأرقام والرموز على الحروف",
 "One tap: hold q–p for 1–0 and the other letters for symbols like @ # & ( ) ! ?, with popups after 200 ms": "بلمسة واحدة: اضغط مطولًا على q–p لـ 1–0 وعلى الحروف الأخرى لرموز مثل @ # & ( ) ! ?، مع نوافذ منبثقة بعد 200 مللي ثانية",
 "Numbers and symbols are now on the letter keys": "أصبحت الأرقام والرموز على مفاتيح الحروف",
-"Popup Delay": "تأخير النوافذ المنبثقة"
+"Popup Delay": "تأخير النوافذ المنبثقة",
+"Hint Size": "حجم التلميحات"
 }

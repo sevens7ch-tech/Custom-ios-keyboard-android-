@@ -602,12 +602,12 @@ Schmal
 Serif
 Monospace
 Locker
-Werkzeugtaste (⋮)
-Eine ⋮-Taste statt Globus, Emoji und Mikrofon in der unteren Reihe. Tippe darauf für eine kleine Leiste mit allen Werkzeugen
-Schalte „Tasten unter der Tastatur“ aus, um sie zu nutzen: Eine ⋮-Taste enthält dann Globus, Emoji, Mikrofon und mehr
+Werkzeuge auf 123 (halten)
+Globus, Emoji und Mikrofon verlassen die untere Reihe, damit Komma und Punkt mehr Platz bekommen. Halte 123 für eine kleine Leiste mit allen Werkzeugen
+Schalte „Tasten unter der Tastatur“ aus, um es zu nutzen: Langes Drücken auf 123 öffnet dann Globus, Emoji, Mikrofon und mehr
 Nächste Tastatur
 Einfügen
-In der ⋮-Werkzeugtaste („Tasten unter der Tastatur“ ist aus)
+In der Werkzeugleiste: 123 halten („Tasten unter der Tastatur“ ist aus)
 Tastatur
 Tippen
 Sprachen
@@ -747,3 +747,4 @@ Zahlen & Symbole auf Buchstaben
 Ein Tipp: halte q–p für 1–0 und die anderen Buchstaben für Symbole wie @ # & ( ) ! ?, Popups nach 200 ms
 Zahlen und Symbole sind jetzt auf den Buchstabentasten
 Popup-Verzögerung
+Größe der Hinweiszeichen

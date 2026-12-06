@@ -603,12 +603,12 @@
 "Serif": "มีเชิง",
 "Monospace": "ความกว้างเท่ากัน",
 "Casual": "ลำลอง",
-"Tools Key (⋮)": "ปุ่มเครื่องมือ (⋮)",
-"One ⋮ key instead of the globe, emoji and mic in the bottom row. Tap it for a small bar with every tool": "ปุ่ม ⋮ ปุ่มเดียวแทนลูกโลก อีโมจิ และไมค์ในแถวล่าง แตะเพื่อเปิดแถบเล็กที่มีเครื่องมือทั้งหมด",
-"Turn off Keys Below the Keyboard to use it: one ⋮ key then holds the globe, emoji, mic and more": "ปิด “ปุ่มใต้แป้นพิมพ์” เพื่อใช้งาน: ปุ่ม ⋮ ปุ่มเดียวจะรวมลูกโลก อีโมจิ ไมค์ และอื่นๆ",
+"Tools on 123 (Hold)": "เครื่องมือบน 123 (กดค้าง)",
+"Globe, emoji and mic leave the bottom row, so comma and period get more room. Hold 123 for a small bar with every tool": "ลูกโลก อีโมจิ และไมค์ออกจากแถวล่าง ทำให้จุลภาคและจุดมีพื้นที่มากขึ้น กด 123 ค้างไว้เพื่อเปิดแถบเล็กที่มีเครื่องมือทั้งหมด",
+"Turn off Keys Below the Keyboard to use it: holding 123 then opens the globe, emoji, mic and more": "ปิด \"ปุ่มใต้แป้นพิมพ์\" เพื่อใช้งาน: กด 123 ค้างไว้จะเปิดลูกโลก อีโมจิ ไมค์ และอื่นๆ",
 "Next Keyboard": "แป้นพิมพ์ถัดไป",
 "Paste": "วาง",
-"In the ⋮ Tools key (Keys Below the Keyboard is off)": "อยู่ในปุ่มเครื่องมือ ⋮ (“ปุ่มใต้แป้นพิมพ์” ปิดอยู่)",
+"In the Tools bar: hold 123 (Keys Below the Keyboard is off)": "ในแถบเครื่องมือ: กด 123 ค้างไว้ (\"ปุ่มใต้แป้นพิมพ์\" ปิดอยู่)",
 "Keyboard": "แป้นพิมพ์",
 "Typing": "การพิมพ์",
 "Languages": "ภาษา",
@@ -747,5 +747,6 @@
 "Numbers & Symbols on Letters": "ตัวเลขและสัญลักษณ์บนตัวอักษร",
 "One tap: hold q–p for 1–0 and the other letters for symbols like @ # & ( ) ! ?, with popups after 200 ms": "แตะครั้งเดียว: แตะค้าง q–p เพื่อ 1–0 และตัวอักษรอื่นเพื่อสัญลักษณ์อย่าง @ # & ( ) ! ? ป๊อปอัปขึ้นใน 200 มิลลิวินาที",
 "Numbers and symbols are now on the letter keys": "ตัวเลขและสัญลักษณ์อยู่บนปุ่มตัวอักษรแล้ว",
-"Popup Delay": "ความหน่วงป๊อปอัป"
+"Popup Delay": "ความหน่วงป๊อปอัป",
+"Hint Size": "ขนาดตัวบอกใบ้"
 }

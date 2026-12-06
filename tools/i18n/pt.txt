@@ -602,12 +602,12 @@ Condensado
 Serif
 Monoespaçado
 Informal
-Tecla de ferramentas (⋮)
-Uma tecla ⋮ em vez do globo, emoji e microfone na fila de baixo. Toque nela para ver uma pequena barra com todas as ferramentas
-Desative «Teclas abaixo do teclado» para a usar: uma tecla ⋮ reúne o globo, o emoji, o microfone e mais
+Ferramentas no 123 (manter)
+O globo, o emoji e o microfone saem da fila inferior, assim a vírgula e o ponto ganham mais espaço. Mantenha 123 para uma pequena barra com todas as ferramentas
+Desative «Teclas abaixo do teclado» para usar: manter 123 abre o globo, o emoji, o microfone e mais
 Teclado seguinte
 Colar
-Na tecla de ferramentas ⋮ («Teclas abaixo do teclado» está desativado)
+Na barra de ferramentas: mantenha 123 («Teclas abaixo do teclado» está desativado)
 Teclado
 Digitação
 Idiomas
@@ -747,3 +747,4 @@ Números e símbolos nas letras
 Um toque: segure q–p para 1–0 e as outras letras para símbolos como @ # & ( ) ! ?, pop-ups após 200 ms
 Números e símbolos agora estão nas letras
 Atraso dos pop-ups
+Tamanho das dicas

@@ -602,12 +602,12 @@ Condensed
 Serif
 Monospace
 Casual
-Tools Key (⋮)
-One ⋮ key instead of the globe, emoji and mic in the bottom row. Tap it for a small bar with every tool
-Turn off Keys Below the Keyboard to use it: one ⋮ key then holds the globe, emoji, mic and more
+Tools on 123 (Hold)
+Globe, emoji and mic leave the bottom row, so comma and period get more room. Hold 123 for a small bar with every tool
+Turn off Keys Below the Keyboard to use it: holding 123 then opens the globe, emoji, mic and more
 Next Keyboard
 Paste
-In the ⋮ Tools key (Keys Below the Keyboard is off)
+In the Tools bar: hold 123 (Keys Below the Keyboard is off)
 Keyboard
 Typing
 Languages
@@ -747,3 +747,4 @@ Numbers & Symbols on Letters
 One tap: hold q–p for 1–0 and the other letters for symbols like @ # & ( ) ! ?, with popups after 200 ms
 Numbers and symbols are now on the letter keys
 Popup Delay
+Hint Size

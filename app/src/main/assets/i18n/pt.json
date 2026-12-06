@@ -603,12 +603,12 @@
 "Serif": "Serif",
 "Monospace": "Monoespaçado",
 "Casual": "Informal",
-"Tools Key (⋮)": "Tecla de ferramentas (⋮)",
-"One ⋮ key instead of the globe, emoji and mic in the bottom row. Tap it for a small bar with every tool": "Uma tecla ⋮ em vez do globo, emoji e microfone na fila de baixo. Toque nela para ver uma pequena barra com todas as ferramentas",
-"Turn off Keys Below the Keyboard to use it: one ⋮ key then holds the globe, emoji, mic and more": "Desative «Teclas abaixo do teclado» para a usar: uma tecla ⋮ reúne o globo, o emoji, o microfone e mais",
+"Tools on 123 (Hold)": "Ferramentas no 123 (manter)",
+"Globe, emoji and mic leave the bottom row, so comma and period get more room. Hold 123 for a small bar with every tool": "O globo, o emoji e o microfone saem da fila inferior, assim a vírgula e o ponto ganham mais espaço. Mantenha 123 para uma pequena barra com todas as ferramentas",
+"Turn off Keys Below the Keyboard to use it: holding 123 then opens the globe, emoji, mic and more": "Desative «Teclas abaixo do teclado» para usar: manter 123 abre o globo, o emoji, o microfone e mais",
 "Next Keyboard": "Teclado seguinte",
 "Paste": "Colar",
-"In the ⋮ Tools key (Keys Below the Keyboard is off)": "Na tecla de ferramentas ⋮ («Teclas abaixo do teclado» está desativado)",
+"In the Tools bar: hold 123 (Keys Below the Keyboard is off)": "Na barra de ferramentas: mantenha 123 («Teclas abaixo do teclado» está desativado)",
 "Keyboard": "Teclado",
 "Typing": "Digitação",
 "Languages": "Idiomas",
@@ -747,5 +747,6 @@
 "Numbers & Symbols on Letters": "Números e símbolos nas letras",
 "One tap: hold q–p for 1–0 and the other letters for symbols like @ # & ( ) ! ?, with popups after 200 ms": "Um toque: segure q–p para 1–0 e as outras letras para símbolos como @ # & ( ) ! ?, pop-ups após 200 ms",
 "Numbers and symbols are now on the letter keys": "Números e símbolos agora estão nas letras",
-"Popup Delay": "Atraso dos pop-ups"
+"Popup Delay": "Atraso dos pop-ups",
+"Hint Size": "Tamanho das dicas"
 }

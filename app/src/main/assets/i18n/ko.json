@@ -603,12 +603,12 @@
 "Serif": "세리프",
 "Monospace": "고정폭",
 "Casual": "캐주얼",
-"Tools Key (⋮)": "도구 키 (⋮)",
-"One ⋮ key instead of the globe, emoji and mic in the bottom row. Tap it for a small bar with every tool": "아래 줄의 지구본, 이모지, 마이크 대신 ⋮ 키 하나. 탭하면 모든 도구가 있는 작은 막대가 열립니다",
-"Turn off Keys Below the Keyboard to use it: one ⋮ key then holds the globe, emoji, mic and more": "사용하려면 ‘키보드 아래 키’를 끄세요: ⋮ 키 하나에 지구본, 이모지, 마이크 등이 모입니다",
+"Tools on 123 (Hold)": "123 길게 눌러 도구",
+"Globe, emoji and mic leave the bottom row, so comma and period get more room. Hold 123 for a small bar with every tool": "지구본, 이모지, 마이크가 아래 줄에서 빠져 쉼표와 마침표가 더 넓어집니다. 123을 길게 누르면 모든 도구가 있는 작은 막대가 열립니다",
+"Turn off Keys Below the Keyboard to use it: holding 123 then opens the globe, emoji, mic and more": "사용하려면 '키보드 아래 키'를 끄세요: 123을 길게 누르면 지구본, 이모지, 마이크 등이 열립니다",
 "Next Keyboard": "다음 키보드",
 "Paste": "붙여넣기",
-"In the ⋮ Tools key (Keys Below the Keyboard is off)": "⋮ 도구 키 안에 있음 (‘키보드 아래 키’ 꺼짐)",
+"In the Tools bar: hold 123 (Keys Below the Keyboard is off)": "도구 막대에서: 123 길게 누르기('키보드 아래 키' 꺼짐)",
 "Keyboard": "키보드",
 "Typing": "입력",
 "Languages": "언어",
@@ -747,5 +747,6 @@
 "Numbers & Symbols on Letters": "글자 키에 숫자와 기호",
 "One tap: hold q–p for 1–0 and the other letters for symbols like @ # & ( ) ! ?, with popups after 200 ms": "한 번 탭: q–p를 길게 눌러 1–0, 다른 글자로 @ # & ( ) ! ? 같은 기호, 팝업은 200ms 후",
 "Numbers and symbols are now on the letter keys": "이제 글자 키에 숫자와 기호가 있습니다",
-"Popup Delay": "팝업 지연"
+"Popup Delay": "팝업 지연",
+"Hint Size": "힌트 크기"
 }

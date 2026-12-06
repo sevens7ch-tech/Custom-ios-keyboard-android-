@@ -603,12 +603,12 @@
 "Serif": "Serif",
 "Monospace": "Monospace",
 "Casual": "Uformell",
-"Tools Key (⋮)": "Verktøytast (⋮)",
-"One ⋮ key instead of the globe, emoji and mic in the bottom row. Tap it for a small bar with every tool": "Én ⋮-tast i stedet for globus, emoji og mikrofon i nederste rad. Trykk på den for en liten linje med alle verktøy",
-"Turn off Keys Below the Keyboard to use it: one ⋮ key then holds the globe, emoji, mic and more": "Slå av «Taster under tastaturet» for å bruke den: én ⋮-tast samler da globus, emoji, mikrofon og mer",
+"Tools on 123 (Hold)": "Verktøy på 123 (hold)",
+"Globe, emoji and mic leave the bottom row, so comma and period get more room. Hold 123 for a small bar with every tool": "Globus, emoji og mikrofon forlater nederste rad, så komma og punktum får mer plass. Hold 123 for en liten linje med alle verktøy",
+"Turn off Keys Below the Keyboard to use it: holding 123 then opens the globe, emoji, mic and more": "Slå av «Taster under tastaturet» for å bruke det: hold 123 for å åpne globus, emoji, mikrofon og mer",
 "Next Keyboard": "Neste tastatur",
 "Paste": "Lim inn",
-"In the ⋮ Tools key (Keys Below the Keyboard is off)": "I verktøytasten ⋮ («Taster under tastaturet» er av)",
+"In the Tools bar: hold 123 (Keys Below the Keyboard is off)": "I verktøylinjen: hold 123 («Taster under tastaturet» er av)",
 "Keyboard": "Tastatur",
 "Typing": "Skriving",
 "Languages": "Språk",
@@ -747,5 +747,6 @@
 "Numbers & Symbols on Letters": "Tall og symboler på bokstaver",
 "One tap: hold q–p for 1–0 and the other letters for symbols like @ # & ( ) ! ?, with popups after 200 ms": "Ett trykk: hold q–p for 1–0 og de andre bokstavene for symboler som @ # & ( ) ! ?, popuper etter 200 ms",
 "Numbers and symbols are now on the letter keys": "Tall og symboler er nå på bokstavtastene",
-"Popup Delay": "Popup-forsinkelse"
+"Popup Delay": "Popup-forsinkelse",
+"Hint Size": "Størrelse på hint"
 }

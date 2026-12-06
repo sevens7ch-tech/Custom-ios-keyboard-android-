@@ -262,7 +262,9 @@ class DictionaryEngine(private val context: Context) {
             val trie = Trie()
             val top = minOf(30_000, lexicon.size)
             for (i in 0 until top) trie.insert(lexicon.words[i], frequencyScore(lexicon.counts[i]))
-            if (language == LanguageLayout.QWERTY) synchronized(personal) { personal.clear(); personalTotal.clear() }.also { loadPersonal() }
+            // Your own phrases, for every language (each keyboard keeps its own; was English only,
+            // so German / Spanish / … phrases were forgotten after a restart).
+            if (language == currentLanguage) { synchronized(personal) { personal.clear(); personalTotal.clear() }; loadPersonal(language) }
             synchronized(lock) {
                 loading.remove(language)
                 if (language == currentLanguage) {
@@ -348,6 +350,8 @@ class DictionaryEngine(private val context: Context) {
         val otherLanguage = if (primary != null && autocorrectEnabled) sentenceLanguage(previousWords, primary) else null
         val otherData = otherLanguage?.let { sentenceData[it] }
         val english = currentLanguage == LanguageLayout.QWERTY && otherData == null
+        // German: nouns are written with a capital ("haus" → "Haus").
+        val nounCaps = (if (otherData != null) otherLanguage else currentLanguage) == LanguageLayout.QWERTZ
         val ignored = undoManager.isIgnored(rawInput)
 
         // Deterministic English fixes: contractions ("dont" → "don't"), "i" → "I", common typos ("teh").
@@ -452,23 +456,33 @@ class DictionaryEngine(private val context: Context) {
             bestScore - keepScore > tu.margin &&
             (runnerUp == null || bestScore - runnerUp > tu.runnerUpMargin)
 
-        val completionWords = completions.map { properNouns[it.term]?.takeIf { _ -> english && !knownInOtherLanguage(it.term) } ?: applyCasing(it.term, rawInput) }
+        val completionWords = completions.map { properNouns[it.term]?.takeIf { _ -> english && !knownInOtherLanguage(it.term) } ?: applyCasing(preferredForm(it.term, nounCaps), rawInput) }
+        // A real word typed in lower case that is written with a capital (German nouns, words
+        // you always capitalise): offered first, and fixed on space when it's clear-cut.
+        val recased = if (known && rawInput == lower && !ignored) preferredForm(lower, nounCaps).takeIf { it != lower } else null
+        val caseFix = recased?.takeIf { autocorrectEnabled && strongCapital(lower, nounCaps) }
 
         return if (willCorrect) {
             val fixWord = if (useSplit) split!!.first else bestSingle!!.first.term
-            val fix = applyCasing(fixWord, rawInput)
+            val fix = applyCasing(preferredForm(fixWord, nounCaps), rawInput)
             // The other slot: a completion if the word may be unfinished, else the next-best fix.
             val alt = completionWords.firstOrNull { !it.equals(fix, true) }
-                ?: ranked.map { applyCasing(it.first.term, rawInput) }.firstOrNull { !it.equals(fix, true) }
+                ?: ranked.map { applyCasing(preferredForm(it.first.term, nounCaps), rawInput) }.firstOrNull { !it.equals(fix, true) }
             val emoji = emojiFor(fixWord.substringAfterLast(' '))
             AutocorrectResult(fix, rawInput, emoji ?: alt ?: "", false, rawInput, isAutocorrectCandidate = true, suggestedEmoji = emoji)
         } else {
             // Keep what was typed in the middle (quoted on the left on iOS) and offer completions / fixes.
             // Finishing the word being typed comes first (iOS), then spelling alternatives.
-            val fixes = (listOfNotNull(split?.takeIf { useSplit }?.first) + ranked.map { it.first.term }).map { applyCasing(it, rawInput) }
-            val others = (if (known) completionWords else fixes.take(1) + completionWords.take(1) + fixes.drop(1) + completionWords.drop(1))
-                .filter { !it.equals(rawInput, true) }.distinct()
+            val fixes = (listOfNotNull(split?.takeIf { useSplit }?.first) + ranked.map { it.first.term }).map { applyCasing(preferredForm(it, nounCaps), rawInput) }
+            val others = (listOfNotNull(recased?.takeIf { caseFix == null }) +
+                (if (known) completionWords else fixes.take(1) + completionWords.take(1) + fixes.drop(1) + completionWords.drop(1))
+                    .filter { !it.equals(rawInput, true) }).distinct()
             val emoji = emojiFor(lower)
+            if (caseFix != null) return AutocorrectResult(
+                caseFix, rawInput, emoji ?: others.firstOrNull { !it.equals(caseFix, true) } ?: "", false, rawInput,
+                isAutocorrectCandidate = true, suggestedEmoji = emoji,
+                inlinePrediction = completionWords.firstOrNull()?.substring(rawInput.length.coerceAtMost(completionWords.first().length))
+            )
             AutocorrectResult(
                 centerCandidate = others.getOrNull(0) ?: "",
                 leftCandidate = rawInput,
@@ -545,9 +559,9 @@ class DictionaryEngine(private val context: Context) {
         // (P = (times typed + α·P) / (n + α)), longest context first.
         synchronized(personal) {
             for (c in all) {
-                val n = personalTotal[c] ?: continue
+                val n = personalTotal[pk(c)] ?: continue
                 if (n <= 0) continue
-                val k = personal[c]?.get(w) ?: 0
+                val k = personal[pk(c)]?.get(w) ?: 0
                 // A repeated phrase ("at the gym") is stronger evidence than a habit after one word.
                 val a = if (' ' in c) predictionTuning.personalPrior2 else predictionTuning.personalPrior
                 p = (k + a * p) / (n + a)
@@ -558,7 +572,7 @@ class DictionaryEngine(private val context: Context) {
 
     /** Words the user has typed after these contexts, most frequent first. */
     private fun personalNext(prevWords: List<String>, limit: Int): List<String> = synchronized(personal) {
-        contexts(prevWords).reversed().flatMap { c -> personal[c]?.entries?.sortedByDescending { it.value }?.take(limit)?.map { it.key } ?: emptyList() }.distinct()
+        contexts(prevWords).reversed().flatMap { c -> personal[pk(c)]?.entries?.sortedByDescending { it.value }?.take(limit)?.map { it.key } ?: emptyList() }.distinct()
     }
 
     /** ln P(word | previous words): unigram interpolated with the n-gram table and the user's habits. */
@@ -597,19 +611,36 @@ class DictionaryEngine(private val context: Context) {
             // Sentence start in English: the built-in counts come from books and subtitles
             // ("the", "he"); people texting start with "I", "hey", "thanks"… Blend a
             // messaging prior in (the user's own habits still win through contextProb).
-            if (previousWords.isEmpty() && currentLanguage == LanguageLayout.QWERTY) {
+            val starts = when (currentLanguage) {
+                LanguageLayout.QWERTY -> CHAT_STARTS
+                LanguageLayout.QWERTZ -> CHAT_STARTS_DE
+                else -> null
+            }
+            if (previousWords.isEmpty() && starts != null) {
                 val w = predictionTuning.chatStartWeight
-                for ((word, p) in CHAT_STARTS) scores[word] = (1 - w) * (scores[word] ?: contextProb(d, word, previousWords)) + w * p
-                for (k in scores.keys.toList()) if (k !in CHAT_STARTS) scores[k] = (1 - w) * scores[k]!!
+                for ((word, p) in starts) scores[word] = (1 - w) * (scores[word] ?: contextProb(d, word, previousWords)) + w * p
+                for (k in scores.keys.toList()) if (k !in starts) scores[k] = (1 - w) * scores[k]!!
+            }
+            // The previous word isn't in the phrase data (a name, a rare word): fill the bar
+            // with the most common words instead of leaving it (half) empty.
+            if (scores.size < 3 && previousWords.isNotEmpty()) {
+                val lex = d.lexicon
+                var i = 0
+                while (i < minOf(60, lex.size) && scores.size < 3) {
+                    val w = lex.words[i]
+                    if (d.cleanCount[i] > 0 && w != prev && w.length >= 2 && w !in scores && w !in CONTRACTIONS) scores[w] = 1e-9 * (60 - i)
+                    i++
+                }
             }
         }
+        val nounCaps = currentLanguage == LanguageLayout.QWERTZ
         if (scores.isEmpty() && currentLanguage == LanguageLayout.QWERTY && prev == null) listOf("i", "the", "i'm").forEachIndexed { i, w -> scores[w] = 1.0 - i * 0.1 }
         val startOfSentence = previousWords.isEmpty()
         val list = scores.entries.sortedByDescending { it.value }.map { it.key }.take(3).map { w ->
             when {
                 w == "i" || w.startsWith("i'") -> w.replaceFirstChar { it.uppercaseChar() }
                 startOfSentence -> w.replaceFirstChar { it.uppercaseChar() }
-                else -> w
+                else -> preferredForm(w, nounCaps)
             }
         }
         val emoji = prev?.let { PredictiveEmojiEngine.getSuggestedEmojis(it)?.firstOrNull() }
@@ -645,6 +676,71 @@ class DictionaryEngine(private val context: Context) {
         else -> word
     }
 
+    // ------------------------------------------------------------------ capitals
+
+    /**
+     * How the user writes words inside a sentence (keyboard|word → votes): + typed with a
+     * capital ("Haus", "Sie"), − typed in lower case. Learned as they type, kept on the device.
+     */
+    private val casingVotes: MutableMap<String, Int> by lazy {
+        java.util.concurrent.ConcurrentHashMap<String, Int>().also { m ->
+            try {
+                val o = org.json.JSONObject(fixPrefs.getString("casing", "{}") ?: "{}")
+                for (k in o.keys()) m[k] = o.getInt(k)
+            } catch (_: Exception) {}
+        }
+    }
+    private var casingChanges = 0
+
+    private fun saveCasing() {
+        casingChanges = 0
+        val o = org.json.JSONObject()
+        for ((k, v) in casingVotes.entries.sortedByDescending { kotlin.math.abs(it.value) }.take(4000)) o.put(k, v)
+        fixPrefs.edit().putString("casing", o.toString()).apply()
+    }
+
+    private fun learnCasing(word: String) {
+        if (word.length < 2 || !word[0].isLetter() || word.all { !it.isLetter() || it.isUpperCase() }) return
+        val lower = word.lowercase()
+        val rest = word.substring(1)
+        val vote = when {
+            word == lower -> -1
+            word[0].isUpperCase() && rest == rest.lowercase() -> 1
+            else -> return // iPhone, McDonald: proper nouns' job
+        }
+        val key = langPrefix(currentLanguage) + lower
+        val v = ((casingVotes[key] ?: 0) + vote).coerceIn(-5, 5)
+        if (v == 0) casingVotes.remove(key) else casingVotes[key] = v
+        if (++casingChanges >= 10) saveCasing()
+    }
+
+    private fun capitalised(w: String) = w.replaceFirstChar { if (it == 'ß') 'ẞ' else it.uppercaseChar() }
+
+    /** German noun endings ("-ung", "-heit", "-keit" …): words with them are always nouns. */
+    private fun looksLikeGermanNoun(w: String): Boolean =
+        w.length >= 6 && GERMAN_NOUN_ENDINGS.any { w.endsWith(it) } && w.all { it.isLetter() }
+
+    /** [w] (lower case) as it's normally written inside a sentence. */
+    private fun preferredForm(w: String, nounCaps: Boolean): String {
+        if (w.isEmpty() || !w[0].isLowerCase() || ' ' in w) return w
+        val v = casingVotes[langPrefix(currentLanguage) + w] ?: 0
+        return when {
+            v > 0 -> capitalised(w)
+            v < 0 -> w
+            nounCaps && looksLikeGermanNoun(w) -> capitalised(w)
+            else -> w
+        }
+    }
+
+    /** Sure enough to fix the capital by itself on space (not just offer it). */
+    private fun strongCapital(w: String, nounCaps: Boolean): Boolean {
+        val v = casingVotes[langPrefix(currentLanguage) + w] ?: 0
+        return v >= 3 || (v >= 0 && nounCaps && looksLikeGermanNoun(w))
+    }
+
+    /** Tests: how [word] would be written inside a sentence. */
+    fun preferredFormForTest(word: String) = preferredForm(word.lowercase(), currentLanguage == LanguageLayout.QWERTZ)
+
     // ------------------------------------------------------------------ learning
 
     private var wordsSinceLastBackup = 0
@@ -675,7 +771,7 @@ class DictionaryEngine(private val context: Context) {
      */
     fun forgetEverythingLearned() {
         userDb.clearAll()
-        personalFixes.clear(); fixPrefs.edit().clear().apply()
+        personalFixes.clear(); casingVotes.clear(); fixPrefs.edit().clear().apply()
         undoManager.clearAllIgnored()
         synchronized(personal) { personal.clear(); personalTotal.clear() }
         val lang = currentLanguage
@@ -690,11 +786,21 @@ class DictionaryEngine(private val context: Context) {
     /** Tests: forget the user's phrases (memory only). */
     fun resetPersonalForTest() = synchronized(personal) { personal.clear(); personalTotal.clear() }
 
-    private fun loadPersonal() {
+    private fun loadPersonal(language: LanguageLayout) {
+        val prefix = langPrefix(language)
         try {
-            for ((ctx, list) in userDb.getAllBigrams()) for ((w, f) in list) addPersonal(ctx, w, f)
+            for ((ctx, list) in userDb.getAllBigrams()) {
+                // English contexts have no prefix (as stored before 1.6.x); other keyboards "qwertz|…".
+                val mine = if (prefix.isEmpty()) '|' !in ctx else ctx.startsWith(prefix)
+                if (mine) for ((w, f) in list) addPersonal(ctx, w, f)
+            }
         } catch (_: Exception) {}
     }
+
+    /** Context key prefix of a keyboard's own phrases ("" for English, as before). */
+    private fun langPrefix(language: LanguageLayout) = if (language == LanguageLayout.QWERTY) "" else language.name.lowercase() + "|"
+    /** The personal-phrase key of an n-gram context for the active keyboard. */
+    private fun pk(c: String) = langPrefix(currentLanguage) + c
 
     // ------------------------------------------------------------------ your own fixes
 
@@ -782,8 +888,11 @@ class DictionaryEngine(private val context: Context) {
         if (trimmed.isEmpty() || trimmed.length > 32 || !trimmed.all { it.isLetter() || it == '\'' }) return
         val lower = trimmed.lowercase()
         val prevs = previousWords ?: listOfNotNull(previousWord)
-        val ctxs = contexts(prevs).take(2) // one and two words of context (plus "<s>" at a sentence start)
+        val ctxs = contexts(prevs).take(2).map { pk(it) } // one and two words of context (plus "<s>" at a sentence start)
         for (c in ctxs) addPersonal(c, lower, 1)
+        // How the user writes this word inside a sentence ("Haus", "iPhone", "Sie"): remembered
+        // so suggestions and predictions come with the right capitals.
+        if (prevs.isNotEmpty()) learnCasing(trimmed)
         if (trimmed.length >= 2) synchronized(lock) {
             if (data?.lexicon?.contains(lower) != true) {
                 val times = (pending[lower] ?: 0) + 1
@@ -864,6 +973,19 @@ class DictionaryEngine(private val context: Context) {
             "yes" to 0.025, "what" to 0.03, "can" to 0.025, "so" to 0.02, "how" to 0.025, "it's" to 0.02,
             "we" to 0.025, "you" to 0.02, "that's" to 0.015, "sorry" to 0.015, "please" to 0.012, "did" to 0.015,
             "do" to 0.015, "let's" to 0.012, "just" to 0.012, "no" to 0.015, "hi" to 0.015, "is" to 0.012, "are" to 0.012
+        )
+
+        /** German message starts (rough shares), like [CHAT_STARTS]. */
+        val CHAT_STARTS_DE: Map<String, Double> = linkedMapOf(
+            "ich" to 0.12, "hallo" to 0.05, "hey" to 0.04, "danke" to 0.04, "ja" to 0.05, "ok" to 0.03,
+            "wie" to 0.03, "was" to 0.03, "wir" to 0.03, "das" to 0.03, "guten" to 0.025, "kannst" to 0.02,
+            "hast" to 0.02, "bin" to 0.02, "alles" to 0.02, "moin" to 0.015, "hi" to 0.015, "nein" to 0.015,
+            "super" to 0.015, "gut" to 0.015, "du" to 0.02, "sorry" to 0.012, "bitte" to 0.012, "liebe" to 0.01
+        )
+
+        private val GERMAN_NOUN_ENDINGS = listOf(
+            "ung", "ungen", "heit", "heiten", "keit", "keiten", "schaft", "schaften", "tion", "tionen",
+            "sion", "sionen", "ität", "itäten", "ismus", "nis", "nisse", "tum", "tümer", "ling", "linge"
         )
 
         @Volatile private var sharedInstance: DictionaryEngine? = null

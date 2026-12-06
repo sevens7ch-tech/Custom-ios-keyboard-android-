@@ -602,12 +602,12 @@ Rapat
 Serif
 Monospace
 Santai
-Tombol Alat (⋮)
-Satu tombol ⋮ sebagai ganti globe, emoji, dan mikrofon di baris bawah. Ketuk untuk bilah kecil berisi semua alat
-Matikan Tombol di Bawah Keyboard untuk memakainya: satu tombol ⋮ lalu memuat globe, emoji, mikrofon, dan lainnya
+Alat di 123 (tahan)
+Globe, emoji, dan mikrofon keluar dari baris bawah, jadi koma dan titik mendapat lebih banyak ruang. Tahan 123 untuk bilah kecil berisi semua alat
+Matikan Tombol di Bawah Keyboard untuk memakainya: menahan 123 lalu membuka globe, emoji, mikrofon, dan lainnya
 Keyboard Berikutnya
 Tempel
-Di Tombol Alat ⋮ (Tombol di Bawah Keyboard nonaktif)
+Di bilah Alat: tahan 123 (Tombol di Bawah Keyboard nonaktif)
 Keyboard
 Mengetik
 Bahasa
@@ -747,3 +747,4 @@ Angka & Simbol di Huruf
 Sekali ketuk: tahan q–p untuk 1–0 dan huruf lain untuk simbol seperti @ # & ( ) ! ?, popup setelah 200 md
 Angka dan simbol kini ada di tombol huruf
 Jeda Popup
+Ukuran petunjuk

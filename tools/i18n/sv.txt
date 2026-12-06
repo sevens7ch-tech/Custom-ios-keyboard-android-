@@ -602,12 +602,12 @@ Smal
 Serif
 Monospace
 Lekfull
-Verktygstangent (⋮)
-En ⋮-tangent i stället för jordglob, emoji och mikrofon i nedersta raden. Tryck på den för ett litet fält med alla verktyg
-Stäng av ”Tangenter under tangentbordet” för att använda den: en ⋮-tangent rymmer då jordglob, emoji, mikrofon och mer
+Verktyg på 123 (håll)
+Jordglob, emoji och mikrofon lämnar den nedersta raden så att komma och punkt får mer plats. Håll 123 för ett litet fält med alla verktyg
+Stäng av ”Tangenter under tangentbordet” för att använda det: håll 123 för att öppna jordglob, emoji, mikrofon och mer
 Nästa tangentbord
 Klistra in
-I verktygstangenten ⋮ (”Tangenter under tangentbordet” är av)
+I verktygsfältet: håll 123 (”Tangenter under tangentbordet” är av)
 Tangentbord
 Skrivande
 Språk
@@ -747,3 +747,4 @@ Siffror och symboler på bokstäver
 Ett tryck: håll q–p för 1–0 och övriga bokstäver för symboler som @ # & ( ) ! ?, popup efter 200 ms
 Siffror och symboler finns nu på bokstavstangenterna
 Popupfördröjning
+Storlek på tips

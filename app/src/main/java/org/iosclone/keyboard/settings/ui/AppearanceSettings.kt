@@ -130,13 +130,15 @@ fun KeyboardPreview(
             // The bottom row as the keyboard builds it: keys below or in the row, or the ⋮ Tools key.
             val below = prefs.keysBelowKeyboard
             val tools = prefs.toolsKey && !below
-            val spec = listOf(rows, below, tools, prefs.emojiKeyInRow)
+            val spec = listOf(rows, below, tools, prefs.emojiKeyInRow, prefs.showPeriodKey, prefs.showCommaKey)
             if (frame.getTag(R_ROWS) != spec) {
                 frame.setTag(R_ROWS, spec)
                 kv.layout = KeyboardLayoutFactory.createLayout(LanguageLayout.QWERTY, KeyboardMode.LOWERCASE, customRows = rows,
-                    emojiInRow = !tools && (prefs.emojiKeyInRow || !below), dictationInRow = tools || (!below && prefs.dictationEnabled)).apply {
+                    emojiInRow = !tools && (prefs.emojiKeyInRow || !below), dictationInRow = !tools && !below && prefs.dictationEnabled,
+                    showPeriodKey = prefs.showPeriodKey, showCommaKey = prefs.showCommaKey).apply {
                     barLeftKey = if (!below) null else if (prefs.emojiKeyInRow) null else KeyType.EMOJI
-                    micIsTools = tools
+                    micIsTools = false
+                    toolsOnSwitchKey = tools
                     if (!below) barHeightDp = 0f
                     originalKeySize = prefs.originalKeySize
                 }

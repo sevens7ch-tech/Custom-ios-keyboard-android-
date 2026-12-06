@@ -602,12 +602,12 @@ Smal
 Serif
 Monospace
 Uformell
-Verktøytast (⋮)
-Én ⋮-tast i stedet for globus, emoji og mikrofon i nederste rad. Trykk på den for en liten linje med alle verktøy
-Slå av «Taster under tastaturet» for å bruke den: én ⋮-tast samler da globus, emoji, mikrofon og mer
+Verktøy på 123 (hold)
+Globus, emoji og mikrofon forlater nederste rad, så komma og punktum får mer plass. Hold 123 for en liten linje med alle verktøy
+Slå av «Taster under tastaturet» for å bruke det: hold 123 for å åpne globus, emoji, mikrofon og mer
 Neste tastatur
 Lim inn
-I verktøytasten ⋮ («Taster under tastaturet» er av)
+I verktøylinjen: hold 123 («Taster under tastaturet» er av)
 Tastatur
 Skriving
 Språk
@@ -747,3 +747,4 @@ Tall og symboler på bokstaver
 Ett trykk: hold q–p for 1–0 og de andre bokstavene for symboler som @ # & ( ) ! ?, popuper etter 200 ms
 Tall og symboler er nå på bokstavtastene
 Popup-forsinkelse
+Størrelse på hint

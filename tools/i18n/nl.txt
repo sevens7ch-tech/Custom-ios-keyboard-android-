@@ -602,12 +602,12 @@ Smal
 Serif
 Monospace
 Informeel
-Gereedschapstoets (⋮)
-Eén ⋮-toets in plaats van wereldbol, emoji en microfoon in de onderste rij. Tik erop voor een kleine balk met alle tools
-Zet ‘Toetsen onder het toetsenbord’ uit om hem te gebruiken: één ⋮-toets bevat dan wereldbol, emoji, microfoon en meer
+Tools op 123 (vasthouden)
+Wereldbol, emoji en microfoon verlaten de onderste rij, zodat komma en punt meer ruimte krijgen. Houd 123 vast voor een kleine balk met alle tools
+Zet ‘Toetsen onder het toetsenbord’ uit om dit te gebruiken: 123 vasthouden opent dan wereldbol, emoji, microfoon en meer
 Volgend toetsenbord
 Plakken
-In de ⋮-gereedschapstoets (‘Toetsen onder het toetsenbord’ staat uit)
+In de toolbalk: houd 123 vast (‘Toetsen onder het toetsenbord’ staat uit)
 Toetsenbord
 Typen
 Talen
@@ -747,3 +747,4 @@ Cijfers en symbolen op letters
 Eén tik: houd q–p vast voor 1–0 en de andere letters voor symbolen zoals @ # & ( ) ! ?, pop-ups na 200 ms
 Cijfers en symbolen staan nu op de lettertoetsen
 Pop-upvertraging
+Grootte van hints

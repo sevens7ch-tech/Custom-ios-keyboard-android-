@@ -65,6 +65,8 @@ class KeyboardLayout(
     var micIsTranslate: Boolean = false
     /** The mic slot is the ⋮ Tools key (Settings › Tools Key). */
     var micIsTools: Boolean = false
+    /** Tools Key on: no ⋮ key in the row; holding "123" opens the Tools bar (small hint on 123). */
+    var toolsOnSwitchKey: Boolean = false
 
     /** Show the "⋯" (Split / Full) button in the bar. */
     var barShowsLayoutMenu: Boolean = false
@@ -285,11 +287,16 @@ class KeyboardLayout(
         // narrower when there are two or more of them so the space bar stays wide.
         val extras = row.count { it.keyType == KeyType.EMOJI || it.keyType == KeyType.DICTATION || it.keyType == KeyType.GLOBE }
         val small = if (extras >= 2) 1.15f else 1.25f
+        // Period / comma (and "/", "@" in link fields) beside the space bar: wider than a
+        // letter key so they're easy to hit; 123 and return give up a little room for them.
+        val punct = row.any { it.keyType == KeyType.CHARACTER }
+        val punctW = when { extras == 0 -> 1.35f; extras == 1 -> 1.2f; else -> 1f }
         return when (k.keyType) {
-            KeyType.SWITCH_NUMERIC, KeyType.SWITCH_ALPHA -> if (extras > 0) small else 2.45f
+            KeyType.SWITCH_NUMERIC, KeyType.SWITCH_ALPHA -> if (extras > 0) small else if (punct) 1.6f else 2.45f
             KeyType.EMOJI, KeyType.DICTATION, KeyType.GLOBE -> small
-            KeyType.RETURN -> 2.45f
+            KeyType.RETURN -> if (punct) 2.05f else 2.45f
             KeyType.SPACE -> null
+            KeyType.CHARACTER -> punctW
             else -> 1f
         }
     }
@@ -379,9 +386,10 @@ class KeyboardLayout(
     }
 
     /**
-     * The period / comma keys beside the space bar: the space bar wins the half of them
+     * The period / comma keys beside the space bar: the space bar wins a quarter of them
      * nearest to it. Space is typed far more often, and thumbs aiming at it land on the
-     * small keys next to it ("the.vertical" instead of "the vertical").
+     * keys next to it ("the.vertical" instead of "the vertical"). (Was 45 %, which made
+     * "." and "," hard to hit; the keys are wider now, so a thin strip is enough.)
      */
     private fun spaceWins(row: List<KeyDefinition>, key: KeyDefinition, x: Float): KeyDefinition {
         if (key.keyType != KeyType.CHARACTER || (key.label != "." && key.label != ",")) return key
@@ -389,7 +397,7 @@ class KeyboardLayout(
         val space = row.getOrNull(i + 1)?.takeIf { it.keyType == KeyType.SPACE }
             ?: row.getOrNull(i - 1)?.takeIf { it.keyType == KeyType.SPACE } ?: return key
         val b = key.bounds
-        val share = 0.45f
+        val share = 0.25f
         return if (space.bounds.left >= b.right) { if (x > b.right - b.width() * share) space else key }
         else { if (x < b.left + b.width() * share) space else key }
     }

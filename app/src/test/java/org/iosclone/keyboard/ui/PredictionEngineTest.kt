@@ -163,4 +163,35 @@ class PredictionEngineTest {
         assertEquals("hello", lex.lookup("helo").first().term)
         assertEquals(listOf("hello", "help"), lex.completions("hel", 3).map { it.term })
     }
+
+    @Test fun germanNounsGetTheirCapital() {
+        val de = engine(LanguageLayout.QWERTZ)
+        // "-ung", "-heit", "-keit" … are always nouns: completions and the fix on space are capitalised.
+        assertEquals("Zeitung", de.preferredFormForTest("zeitung"))
+        assertEquals("Gesundheit", de.preferredFormForTest("gesundheit"))
+        assertEquals("machen", de.preferredFormForTest("machen"))
+        val r = de.getSuggestions("zeitung", listOf("die"), autocorrectEnabled = true)
+        assertTrue(r.isAutocorrectCandidate)
+        assertEquals("Zeitung", r.centerCandidate)
+        // Words the user writes with a capital inside sentences are learned.
+        repeat(3) { de.onWordCommitted("Haus", previousWords = listOf("das")) }
+        assertEquals("Haus", de.preferredFormForTest("haus"))
+        assertEquals("Haus", de.getSuggestions("haus", listOf("das"), autocorrectEnabled = true).centerCandidate)
+        de.forgetEverythingLearned()
+    }
+
+    @Test fun ownPhrasesArePerKeyboard() {
+        val de = engine(LanguageLayout.QWERTZ)
+        de.resetPersonalForTest()
+        repeat(6) { de.onWordCommitted("baustelle", previousWords = listOf("zur")) }
+        val slots = de.getSuggestions("", listOf("zur")).slots()
+        assertTrue("learned phrase predicted: $slots", "Baustelle" in slots || "baustelle" in slots)
+        de.forgetEverythingLearned()
+    }
+
+    @Test fun nextWordBarIsNeverEmptyMidSentence() {
+        val e = engine()
+        val slots = e.getSuggestions("", listOf("xqzvbnmw")).slots().filter { it.isNotEmpty() }
+        assertTrue("three predictions: $slots", slots.size >= 2)
+    }
 }

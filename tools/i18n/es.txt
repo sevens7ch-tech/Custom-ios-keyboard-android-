@@ -602,12 +602,12 @@ Condensada
 Serif
 Monoespaciada
 Informal
-Tecla de herramientas (⋮)
-Una tecla ⋮ en lugar del globo, el emoji y el micrófono en la fila inferior. Tócala para ver una pequeña barra con todas las herramientas
-Desactiva «Teclas bajo el teclado» para usarla: una tecla ⋮ reunirá el globo, el emoji, el micrófono y más
+Herramientas en 123 (mantener)
+El globo, el emoji y el micrófono salen de la fila inferior, así la coma y el punto tienen más espacio. Mantén 123 para una pequeña barra con todas las herramientas
+Desactiva «Teclas bajo el teclado» para usarlo: mantener 123 abre el globo, el emoji, el micrófono y más
 Siguiente teclado
 Pegar
-En la tecla de herramientas ⋮ («Teclas bajo el teclado» está desactivado)
+En la barra de herramientas: mantén 123 («Teclas bajo el teclado» está desactivado)
 Teclado
 Escritura
 Idiomas
@@ -747,3 +747,4 @@ Números y símbolos en las letras
 Un toque: mantén q–p para 1–0 y las demás letras para símbolos como @ # & ( ) ! ?, ventanas tras 200 ms
 Los números y símbolos ya están en las letras
 Retraso de las ventanas
+Tamaño de las pistas

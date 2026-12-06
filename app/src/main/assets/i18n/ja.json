@@ -603,12 +603,12 @@
 "Serif": "セリフ",
 "Monospace": "等幅",
 "Casual": "カジュアル",
-"Tools Key (⋮)": "ツールキー（⋮）",
-"One ⋮ key instead of the globe, emoji and mic in the bottom row. Tap it for a small bar with every tool": "下の列の地球儀・絵文字・マイクの代わりに⋮キーを1つ。タップすると全ツールの小さなバーが開きます",
-"Turn off Keys Below the Keyboard to use it: one ⋮ key then holds the globe, emoji, mic and more": "使うには「キーボード下のキー」をオフにしてください。⋮キー1つに地球儀・絵文字・マイクなどがまとまります",
+"Tools on 123 (Hold)": "123長押しでツール",
+"Globe, emoji and mic leave the bottom row, so comma and period get more room. Hold 123 for a small bar with every tool": "地球儀、絵文字、マイクが下の列から外れ、読点とピリオドが広くなります。123を長押しするとすべてのツールがある小さなバーが開きます",
+"Turn off Keys Below the Keyboard to use it: holding 123 then opens the globe, emoji, mic and more": "使うには「キーボードの下のキー」をオフにしてください：123を長押しすると地球儀、絵文字、マイクなどが開きます",
 "Next Keyboard": "次のキーボード",
 "Paste": "ペースト",
-"In the ⋮ Tools key (Keys Below the Keyboard is off)": "⋮ツールキーの中（「キーボード下のキー」はオフ）",
+"In the Tools bar: hold 123 (Keys Below the Keyboard is off)": "ツールバー内：123を長押し（「キーボードの下のキー」はオフ）",
 "Keyboard": "キーボード",
 "Typing": "入力",
 "Languages": "言語",
@@ -747,5 +747,6 @@
 "Numbers & Symbols on Letters": "文字キーに数字と記号",
 "One tap: hold q–p for 1–0 and the other letters for symbols like @ # & ( ) ! ?, with popups after 200 ms": "ワンタップ：q–p 長押しで 1–0、ほかの文字で @ # & ( ) ! ? などの記号。ポップアップは 200 ms",
 "Numbers and symbols are now on the letter keys": "数字と記号が文字キーに入りました",
-"Popup Delay": "ポップアップの遅延"
+"Popup Delay": "ポップアップの遅延",
+"Hint Size": "ヒントのサイズ"
 }

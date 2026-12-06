@@ -603,12 +603,12 @@
 "Serif": "З зарубками",
 "Monospace": "Моноширинний",
 "Casual": "Рукописний",
-"Tools Key (⋮)": "Клавіша інструментів (⋮)",
-"One ⋮ key instead of the globe, emoji and mic in the bottom row. Tap it for a small bar with every tool": "Одна клавіша ⋮ замість глобуса, емодзі та мікрофона в нижньому ряду. Торкніться її, щоб відкрити невелику панель з усіма інструментами",
-"Turn off Keys Below the Keyboard to use it: one ⋮ key then holds the globe, emoji, mic and more": "Вимкніть «Клавіші під клавіатурою», щоб нею користуватися: одна клавіша ⋮ збере глобус, емодзі, мікрофон та інше",
+"Tools on 123 (Hold)": "Інструменти на 123 (утримувати)",
+"Globe, emoji and mic leave the bottom row, so comma and period get more room. Hold 123 for a small bar with every tool": "Глобус, емодзі й мікрофон зникають із нижнього ряду, тож кома й крапка мають більше місця. Утримуйте 123 для маленької панелі з усіма інструментами",
+"Turn off Keys Below the Keyboard to use it: holding 123 then opens the globe, emoji, mic and more": "Вимкніть «Клавіші під клавіатурою», щоб скористатися: утримання 123 відкриває глобус, емодзі, мікрофон та інше",
 "Next Keyboard": "Наступна клавіатура",
 "Paste": "Вставити",
-"In the ⋮ Tools key (Keys Below the Keyboard is off)": "У клавіші інструментів ⋮ («Клавіші під клавіатурою» вимкнено)",
+"In the Tools bar: hold 123 (Keys Below the Keyboard is off)": "На панелі інструментів: утримуйте 123 («Клавіші під клавіатурою» вимкнено)",
 "Keyboard": "Клавіатура",
 "Typing": "Введення",
 "Languages": "Мови",
@@ -747,5 +747,6 @@
 "Numbers & Symbols on Letters": "Цифри й символи на літерах",
 "One tap: hold q–p for 1–0 and the other letters for symbols like @ # & ( ) ! ?, with popups after 200 ms": "Одне торкання: утримуйте q–p для 1–0, а інші літери для символів на кшталт @ # & ( ) ! ?, спливні вікна через 200 мс",
 "Numbers and symbols are now on the letter keys": "Цифри й символи тепер на клавішах літер",
-"Popup Delay": "Затримка спливних вікон"
+"Popup Delay": "Затримка спливних вікон",
+"Hint Size": "Розмір підказок"
 }
