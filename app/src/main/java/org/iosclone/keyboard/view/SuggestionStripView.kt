@@ -56,7 +56,20 @@ class SuggestionStripView @JvmOverloads constructor(
         set(v) { if (field != v) { field = v; invalidate() } }
 
     private var theme: ThemeColors = ThemeColors.Light
-    private val slots = arrayOf("", "", "")
+    /**
+     * Words in the bar: 0 = left, 1 = centre (most likely / autocorrection), 2 = right,
+     * 3 and 4 = extra words when the bar shows 4 or 5 (Settings › Suggestions).
+     */
+    private val slots = arrayOf("", "", "", "", "")
+    /** Settings › Suggestions: 3, 4 or 5 words. */
+    var slotCount = 3
+        set(v) { val c = v.coerceIn(3, 5); if (field != c) { field = c; invalidate() } }
+    /** Which word sits at each position, left to right (the best guess stays in the middle). */
+    private fun order(): IntArray = when (slotCount) {
+        4 -> intArrayOf(0, 1, 2, 3)
+        5 -> intArrayOf(3, 0, 1, 2, 4)
+        else -> intArrayOf(0, 1, 2)
+    }
     private var raw = ""
     private var autocorrectSlot = -1
     private var emojiSlot = -1
@@ -72,7 +85,7 @@ class SuggestionStripView @JvmOverloads constructor(
     private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val linePaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val rect = RectF()
-    private val slotRects = Array(3) { RectF() }
+    private val slotRects = Array(5) { RectF() }
     private val orbRect = RectF()
     private val clipRect = RectF()
     private val pasteRect = RectF()
@@ -102,6 +115,8 @@ class SuggestionStripView @JvmOverloads constructor(
         slots[0] = result.leftCandidate
         slots[1] = result.centerCandidate
         slots[2] = result.suggestedEmoji ?: result.rightCandidate
+        slots[3] = result.extraCandidates.getOrNull(0).orEmpty()
+        slots[4] = result.extraCandidates.getOrNull(1).orEmpty()
         emojiSlot = if (result.suggestedEmoji != null) 2 else -1
         autocorrectSlot = if (result.isAutocorrectCandidate && result.centerCandidate.isNotBlank() &&
             !result.centerCandidate.equals(raw, ignoreCase = true)) 1 else -1
@@ -109,7 +124,9 @@ class SuggestionStripView @JvmOverloads constructor(
     }
 
     /** Tests: the three words currently in the bar. */
-    fun visibleSuggestionsForTest(): List<String> = slots.toList()
+    fun visibleSuggestionsForTest(): List<String> = slots.take(3)
+    /** Tests: every word shown, left to right. */
+    fun shownSuggestionsForTest(): List<String> = order().map { slots[it] }
 
     fun clearSuggestions() {
         slots.fill("")
@@ -149,7 +166,7 @@ class SuggestionStripView @JvmOverloads constructor(
         invalidate()
     }
 
-    fun hasSuggestions() = slots.any { it.isNotBlank() }
+    fun hasSuggestions() = order().any { slots[it].isNotBlank() }
 
     // ---------------------------------------------------------------- layout
 
@@ -164,8 +181,9 @@ class SuggestionStripView @JvmOverloads constructor(
         if (incognito) { incognitoRect.set(left, 0f, left + 28f * d, h); left += 28f * d }
         if (showClipboardButton) { clipRect.set(right - btn, 0f, right, h); right -= btn }
         if (showToolsButton) { toolsRect.set(right - btn * 0.8f, 0f, right, h); right -= btn * 0.8f }
-        val slotW = (right - left) / 3f
-        for (i in 0..2) slotRects[i].set(left + slotW * i, 0f, left + slotW * (i + 1), h)
+        val n = slotCount
+        val slotW = (right - left) / n
+        for (i in 0 until 5) if (i < n) slotRects[i].set(left + slotW * i, 0f, left + slotW * (i + 1), h) else slotRects[i].setEmpty()
         pasteRect.setEmpty()
         // A fresh copy is offered whenever no word is being typed (iOS): over next-word
         // guesses too; typing a word brings its suggestions back.
@@ -218,7 +236,7 @@ class SuggestionStripView @JvmOverloads constructor(
 
         val st = status
         if (st != null) {
-            val area = RectF(slotRects[0].left, 0f, slotRects[2].right, height.toFloat())
+            val area = RectF(slotRects[0].left, 0f, slotRects[slotCount - 1].right, height.toFloat())
             drawText(canvas, st, area, theme.textSecondary, 15.5f, bold = false, ellipsizeStart = true)
             return
         }
@@ -235,14 +253,17 @@ class SuggestionStripView @JvmOverloads constructor(
         if (!hasSuggestions()) return
         linePaint.color = theme.separator
         linePaint.strokeWidth = maxOf(1f, 0.75f * d)
-        for (i in 1..2) {
-            val x = slotRects[i].left
+        for (pos in 1 until slotCount) {
+            val x = slotRects[pos].left
             canvas.drawLine(x, height * 0.28f, x, height * 0.72f, linePaint)
         }
-        for (i in 0..2) {
+        val ord = order()
+        val wordSize = when (slotCount) { 4 -> 15.5f; 5 -> 14.5f; else -> 16.5f }
+        for (pos in ord.indices) {
+            val i = ord[pos]
             val text = slots[i]
             if (text.isBlank()) continue
-            val r = slotRects[i]
+            val r = slotRects[pos]
             if (i == autocorrectSlot || pressed == i) {
                 fillPaint.color = if (pressed == i) theme.selectionFill else theme.suggestionAutocorrectBackground
                 rect.set(r.left + 4f * d, r.top + 6f * d, r.right - 4f * d, r.bottom - 6f * d)
@@ -251,7 +272,7 @@ class SuggestionStripView @JvmOverloads constructor(
             val quoted = raw.isNotEmpty() && i != autocorrectSlot && text.equals(raw, ignoreCase = true)
             val display = if (quoted) "“$text”" else text
             if (i == emojiSlot) drawText(canvas, display, r, theme.suggestionStripText, 21f, emoji = true)
-            else drawText(canvas, display, r, theme.suggestionStripText, 16.5f)
+            else drawText(canvas, display, r, theme.suggestionStripText, wordSize)
         }
     }
 
@@ -370,7 +391,8 @@ class SuggestionStripView @JvmOverloads constructor(
         if (!clipRect.isEmpty && clipRect.contains(x, y)) return CLIP
         if (!toolsRect.isEmpty && toolsRect.contains(x, y)) return TOOLS
         if (!pasteRect.isEmpty && pasteRect.contains(x, y)) return PASTE
-        for (i in 0..2) if (slotRects[i].contains(x, y) && slots[i].isNotBlank()) return i
+        val ord = order()
+        for (pos in ord.indices) if (slotRects[pos].contains(x, y) && slots[ord[pos]].isNotBlank()) return ord[pos]
         return NONE
     }
 

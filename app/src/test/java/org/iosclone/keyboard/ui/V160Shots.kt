@@ -303,9 +303,9 @@ class V160Shots {
             enabledLanguages = listOf(LanguageLayout.QWERTY, LanguageLayout.SPANISH) }
         h.service.onModeChange(KeyboardMode.LOWERCASE); h.settle()
         save("tools_key", shot(h))
-        val key = h.keyOf(org.iosclone.keyboard.layout.KeyType.DICTATION)
+        val key = h.keyOf(org.iosclone.keyboard.layout.KeyType.SWITCH_NUMERIC)
         org.iosclone.keyboard.view.ToolsBar.savedFraction = null
-        h.tapKey(key); h.settle()
+        h.holdKey(key); h.settle()
         val popup = org.iosclone.keyboard.view.ToolsBar.lastForTest()!!.popupForTest()!!
         val content = popup.contentView
         content.measure(View.MeasureSpec.makeMeasureSpec(popup.width, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(popup.height, View.MeasureSpec.EXACTLY))

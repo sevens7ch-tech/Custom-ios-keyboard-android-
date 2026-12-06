@@ -602,12 +602,12 @@ Condensé
 Serif
 Chasse fixe
 Décontracté
-Touche Outils (⋮)
-Une touche ⋮ à la place du globe, des emoji et du micro dans la rangée du bas. Touchez-la pour une petite barre avec tous les outils
-Désactivez « Touches sous le clavier » pour l’utiliser : une touche ⋮ regroupe alors le globe, les emoji, le micro et plus
+Outils sur 123 (maintenir)
+Le globe, l’emoji et le micro quittent la rangée du bas : la virgule et le point ont plus de place. Maintenez 123 pour une petite barre avec tous les outils
+Désactivez « Touches sous le clavier » pour l’utiliser : maintenir 123 ouvre alors le globe, l’emoji, le micro et plus
 Clavier suivant
 Coller
-Dans la touche Outils ⋮ (« Touches sous le clavier » est désactivé)
+Dans la barre d’outils : maintenez 123 (« Touches sous le clavier » est désactivé)
 Clavier
 Saisie
 Langues
@@ -747,3 +747,15 @@ Chiffres et symboles sur les lettres
 Une touche : maintenez q–p pour 1–0 et les autres lettres pour des symboles comme @ # & ( ) ! ?, bulles après 200 ms
 Les chiffres et symboles sont maintenant sur les lettres
 Délai des bulles
+Taille des indications
+Affiche la barre de suggestions iOS au-dessus des touches
+3 mots
+4 mots
+5 mots
+Suggestions
+Nombre de mots affichés dans la barre de suggestions
+Meilleure traduction avec l’IA
+Grammaire naturelle : dès que vous faites une pause, votre service d’IA traduit à nouveau le texte (Internet requis ; le texte est envoyé à ce service)
+Configurez un service d’IA (Outils d’écriture) pour traduire avec une grammaire naturelle ; en attendant, la traduction se fait sur votre téléphone
+! et ? à côté des lettres
+Clavier allemand : un point d’exclamation à gauche du Y et un point d’interrogation à droite du M comblent les vides de la rangée du bas

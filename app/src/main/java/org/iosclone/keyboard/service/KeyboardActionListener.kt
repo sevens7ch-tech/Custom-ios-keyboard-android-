@@ -29,6 +29,9 @@ interface KeyboardActionListener {
     /** Globe or emoji key held: show the keyboard menu anchored at [anchor] (view coordinates). */
     fun onGlobeLongPress(anchor: RectF) {}
 
+    /** "123" held on the letters page: open the Tools bar (globe, emoji, mic, clipboard…). */
+    fun onToolsLongPress() {}
+
     /** "⋯" tapped on a wide screen: show Split / Full. */
     fun onLayoutMenuRequested(anchor: RectF) {}
 

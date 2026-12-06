@@ -602,12 +602,12 @@ Condensato
 Serif
 Monospazio
 Informale
-Tasto Strumenti (⋮)
-Un tasto ⋮ al posto di globo, emoji e microfono nella riga in basso. Toccalo per una piccola barra con tutti gli strumenti
-Disattiva «Tasti sotto la tastiera» per usarlo: un tasto ⋮ raccoglie globo, emoji, microfono e altro
+Strumenti su 123 (tieni premuto)
+Globo, emoji e microfono escono dalla riga in basso, così virgola e punto hanno più spazio. Tieni premuto 123 per una piccola barra con tutti gli strumenti
+Disattiva «Tasti sotto la tastiera» per usarlo: tenendo premuto 123 si aprono globo, emoji, microfono e altro
 Tastiera successiva
 Incolla
-Nel tasto Strumenti ⋮ («Tasti sotto la tastiera» è disattivato)
+Nella barra Strumenti: tieni premuto 123 («Tasti sotto la tastiera» è disattivato)
 Tastiera
 Scrittura
 Lingue
@@ -747,3 +747,15 @@ Numeri e simboli sulle lettere
 Un tocco: tieni premuto q–p per 1–0 e le altre lettere per simboli come @ # & ( ) ! ?, popup dopo 200 ms
 Numeri e simboli ora sono sui tasti delle lettere
 Ritardo dei popup
+Dimensione dei suggerimenti
+Mostra la barra dei suggerimenti iOS sopra i tasti
+3 parole
+4 parole
+5 parole
+Suggerimenti
+Quante parole mostra la barra dei suggerimenti
+Traduzione migliore con l’IA
+Grammatica naturale: quando smetti di scrivere, il tuo servizio di IA traduce di nuovo il testo (serve internet; il testo viene inviato a quel servizio)
+Configura un servizio di IA (Strumenti di scrittura) per tradurre con una grammatica naturale; fino ad allora la traduzione avviene sul telefono
+! e ? accanto alle lettere
+Tastiera tedesca: un punto esclamativo a sinistra della Y e un punto interrogativo a destra della M riempiono gli spazi della riga inferiore

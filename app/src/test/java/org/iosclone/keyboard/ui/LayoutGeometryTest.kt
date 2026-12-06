@@ -137,4 +137,40 @@ class LayoutGeometryTest {
         assertTrue(l.dictationButtonBounds.centerX() > l.globeButtonBounds.centerX())
         assertTrue(!l.layoutMenuButtonBounds.isEmpty)
     }
+
+    @Test
+    fun periodAndCommaBesideSpace_areWideAndHoldPunctuation() {
+        val layout = KeyboardLayoutFactory.createLayout(
+            language = LanguageLayout.QWERTZ, mode = KeyboardMode.LOWERCASE,
+            showPeriodKey = true, showCommaKey = true
+        ).apply { measure(393f * d, 300f * d, d, 20f * d) }
+        val bottom = layout.rows.last()
+        val dot = bottom.first { it.label == "." }
+        val comma = bottom.first { it.label == "," }
+        val letter = layout.rows[0][0]
+        assertTrue("wider than a letter key", dot.bounds.width() > letter.bounds.width() * 1.2f)
+        assertTrue(comma.bounds.width() > letter.bounds.width() * 1.2f)
+        assertTrue("? and ! on the period key", dot.accents.containsAll(listOf("?", "!")))
+        assertEquals(".", dot.accents.first())
+        assertEquals(",", comma.accents.first())
+        // Most of the key is the key, not the space bar.
+        val inner = if (bottom[bottom.indexOf(dot) - 1].keyType == KeyType.SPACE) dot.bounds.left + dot.bounds.width() * 0.3f else dot.bounds.right - dot.bounds.width() * 0.3f
+        assertEquals(".", layout.findKeyAt(inner, dot.bounds.centerY())?.label)
+    }
+
+    @Test
+    fun germanBottomLetterRow_getsExclamationAndQuestionMark() {
+        val layout = KeyboardLayoutFactory.createLayout(LanguageLayout.QWERTZ, KeyboardMode.LOWERCASE, punctInLetterRow = true)
+            .apply { measure(393f * d, 300f * d, d, 20f * d) }
+        val row = layout.rows[2]
+        assertEquals(listOf("⇧", "!", "y", "x", "c", "v", "b", "n", "m", "?", "⌫"), row.map { it.label })
+        val y = row.first { it.label == "y" }
+        val q = layout.rows[0].first { it.label == "q" }
+        assertTrue("letters stay nearly as wide as above", y.bounds.width() > q.bounds.width() * 0.9f)
+        assertEquals(listOf("!", "¡"), row[1].accents)
+        assertEquals(listOf("?", "¿"), row[9].accents)
+        // Off, and on keyboards without the gaps: unchanged.
+        assertEquals(9, KeyboardLayoutFactory.createLayout(LanguageLayout.QWERTZ, KeyboardMode.LOWERCASE).rows[2].size)
+        assertEquals(9, KeyboardLayoutFactory.createLayout(LanguageLayout.QWERTY, KeyboardMode.LOWERCASE, punctInLetterRow = true).rows[2].size)
+    }
 }

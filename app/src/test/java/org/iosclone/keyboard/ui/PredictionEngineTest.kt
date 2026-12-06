@@ -163,4 +163,67 @@ class PredictionEngineTest {
         assertEquals("hello", lex.lookup("helo").first().term)
         assertEquals(listOf("hello", "help"), lex.completions("hel", 3).map { it.term })
     }
+
+    @Test fun germanNounsGetTheirCapital() {
+        val de = engine(LanguageLayout.QWERTZ)
+        // "-ung", "-heit", "-keit" … are always nouns: completions and the fix on space are capitalised.
+        assertEquals("Zeitung", de.preferredFormForTest("zeitung"))
+        assertEquals("Gesundheit", de.preferredFormForTest("gesundheit"))
+        assertEquals("machen", de.preferredFormForTest("machen"))
+        val r = de.getSuggestions("zeitung", listOf("die"), autocorrectEnabled = true)
+        assertTrue(r.isAutocorrectCandidate)
+        assertEquals("Zeitung", r.centerCandidate)
+        // Words the user writes with a capital inside sentences are learned.
+        repeat(3) { de.onWordCommitted("Haus", previousWords = listOf("das")) }
+        assertEquals("Haus", de.preferredFormForTest("haus"))
+        assertEquals("Haus", de.getSuggestions("haus", listOf("das"), autocorrectEnabled = true).centerCandidate)
+        de.forgetEverythingLearned()
+    }
+
+    @Test fun ownPhrasesArePerKeyboard() {
+        val de = engine(LanguageLayout.QWERTZ)
+        de.resetPersonalForTest()
+        repeat(6) { de.onWordCommitted("baustelle", previousWords = listOf("zur")) }
+        val slots = de.getSuggestions("", listOf("zur")).slots()
+        assertTrue("learned phrase predicted: $slots", "Baustelle" in slots || "baustelle" in slots)
+        de.forgetEverythingLearned()
+    }
+
+    @Test fun nextWordBarIsNeverEmptyMidSentence() {
+        val e = engine()
+        val slots = e.getSuggestions("", listOf("xqzvbnmw")).slots().filter { it.isNotEmpty() }
+        assertTrue("three predictions: $slots", slots.size >= 2)
+    }
+
+    @Test fun englishSentenceOnGermanKeyboard_predictsEnglish() {
+        val de = engine(LanguageLayout.QWERTZ)
+        de.setSecondaryLanguages(listOf(LanguageLayout.QWERTY))
+        var t = System.currentTimeMillis() + 15_000
+        while (LanguageLayout.QWERTY !in de.secondaryLanguagesForTest() && System.currentTimeMillis() < t) Thread.sleep(50)
+        // "you", "like" are in the German word list too, but far more common in English.
+        val words = listOf("i", "would", "like", "to")
+        assertEquals(LanguageLayout.QWERTY, de.sentenceLanguageForTest(words))
+        assertEquals(null, de.sentenceLanguageForTest(listOf("ich", "bin", "heute", "nicht")))
+        t = System.currentTimeMillis() + 30_000
+        while (!de.sentenceDataReadyForTest(LanguageLayout.QWERTY) && System.currentTimeMillis() < t) Thread.sleep(50)
+        val r = de.getSuggestions("", words)
+        val shown = r.slots() + r.extraCandidates
+        assertTrue("English next words: $shown", shown.any { it in listOf("go", "see", "have", "be", "know", "learn", "do", "get") })
+    }
+
+    @Test fun moreWordsForAWiderBar() {
+        val e = engine()
+        assertTrue(e.getSuggestions("", listOf("i", "would", "like", "to")).extraCandidates.size == 2)
+        assertTrue(e.getSuggestions("th", listOf("i", "think")).extraCandidates.isNotEmpty())
+    }
+
+    @Test fun wordInTheMiddleOfATextGetsAlternatives() {
+        val e = engine()
+        // A typo: its fixes.
+        assertTrue(e.alternativesInContext("hause", listOf("i", "like", "this"), "very").take(3).contains("house"))
+        // A real word that doesn't fit the sentence: the one that does comes first-ish.
+        assertTrue(e.alternativesInContext("by", listOf("i", "want", "to"), "a").take(3).contains("buy"))
+        // Never the word itself.
+        assertFalse(e.alternativesInContext("house", listOf("my"), "is").contains("house"))
+    }
 }

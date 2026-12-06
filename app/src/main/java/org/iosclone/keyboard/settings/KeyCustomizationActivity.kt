@@ -115,7 +115,10 @@ class KeyCustomizationActivity : ComponentActivity() {
             Text("Tap a key to edit it.", fontSize = 15.sp,
                 color = if (dark) IOSDarkTextSecondary else IOSLightTextSecondary, modifier = Modifier.padding(start = 16.dp, bottom = 12.dp))
 
-            KeyboardPreview(prefs, config, selectedKeyId = selected, pickMode = true) { selected = it }
+            // Your own keyboard (German shows ö ä ü, so they get hints and long-press characters too).
+            val previewLanguage = prefs.enabledLanguages.firstOrNull { org.iosclone.keyboard.layout.KeyboardLayoutFactory.isEditable(it) }
+                ?: org.iosclone.keyboard.layout.LanguageLayout.QWERTY
+            KeyboardPreview(prefs, config, selectedKeyId = selected, pickMode = true, language = previewLanguage) { selected = it }
 
             IOSSectionHeader(title = "Key “${KeyIds.displayName(selected)}”")
             IOSGroupedCard {

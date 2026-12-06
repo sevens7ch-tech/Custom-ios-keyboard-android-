@@ -104,6 +104,7 @@ private fun IOSSettingsScreenContent(prefs: KeyboardPreferences, onAutoUpdateCha
     var autocorrect by remember { mutableStateOf(prefs.autocorrectEnabled) }
     var autoCapitalization by remember { mutableStateOf(prefs.autoCapitalizationEnabled) }
     var predictiveText by remember { mutableStateOf(prefs.predictiveTextEnabled) }
+    var suggestionCount by remember { mutableStateOf(prefs.suggestionCount) }
     var gestureTyping by remember { mutableStateOf(prefs.gestureTypingEnabled) }
     var doubleSpacePeriod by remember { mutableStateOf(prefs.doubleSpacePeriodEnabled) }
     var spacebarTrackpad by remember { mutableStateOf(prefs.spacebarTrackpadEnabled) }
@@ -145,6 +146,7 @@ private fun IOSSettingsScreenContent(prefs: KeyboardPreferences, onAutoUpdateCha
     var showPeriodKey by remember { mutableStateOf(prefs.showPeriodKey) }
     var gboardSymbols by remember { mutableStateOf(prefs.gboardSymbols) }
     var showCommaKey by remember { mutableStateOf(prefs.showCommaKey) }
+    var punctInLetterRow by remember { mutableStateOf(prefs.punctInLetterRow) }
     var showMicKey by remember { mutableStateOf(prefs.showMicKey) }
     var multilingual by remember { mutableStateOf(prefs.multilingualTyping) }
     var keysBelow by remember { mutableStateOf(prefs.keysBelowKeyboard) }
@@ -255,6 +257,7 @@ private fun IOSSettingsScreenContent(prefs: KeyboardPreferences, onAutoUpdateCha
     var clipboardAutoSuggest by remember { mutableStateOf(prefs.clipboardAutoSuggest) }
 
     var translationEnabled by remember { mutableStateOf(prefs.translationEnabled) }
+    var aiTranslate by remember { mutableStateOf(prefs.aiTranslate) }
     var showDownloads by remember { mutableStateOf(false) }
     var showLayoutEditor by remember { mutableStateOf(false) }
     var shareSummary by remember { mutableStateOf<org.iosclone.keyboard.settings.ShareSetup.Summary?>(null) }
@@ -846,13 +849,26 @@ private fun IOSSettingsScreenContent(prefs: KeyboardPreferences, onAutoUpdateCha
                 )
                 IOSSettingsToggleRow(
                     title = "Predictive Text Bar",
-                    subtitle = "Show 3-column iOS suggestion strip",
+                    subtitle = "Show the iOS suggestion strip above the keys",
                     checked = predictiveText,
                     onCheckedChange = {
                         predictiveText = it
                         prefs.predictiveTextEnabled = it
                     }
                 )
+                if (predictiveText) {
+                    val countLabels = listOf("3 Words", "4 Words", "5 Words")
+                    IOSSettingsActionRow(
+                        title = "Suggestions",
+                        subtitle = "How many words the prediction bar shows",
+                        trailingText = countLabels[suggestionCount - 3],
+                        onClick = {
+                            sheetSpec = IOSActionSheetSpec("Suggestions", countLabels, suggestionCount - 3) { which ->
+                                suggestionCount = which + 3; prefs.suggestionCount = suggestionCount
+                            }
+                        }
+                    )
+                }
                 IOSSettingsToggleRow(
                     title = "Glide / Gesture Typing",
                     subtitle = "Continuous swipe gestures across letters",
@@ -1289,6 +1305,15 @@ private fun IOSSettingsScreenContent(prefs: KeyboardPreferences, onAutoUpdateCha
                     }
                 )
                 IOSSettingsToggleRow(
+                    title = "! and ? Beside the Letters",
+                    subtitle = "German keyboard: an exclamation mark left of Y and a question mark right of M fill the gaps in the bottom letter row",
+                    checked = punctInLetterRow,
+                    onCheckedChange = {
+                        punctInLetterRow = it
+                        prefs.punctInLetterRow = it
+                    }
+                )
+                IOSSettingsToggleRow(
                     title = "Period Key (.) Near Spacebar",
                     subtitle = "Place full-stop key next to spacebar",
                     checked = showPeriodKey,
@@ -1310,9 +1335,9 @@ private fun IOSSettingsScreenContent(prefs: KeyboardPreferences, onAutoUpdateCha
                     onCheckedChange = { keysBelow = it; prefs.keysBelowKeyboard = it }
                 )
                 IOSSettingsToggleRow(
-                    title = "Tools Key (⋮)",
-                    subtitle = if (!keysBelow) "One ⋮ key instead of the globe, emoji and mic in the bottom row. Tap it for a small bar with every tool"
-                        else "Turn off Keys Below the Keyboard to use it: one ⋮ key then holds the globe, emoji, mic and more",
+                    title = "Tools on 123 (Hold)",
+                    subtitle = if (!keysBelow) "Globe, emoji and mic leave the bottom row, so comma and period get more room. Hold 123 for a small bar with every tool"
+                        else "Turn off Keys Below the Keyboard to use it: holding 123 then opens the globe, emoji, mic and more",
                     enabled = !keysBelow,
                     checked = toolsKey,
                     onCheckedChange = { toolsKey = it; prefs.toolsKey = it }
@@ -1326,7 +1351,7 @@ private fun IOSSettingsScreenContent(prefs: KeyboardPreferences, onAutoUpdateCha
                 IOSSettingsToggleRow(
                     title = "Emoji Key in Keyboard",
                     subtitle = if (keysBelow) "Next to 123 in the bottom row instead of below the keys"
-                        else if (toolsKey) "In the ⋮ Tools key (Keys Below the Keyboard is off)"
+                        else if (toolsKey) "In the Tools bar: hold 123 (Keys Below the Keyboard is off)"
                         else "Already in the bottom row (Keys Below the Keyboard is off)",
                     enabled = keysBelow,
                     checked = emojiKeyInRow || !keysBelow,
@@ -1438,6 +1463,14 @@ private fun IOSSettingsScreenContent(prefs: KeyboardPreferences, onAutoUpdateCha
                             prefs.translationTargetLang = codes[which]
                         }
                     }
+                )
+                IOSSettingsToggleRow(
+                    title = "Better Translation with AI",
+                    subtitle = if (prefs.aiConfigured) "Natural grammar: once you pause typing, your AI service translates the text again (needs internet; the text is sent to that service)"
+                        else "Set up an AI service (Writing Tools) to translate with natural grammar; until then translation runs on your phone",
+                    checked = aiTranslate,
+                    enabled = translationEnabled,
+                    onCheckedChange = { aiTranslate = it; prefs.aiTranslate = it }
                 )
                 IOSSettingsToggleRow(
                     title = "Translate Button",

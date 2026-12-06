@@ -130,7 +130,7 @@ class IOSInputMethodService : InputMethodService(), KeyboardActionListener {
             updateKeyboardLayout()
             rootFrame?.post { updateBottomGap() }
             // Prediction / autocorrect toggles show straight away in the bar.
-            if (!preferences.predictiveTextEnabled) suggestionStripView?.clearSuggestions()
+            if (!preferences.predictiveTextEnabled) clearShownSuggestions()
             else if (wordBuffer.isEmpty()) updateNextWordPredictions() else updateSuggestions()
         }
     }
@@ -738,7 +738,7 @@ class IOSInputMethodService : InputMethodService(), KeyboardActionListener {
         super.onStartInput(attribute, restarting)
         wordBuffer.clear()
         currentWordTouches.clear()
-        suggestionStripView?.clearSuggestions()
+        clearShownSuggestions()
     }
 
     override fun onStartInputView(info: EditorInfo?, restarting: Boolean) {
@@ -831,7 +831,8 @@ class IOSInputMethodService : InputMethodService(), KeyboardActionListener {
         if (keyboardView?.isTrackpadMode == true) return
         noticeAppPaste()
         if (newSelStart == newSelEnd && wordBuffer.isEmpty()) {
-            checkCursorWordForSuggestions()
+            // A jump (tap into the text, cursor keys) rather than the keyboard's own typing.
+            checkCursorWordForSuggestions(jumped = kotlin.math.abs(newSelStart - oldSelStart) > 1 || oldSelStart != oldSelEnd)
             refreshAutoCapitalization()
         } else {
         }
@@ -885,31 +886,40 @@ class IOSInputMethodService : InputMethodService(), KeyboardActionListener {
     private var cursorWordFix: Pair<Int, Int>? = null // (chars before cursor, chars after)
 
     /**
-     * Cursor moved into a misspelled word (or one that was just autocorrected): show
-     * fixes in the prediction bar — tapping one replaces the whole word. No pop-ups.
+     * The cursor was put on a word in the text (tap into the middle of a longer text):
+     * the prediction bar offers other words for it, judged by the words before and after
+     * it: fixes for a typo, and for a real word the near words that fit the sentence
+     * better ("das" → "dass"), its capitals ("haus" → "Haus") and its other forms.
+     * Tapping one replaces the whole word. No pop-ups.
      */
-    private fun checkCursorWordForSuggestions() {
+    private fun checkCursorWordForSuggestions(jumped: Boolean = true) {
         cursorWordFix = null
+        if (!preferences.predictiveTextEnabled) return
         try {
             val ic = currentInputConnection ?: return
-            val textBefore = ic.getTextBeforeCursor(40, 0)?.toString() ?: ""
-            val textAfter = ic.getTextAfterCursor(40, 0)?.toString() ?: ""
+            val textBefore = ic.getTextBeforeCursor(200, 0)?.toString() ?: ""
+            val textAfter = ic.getTextAfterCursor(60, 0)?.toString() ?: ""
             val wordBefore = textBefore.takeLastWhile { it.isLetter() || it == '\'' }
             val wordAfter = textAfter.takeWhile { it.isLetter() || it == '\'' }
             val currentWord = wordBefore + wordAfter
-            if (currentWord.length < 2 || wordAfter.isEmpty() && wordBefore.isEmpty()) return
-            // Only inside a word (not right after it while typing on).
-            if (wordAfter.isEmpty()) return
+            if (currentWord.length < 2) return
+            // Right after a word: only when the cursor was moved there (not while typing on).
+            if (wordAfter.isEmpty() && !jumped) return
             val undoRecord = dictionaryEngine.undoManager.shouldUndoOnDelete(textBefore)
-            if (dictionaryEngine.isKnownWord(currentWord) && undoRecord == null) return
-            val fixes = dictionaryEngine.getFuzzySuggestions(currentWord, limit = 3).toMutableList()
-            undoRecord?.originalTyped?.let { if (it !in fixes) fixes.add(0, it) }
-            if (fixes.isEmpty()) return
+            val previousWords = extractPreviousWords(textBefore.dropLast(wordBefore.length))
+            val nextWord = textAfter.drop(wordAfter.length).let { rest ->
+                if (rest.firstOrNull()?.isWhitespace() == true) rest.trimStart().takeWhile { it.isLetter() || it == '\'' } else null
+            }
             cursorWordFix = wordBefore.length to wordAfter.length
-            suggestionStripView?.setSuggestions(org.iosclone.keyboard.dictionary.AutocorrectResult(
-                centerCandidate = fixes[0], leftCandidate = fixes.getOrNull(1) ?: "", rightCandidate = fixes.getOrNull(2) ?: "",
-                isExactMatch = true, rawTypedWord = ""
-            ))
+            val original = undoRecord?.originalTyped?.takeIf { it != currentWord }
+            suggestAsync {
+                val alts = (listOfNotNull(original) + dictionaryEngine.alternativesInContext(currentWord, previousWords, nextWord, limit = 6))
+                    .filter { it != currentWord }.distinct()
+                org.iosclone.keyboard.dictionary.AutocorrectResult(
+                    centerCandidate = alts.getOrElse(0) { "" }, leftCandidate = alts.getOrElse(1) { "" }, rightCandidate = alts.getOrElse(2) { "" },
+                    isExactMatch = true, rawTypedWord = "", extraCandidates = alts.drop(3)
+                )
+            }
         } catch (e: Exception) {
             Log.e(tag, "checkCursorWordForSuggestions handled safely", e)
         }
@@ -1149,6 +1159,7 @@ class IOSInputMethodService : InputMethodService(), KeyboardActionListener {
         suggestionStripView?.showOrb = preferences.writingToolsEnabled
         suggestionStripView?.showClipboardButton = preferences.showClipboardButton
         suggestionStripView?.showToolsButton = preferences.toolsButtonInBar
+        suggestionStripView?.slotCount = preferences.suggestionCount
         emojiPickerView?.applyTheme(currentTheme)
         emojiPickerView?.showMic = preferences.dictationEnabled && preferences.showMicKey
         clipboardDrawerView?.historyEnabled = preferences.clipboardHistoryEnabled
@@ -1197,9 +1208,10 @@ class IOSInputMethodService : InputMethodService(), KeyboardActionListener {
             showNumberRow = preferences.showNumberRow,
             showPeriodKey = preferences.showPeriodKey,
             showCommaKey = preferences.showCommaKey,
-            // Tools Key: one ⋮ key (in the mic's place) instead of globe, emoji and mic in the row.
+            // Tools Key: globe, emoji and mic leave the row; holding 123 opens them in the Tools bar
+            // (the row keeps only 123, "," / ".", space and return, so the punctuation keys get room).
             emojiInRow = !tools && (shortLand || emojiInRowPref || !preferences.keysBelowKeyboard),
-            dictationInRow = tools || (shortLand || !preferences.keysBelowKeyboard) && micSlotShown(),
+            dictationInRow = !tools && (shortLand || !preferences.keysBelowKeyboard) && micSlotShown(),
             // 2+ keyboards with the emoji key under the keys: the globe moves next to 123.
             globeInRow = !tools && multi && !shortLand && (!preferences.keysBelowKeyboard || !emojiInRowPref),
             numberHints = preferences.longPressNumbers,
@@ -1208,6 +1220,7 @@ class IOSInputMethodService : InputMethodService(), KeyboardActionListener {
             customSymbols = preferences.customSymbols,
             gboardSymbols = preferences.gboardSymbols,
             customRows = preferences.customLetterRows(currentLanguage),
+            punctInLetterRow = preferences.punctInLetterRow && !split,
             fieldKind = if (preferences.webKeys && !emojiSearchActive && !translateActive && !wtDescribeActive) fieldKind else KeyboardLayoutFactory.FIELD_TEXT,
             symbolHints = preferences.symbolHints,
             customHints = preferences.customHints,
@@ -1226,7 +1239,8 @@ class IOSInputMethodService : InputMethodService(), KeyboardActionListener {
             }
             barShowsMic = micSlotShown() && preferences.keysBelowKeyboard
             micIsTranslate = !tools && translateKeyOn()
-            micIsTools = tools
+            micIsTools = false
+            toolsOnSwitchKey = tools
             barShowsLayoutMenu = wide
             // Nothing left in the bar under the keys (emoji key moved in, mic hidden): collapse it.
             if (!shortLand && barLeftKey == null && !barShowsMic && !wide) barHeightDp = 14f * preferences.spaceBelowPercent / 100f
@@ -1536,7 +1550,7 @@ class IOSInputMethodService : InputMethodService(), KeyboardActionListener {
                 }
                 wordBuffer.clear()
                 currentWordTouches.clear()
-                suggestionStripView?.clearSuggestions()
+                clearShownSuggestions()
                 // New line (or the field sent and cleared): sentence-start predictions, like iOS,
                 // once the app has applied the Enter.
                 keyboardView?.post { refreshAutoCapitalization(); updateNextWordPredictions() }
@@ -1831,6 +1845,11 @@ class IOSInputMethodService : InputMethodService(), KeyboardActionListener {
     override fun accentIndexAt(screenX: Float): Int? = suggestionStripView?.accentIndexAtScreenX(screenX)
 
     /** Globe / emoji held: the iOS keyboard menu (SS: Keyboard Settings…, languages, Emoji…). */
+    /** "123" held on the letters page: the Tools bar. */
+    override fun onToolsLongPress() {
+        showToolsBar(null)
+    }
+
     override fun onGlobeLongPress(anchor: RectF) {
         val kv = keyboardView ?: return
         openMenu?.dismiss()
@@ -2139,7 +2158,7 @@ class IOSInputMethodService : InputMethodService(), KeyboardActionListener {
         // iOS shows the other guesses so a wrong swipe is one tap to fix.
         val alts = words.drop(1)
         if (alts.isNotEmpty() && preferences.predictiveTextEnabled) {
-            suggestionStripView?.setSuggestions(org.iosclone.keyboard.dictionary.AutocorrectResult(
+            showSuggestions(org.iosclone.keyboard.dictionary.AutocorrectResult(
                 centerCandidate = alts.getOrNull(0) ?: "", leftCandidate = top, rightCandidate = alts.getOrNull(1) ?: "",
                 isExactMatch = true, rawTypedWord = ""
             ))
@@ -2288,10 +2307,13 @@ class IOSInputMethodService : InputMethodService(), KeyboardActionListener {
         cursorWordFix?.let { (before, after) ->
             // Replace the word the cursor is in.
             cursorWordFix = null
+            val old = (ic.getTextBeforeCursor(before, 0)?.toString().orEmpty() + ic.getTextAfterCursor(after, 0)?.toString().orEmpty())
             ic.beginBatchEdit()
             ic.deleteSurroundingText(before, after)
             ic.commitText(candidate, 1)
             ic.endBatchEdit()
+            // A typo fixed this way is fixed by itself next time.
+            if (old.isNotEmpty() && !dictionaryEngine.isKnownWord(old) && candidate.all { it.isLetter() || it == '\'' }) dictionaryEngine.learnFix(old, candidate)
             dictionaryEngine.onWordCommitted(candidate)
             updateNextWordPredictions()
             return
@@ -2326,6 +2348,41 @@ class IOSInputMethodService : InputMethodService(), KeyboardActionListener {
         updateNextWordPredictions()
     }
 
+    // ---------------------------------------------------------------- suggestions off the UI thread
+
+    /**
+     * Suggestions are worked out on a background thread, so a key press never waits for the
+     * dictionary (it used to run on the UI thread after every letter: typing felt sticky
+     * on long words). Only the newest request is shown; anything shown directly cancels it.
+     */
+    private val suggestExecutor = java.util.concurrent.Executors.newSingleThreadExecutor { r ->
+        Thread(r, "keyboard-suggestions").apply { isDaemon = true; priority = Thread.NORM_PRIORITY - 1 }
+    }
+    private var suggestSeq = 0
+    /** Robolectric tests read the bar straight after a key: work it out in place there. */
+    private val inlineSuggestions = android.os.Build.FINGERPRINT == "robolectric"
+
+    private fun showSuggestions(result: org.iosclone.keyboard.dictionary.AutocorrectResult) {
+        suggestSeq++
+        suggestionStripView?.setSuggestions(result)
+    }
+
+    private fun clearShownSuggestions() {
+        suggestSeq++
+        suggestionStripView?.clearSuggestions()
+    }
+
+    private fun suggestAsync(compute: () -> org.iosclone.keyboard.dictionary.AutocorrectResult) {
+        val seq = ++suggestSeq
+        if (inlineSuggestions) { suggestionStripView?.setSuggestions(compute()); return }
+        try {
+            suggestExecutor.execute {
+                val r = try { compute() } catch (_: Exception) { return@execute }
+                mainHandler.post { if (seq == suggestSeq) suggestionStripView?.setSuggestions(r) }
+            }
+        } catch (_: java.util.concurrent.RejectedExecutionException) {}
+    }
+
     private fun updateSuggestions() {
         if (!preferences.predictiveTextEnabled || wordBuffer.isEmpty()) {
             updateNextWordPredictions()
@@ -2334,36 +2391,38 @@ class IOSInputMethodService : InputMethodService(), KeyboardActionListener {
         val ic = currentInputConnection ?: return
         val textBefore = ic.getTextBeforeCursor(100, 0)?.toString() ?: ""
         val previousWords = extractPreviousWords(textBefore)
-        val keyMatrix = wordKeyMatrix()
-        val result = dictionaryEngine.getSuggestions(
-            rawInput = wordBuffer.toString(),
-            previousWords = previousWords,
-            autocorrectEnabled = preferences.autocorrectEnabled,
-            touchPoints = currentWordTouches.takeIf { it.size == wordBuffer.length },
-            keyMatrix = keyMatrix
-        )
-        suggestionStripView?.setSuggestions(result)
+        // Copy: the layout refills its key map when it's measured again.
+        val keyMatrix = wordKeyMatrix()?.let { HashMap(it) }
+        // Snapshot what the background thread needs (the buffers keep changing as you type).
+        val raw = wordBuffer.toString()
+        val touches = currentWordTouches.takeIf { it.size == wordBuffer.length }?.toList()
+        val autocorrect = preferences.autocorrectEnabled
+        suggestAsync {
+            dictionaryEngine.getSuggestions(
+                rawInput = raw,
+                previousWords = previousWords,
+                autocorrectEnabled = autocorrect,
+                touchPoints = touches,
+                keyMatrix = keyMatrix
+            )
+        }
     }
 
     private fun updateNextWordPredictions() {
         if (!preferences.predictiveTextEnabled) {
-            suggestionStripView?.clearSuggestions()
+            clearShownSuggestions()
             return
         }
         val ic = currentInputConnection ?: return
         val textBefore = ic.getTextBeforeCursor(100, 0)?.toString() ?: ""
         // Mid-word (cursor right after letters) there is nothing to predict yet.
         if (textBefore.isNotEmpty() && (textBefore.last().isLetterOrDigit())) {
-            suggestionStripView?.clearSuggestions()
+            clearShownSuggestions()
             return
         }
         val previousWords = extractPreviousWords(textBefore)
-        val nextResult = dictionaryEngine.getSuggestions(
-            rawInput = "",
-            previousWords = previousWords,
-            autocorrectEnabled = preferences.autocorrectEnabled
-        )
-        suggestionStripView?.setSuggestions(nextResult)
+        val autocorrect = preferences.autocorrectEnabled
+        suggestAsync { dictionaryEngine.getSuggestions(rawInput = "", previousWords = previousWords, autocorrectEnabled = autocorrect) }
     }
 
     /**
@@ -2473,7 +2532,7 @@ class IOSInputMethodService : InputMethodService(), KeyboardActionListener {
         }
         cjkCandidates = words.distinctBy { it.text }
         val c = cjkCandidates.map { it.text }
-        suggestionStripView?.setSuggestions(org.iosclone.keyboard.dictionary.AutocorrectResult(
+        showSuggestions(org.iosclone.keyboard.dictionary.AutocorrectResult(
             centerCandidate = c.getOrNull(0) ?: "", leftCandidate = c.getOrNull(1) ?: "", rightCandidate = c.getOrNull(2) ?: "",
             isExactMatch = true, rawTypedWord = ""))
     }
@@ -2541,7 +2600,7 @@ class IOSInputMethodService : InputMethodService(), KeyboardActionListener {
         val rest = fullKey.drop(cand.consumes)
         ic.commitText(word, 1)
         reading.setLength(0); reading.append(rest)
-        if (reading.isNotEmpty()) showComposition() else { cjkCandidates = emptyList(); suggestionStripView?.clearSuggestions() }
+        if (reading.isNotEmpty()) showComposition() else { cjkCandidates = emptyList(); clearShownSuggestions() }
         return true
     }
 
@@ -2561,8 +2620,11 @@ class IOSInputMethodService : InputMethodService(), KeyboardActionListener {
 
     // ---------------------------------------------------------------- Translate
 
-    /** On-device translation (ML Kit); tests swap in a fake. */
-    var translator: org.iosclone.keyboard.translate.KeyboardTranslator = org.iosclone.keyboard.translate.MlKitTranslator()
+    /** On-device translation (ML Kit), refined by the AI service when one is set up; tests swap in a fake. */
+    var translator: org.iosclone.keyboard.translate.KeyboardTranslator = org.iosclone.keyboard.translate.SmartTranslator(this).also { t ->
+        // German typed in lower case gets its noun capitals before translating (better grammar).
+        t.germanCasing = { w -> if (currentLanguage == LanguageLayout.QWERTZ) dictionaryEngine.writtenForm(w) else w }
+    }
     private var translatePanel: org.iosclone.keyboard.view.TranslatePanelView? = null
     /** Translate takes up to this much pasted text at once. */
     private val TRANSLATE_MAX_CHARS = 5000
@@ -2816,11 +2878,22 @@ class IOSInputMethodService : InputMethodService(), KeyboardActionListener {
         if (text.isBlank()) { panel.showTranslation(""); return }
         translateJob = translateScope.launch {
             if (!immediate) kotlinx.coroutines.delay(220)
+            val src = text.trim()
+            var shown = false
             try {
-                val out = translator.translate(text.trim(), translateFrom, translateTo)
+                val out = translator.translate(src, translateFrom, translateTo)
                 translatePanel?.showTranslation(out)
+                shown = true
             } catch (e: kotlinx.coroutines.CancellationException) { throw e
-            } catch (_: Exception) { translatePanel?.showError(tr("Couldn't translate this.")) }
+            } catch (_: Exception) { }
+            // Once typing pauses, the AI service (if set up) translates again with better grammar.
+            try {
+                if (!immediate) kotlinx.coroutines.delay(650)
+                val better = translator.refine(src, translateFrom, translateTo)
+                if (better != null) { translatePanel?.showTranslation(better); shown = true }
+            } catch (e: kotlinx.coroutines.CancellationException) { throw e
+            } catch (_: Exception) { }
+            if (!shown) translatePanel?.showError(tr("Couldn't translate this."))
         }
     }
 
@@ -2954,6 +3027,7 @@ class IOSInputMethodService : InputMethodService(), KeyboardActionListener {
     override fun onDestroy() {
         getSharedPreferences("ios_keyboard_prefs", MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(prefListener)
         mainHandler.removeCallbacksAndMessages(null)
+        suggestExecutor.shutdownNow()
         clipboardHelper.stopListening()
         voiceDictationEngine.destroy()
         audioHapticFeedback.release()

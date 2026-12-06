@@ -602,12 +602,12 @@ Condensado
 Serif
 Monoespaçado
 Informal
-Tecla de ferramentas (⋮)
-Uma tecla ⋮ em vez do globo, emoji e microfone na fila de baixo. Toque nela para ver uma pequena barra com todas as ferramentas
-Desative «Teclas abaixo do teclado» para a usar: uma tecla ⋮ reúne o globo, o emoji, o microfone e mais
+Ferramentas no 123 (manter)
+O globo, o emoji e o microfone saem da fila inferior, assim a vírgula e o ponto ganham mais espaço. Mantenha 123 para uma pequena barra com todas as ferramentas
+Desative «Teclas abaixo do teclado» para usar: manter 123 abre o globo, o emoji, o microfone e mais
 Teclado seguinte
 Colar
-Na tecla de ferramentas ⋮ («Teclas abaixo do teclado» está desativado)
+Na barra de ferramentas: mantenha 123 («Teclas abaixo do teclado» está desativado)
 Teclado
 Digitação
 Idiomas
@@ -747,3 +747,15 @@ Números e símbolos nas letras
 Um toque: segure q–p para 1–0 e as outras letras para símbolos como @ # & ( ) ! ?, pop-ups após 200 ms
 Números e símbolos agora estão nas letras
 Atraso dos pop-ups
+Tamanho das dicas
+Mostra a barra de sugestões do iOS acima das teclas
+3 palavras
+4 palavras
+5 palavras
+Sugestões
+Quantas palavras a barra de previsão mostra
+Tradução melhor com IA
+Gramática natural: quando você para de digitar, seu serviço de IA traduz o texto de novo (precisa de internet; o texto é enviado a esse serviço)
+Configure um serviço de IA (Ferramentas de escrita) para traduzir com gramática natural; até lá a tradução é feita no telefone
+! e ? ao lado das letras
+Teclado alemão: um ponto de exclamação à esquerda do Y e um de interrogação à direita do M preenchem os espaços da fila inferior

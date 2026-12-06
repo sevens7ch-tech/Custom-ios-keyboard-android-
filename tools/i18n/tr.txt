@@ -602,12 +602,12 @@ Dar
 Serif
 Eş aralıklı
 Gündelik
-Araçlar Tuşu (⋮)
-Alt sırada küre, emoji ve mikrofon yerine tek bir ⋮ tuşu. Tüm araçların olduğu küçük bir çubuk için dokunun
-Kullanmak için “Klavyenin Altındaki Tuşlar”ı kapatın: tek bir ⋮ tuşu küreyi, emojiyi, mikrofonu ve fazlasını toplar
+Araçlar 123'te (basılı tut)
+Küre, emoji ve mikrofon alt satırdan çıkar, böylece virgül ve nokta daha fazla yer kazanır. Tüm araçların olduğu küçük çubuk için 123'e basılı tutun
+Kullanmak için "Klavyenin Altındaki Tuşlar"ı kapatın: 123'e basılı tutmak küre, emoji, mikrofon ve daha fazlasını açar
 Sonraki Klavye
 Yapıştır
-⋮ Araçlar tuşunda (“Klavyenin Altındaki Tuşlar” kapalı)
+Araç çubuğunda: 123'e basılı tutun ("Klavyenin Altındaki Tuşlar" kapalı)
 Klavye
 Yazma
 Diller
@@ -747,3 +747,15 @@ Harflerde sayılar ve semboller
 Tek dokunuş: 1–0 için q–p'yi, @ # & ( ) ! ? gibi semboller için diğer harfleri basılı tutun, açılır pencereler 200 ms'de
 Sayılar ve semboller artık harf tuşlarında
 Açılır pencere gecikmesi
+İpucu boyutu
+Tuşların üstünde iOS öneri çubuğunu gösterir
+3 kelime
+4 kelime
+5 kelime
+Öneriler
+Öneri çubuğunun kaç kelime gösterdiği
+Yapay zekâ ile daha iyi çeviri
+Doğal dilbilgisi: yazmaya ara verdiğinde yapay zekâ hizmetin metni yeniden çevirir (internet gerekir; metin bu hizmete gönderilir)
+Doğal dilbilgisiyle çeviri için bir yapay zekâ hizmeti kur (Yazma Araçları); o zamana kadar çeviri telefonda yapılır
+Harflerin yanında ! ve ?
+Almanca klavye: Y'nin solundaki ünlem ve M'nin sağındaki soru işareti alt harf satırındaki boşlukları doldurur

@@ -578,4 +578,18 @@ class WideScreenTouchTest {
         h.prefs.resetKeyboardWidth(); h.idle(300); h.settle()
         assertTrue(h.keyboard.layout!!.keyArea.width() < h.keyboard.width * 0.9f)
     }
+
+    /** Tapping into a word in the middle of a longer text: the bar offers words for it. */
+    @Test fun cursorOnAWordInTheTextOffersAlternatives() {
+        val h = TypingHarness()
+        h.service.onModeChange(KeyboardMode.LOWERCASE); h.settle()
+        h.ic.commitText("I like this hause very much", 1); h.idle(50)
+        val inWord = "I like this hau".length
+        h.field.setSelection(inWord); h.idle(20)
+        h.service.onUpdateSelection(27, 27, inWord, inWord, -1, -1); h.idle(50)
+        assertTrue("bar: ${h.suggestions}", "house" in h.suggestions)
+        // Tapping it replaces the whole word.
+        h.service.tapSuggestionForTest("house"); h.settle()
+        assertEquals("I like this house very much", h.text)
+    }
 }

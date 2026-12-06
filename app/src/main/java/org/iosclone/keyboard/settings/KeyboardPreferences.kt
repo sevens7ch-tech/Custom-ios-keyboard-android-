@@ -109,6 +109,14 @@ class KeyboardPreferences(context: Context) {
         get() = prefs.getBoolean("clipboard_auto_suggest", true)
         set(value) = prefs.edit().putBoolean("clipboard_auto_suggest", value).apply()
 
+    /**
+     * Translate: with an AI service set up, the translation is refined by it once typing
+     * pauses (natural grammar). The text being translated is sent to that service.
+     */
+    var aiTranslate: Boolean
+        get() = prefs.getBoolean("ai_translate", true)
+        set(value) = prefs.edit().putBoolean("ai_translate", value).apply()
+
     var translationEnabled: Boolean
         get() = prefs.getBoolean("translation_enabled", false)
         set(value) = prefs.edit().putBoolean("translation_enabled", value).apply()
@@ -565,6 +573,21 @@ class KeyboardPreferences(context: Context) {
     var backgroundStamp: Long
         get() = prefs.getLong("background_stamp", 0L)
         set(value) = prefs.edit().putLong("background_stamp", value).apply()
+
+    /** German (and Nordic) letters: "!" left of Y and "?" right of M fill the two gaps. */
+    var punctInLetterRow: Boolean
+        get() = prefs.getBoolean("punct_in_letter_row", true)
+        set(value) = prefs.edit().putBoolean("punct_in_letter_row", value).apply()
+
+    /** How many words the prediction bar shows (3, 4 or 5). */
+    var suggestionCount: Int
+        get() = prefs.getInt("suggestion_count", 3).coerceIn(3, 5)
+        set(value) = prefs.edit().putInt("suggestion_count", value.coerceIn(3, 5)).apply()
+
+    /** Size of the small hint characters on the keys, in % of the standard size (70–160). */
+    var hintSizePercent: Int
+        get() = prefs.getInt("hint_size_percent", 100).coerceIn(70, 160)
+        set(value) = prefs.edit().putInt("hint_size_percent", value.coerceIn(70, 160)).apply()
 
     /** Small symbol hints on letter keys, held for that symbol (Gboard style). */
     var symbolHints: Boolean

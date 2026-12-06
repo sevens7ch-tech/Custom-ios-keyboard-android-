@@ -61,4 +61,15 @@ class KeyboardLayoutFactoryTest {
         assertTrue(spaceIdx < periodIdx)
         assertTrue(periodIdx < returnIdx)
     }
+
+    @Test
+    fun numberRowHoldsFractions() {
+        val layout = KeyboardLayoutFactory.createLayout(LanguageLayout.QWERTZ, KeyboardMode.LOWERCASE, showNumberRow = true)
+        val one = layout.rows[0].first { it.label == "1" }
+        assertEquals("1", one.accents.first())
+        assertTrue(one.accents.containsAll(listOf("½", "⅓", "¼")))
+        assertTrue(layout.rows[0].first { it.label == "3" }.accents.contains("¾"))
+        val numbers = KeyboardLayoutFactory.createLayout(LanguageLayout.QWERTY, KeyboardMode.NUMERIC)
+        assertTrue(numbers.rows[0].first { it.label == "1" }.accents.contains("½"))
+    }
 }

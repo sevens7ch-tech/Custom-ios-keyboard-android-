@@ -15,6 +15,8 @@ interface KeyboardTranslator {
     /** Makes sure both languages are on the phone (downloads them once if needed). */
     suspend fun prepare(from: String, to: String)
     suspend fun translate(text: String, from: String, to: String): String
+    /** A better translation (AI), asked for once typing pauses; null = keep the first one. */
+    suspend fun refine(text: String, from: String, to: String): String? = null
     fun close() {}
 }
 

@@ -166,6 +166,16 @@ class TypingHarness(inputType: Int = EditorInfo.TYPE_CLASS_TEXT or EditorInfo.TY
         idle(90); t += 90
     }
 
+    /** One finger held on [k] past the long-press delay, then lifted. */
+    fun holdKey(k: org.iosclone.keyboard.layout.KeyDefinition, ms: Long = 700, slidePx: Float = 0f) {
+        val x = k.bounds.centerX(); val y = k.bounds.centerY()
+        keyboard.dispatchTouchEvent(android.view.MotionEvent.obtain(t, t, android.view.MotionEvent.ACTION_DOWN, x, y, 0)); val down = t
+        idle(ms); t += ms
+        if (slidePx != 0f) { keyboard.dispatchTouchEvent(android.view.MotionEvent.obtain(down, t, android.view.MotionEvent.ACTION_MOVE, x + slidePx, y, 0)); idle(20); t += 20 }
+        keyboard.dispatchTouchEvent(android.view.MotionEvent.obtain(down, t, android.view.MotionEvent.ACTION_UP, x + slidePx, y, 0))
+        idle(90); t += 90
+    }
+
     /**
      * Types [s] only by tapping keys on the keyboard view, like a person: shift for
      * capitals that auto-cap didn't give, 123 for punctuation and digits (the keyboard

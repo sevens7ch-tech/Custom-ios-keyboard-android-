@@ -528,6 +528,7 @@ fun KeysPopupsSection(
     var spaceText by remember { mutableStateOf(prefs.spaceBarText) }
     var webKeys by remember { mutableStateOf(prefs.webKeys) }
     var hints by remember { mutableStateOf(prefs.symbolHints) }
+    var hintSize by remember { mutableStateOf(prefs.hintSizePercent) }
     var order by remember { mutableStateOf(prefs.popupOrder) }
     var layoutsTick by remember { mutableIntStateOf(0) }
     val orders = listOf("hint" to "Hint First", "accents" to "Accents First", "mine" to "Yours First")
@@ -577,6 +578,13 @@ fun KeysPopupsSection(
             subtitle = "Small symbols on the letter keys; hold a key for its symbol (Gboard style)",
             checked = hints,
             onCheckedChange = { hints = it; prefs.symbolHints = it }
+        )
+        IOSSettingsSliderRow(
+            title = "Hint Size",
+            value = hintSize.toFloat(),
+            valueRange = 70f..160f,
+            onValueChange = { hintSize = ((it / 5f).toInt() * 5).coerceIn(70, 160); prefs.hintSizePercent = hintSize; PreviewTick.bump() },
+            valueDisplay = "$hintSize%"
         )
         IOSSettingsActionRow(
             title = "Popup Order",
