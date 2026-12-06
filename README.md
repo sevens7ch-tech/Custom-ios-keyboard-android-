@@ -20,3 +20,6 @@ qxmcu
 This is an independent, unofficial fan project. It is **not affiliated with, endorsed or sponsored by Apple Inc.** Apple, iOS, iPhone, Siri, Apple Intelligence and Liquid Glass are trademarks of Apple Inc., used here only to describe the look the keyboard is styled after. All code, icons and the round Writing Tools glyph are original work, not Apple assets. Full text, including how rights holders can reach us: [DISCLAIMER.md](DISCLAIMER.md).
 
 Apache 2.0 — see [LICENSE](LICENSE).
+
+Copyright (c) 2026 [qmcu]
+Copyright (c) 2026 [sevens7ch-tech]
