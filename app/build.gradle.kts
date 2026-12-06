@@ -40,6 +40,16 @@ android {
         targetSdk = 35
         versionCode = 26
         versionName = "1.6.3"
+        // GitHub Actions builds carry their run number ("1.6.3.14", shown under Settings ›
+        // Version and in Android's app info) and a higher version code, so every new build
+        // installs as an update and you can see which build is on the phone.
+        val ciRun = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull()
+        if (ciRun != null) {
+            versionCode = 1000 + ciRun
+            versionNameSuffix = ".$ciRun"
+        }
+        buildConfigField("String", "BUILD_SHA", "\"${System.getenv("GITHUB_SHA")?.take(7) ?: "local"}\"")
+        buildConfigField("String", "BUILD_DATE", "\"${java.text.SimpleDateFormat("dd.MM.yyyy HH:mm").apply { timeZone = java.util.TimeZone.getTimeZone("Europe/Berlin") }.format(java.util.Date())}\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {

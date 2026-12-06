@@ -1679,6 +1679,8 @@ private fun IOSSettingsScreenContent(prefs: KeyboardPreferences, onAutoUpdateCha
                 )
                 IOSSettingsActionRow(
                     title = "Version",
+                    // Which build is installed: version with build number, commit and build time.
+                    subtitle = "${org.iosclone.keyboard.BuildConfig.BUILD_DATE} · ${org.iosclone.keyboard.BuildConfig.BUILD_SHA}",
                     trailingText = currentVersion,
                     showChevron = false,
                     onClick = {}
