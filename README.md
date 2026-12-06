@@ -16,6 +16,8 @@ An Android keyboard that looks and behaves like the iOS 26 keyboard: Liquid Glas
 
 It was a one-person fan project that gets better with every update and now with performance optimization and new features
 
+**Download:** die neueste Version unter [Releases](https://github.com/sevens7ch-tech/Custom-ios-keyboard-android-/releases/latest), die Datei mit **arm64**. Jeder Build auf main wird automatisch veröffentlicht, und die App findet neue Versionen selbst.
+
 ## Änderungen gegenüber dem Original
 
 Alle Änderungen dieses Forks (sevens7ch-tech) im Vergleich zu [qxmcu/ios-keyboard-android](https://github.com/qxmcu/ios-keyboard-android).
@@ -63,6 +65,7 @@ Alle Änderungen dieses Forks (sevens7ch-tech) im Vergleich zu [qxmcu/ios-keyboa
 - **Build-Nummer:** Unter Einstellungen › Version steht die Build-Nummer (z. B. 1.6.3.16), Build-Datum und Commit.
 - **Updates nur aus diesem Repository:** Der eingebaute Updater sucht nicht mehr im Original-Projekt.
 - **Eigener Signaturschlüssel:** Builds werden mit dem Schlüssel dieses Forks signiert, so lassen sich neue Versionen als Update installieren.
+- **Automatische Releases:** Jeder Build auf main erscheint als Release mit APK und Änderungsliste.
 
 Alle neuen Einstellungstexte sind in alle 20 Sprachen der App übersetzt.
 
