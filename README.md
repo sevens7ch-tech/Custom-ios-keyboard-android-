@@ -13,7 +13,7 @@ It's a one-person fan project that gets better with every update.
 
 ## Credits
 
-See below.
+qxmcu
 
 ## Disclaimer
 
