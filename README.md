@@ -2,7 +2,7 @@
   <img src="docs/logo.png" width="112" alt="iOS Keyboard logo">
 </p>
 
-<h1 align="center">iOS Keyboard for Android</h1>
+<h1 align="center">German-iOS Keyboard for Android</h1>
 
 <p align="center">
   <a href="https://github.com/sevens7ch-tech/Custom-ios-keyboard-android-/actions/workflows/build-apk.yml"><img src="https://github.com/sevens7ch-tech/Custom-ios-keyboard-android-/actions/workflows/build-apk.yml/badge.svg" alt="Build"></a>
@@ -67,7 +67,7 @@ Alle Änderungen dieses Forks (sevens7ch-tech) im Vergleich zu [qxmcu/ios-keyboa
 Alle neuen Einstellungstexte sind in alle 20 Sprachen der App übersetzt.
 
 ## Disclaimer
-
+Dieses Projekt ist ein Fork von [ios-keyboard-android](https://github.com/qxmcu/ios-keyboard-android), ursprünglich entwickelt von [@qxmcu](https://github.com/qxmcu) (Originalautor).
 This is an independent, unofficial fan project. It is **not affiliated with, endorsed or sponsored by Apple Inc.** Apple, iOS, iPhone, Siri, Apple Intelligence and Liquid Glass are trademarks of Apple Inc., used here only to describe the look the keyboard is styled after. All code, icons and the round Writing Tools glyph are original work, not Apple assets. Full text, including how rights holders can reach us: [DISCLAIMER.md](DISCLAIMER.md).
 
 Apache 2.0 — see [LICENSE](LICENSE).
