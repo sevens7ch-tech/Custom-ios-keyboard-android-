@@ -253,8 +253,11 @@ class KeyboardLayout(
         val left = row.first()
         val right = row.last()
         val middle = row.subList(1, row.size - 1)
-        val modW = base * 1.3f + gap * 0.2f
         val n = middle.size
+        // "!" and "?" beside the letters (German): shift / delete give up a little room so
+        // the letters stay almost as wide as above.
+        val punctFill = n >= 9 && middle.first().label == "!" && middle.last().label == "?"
+        val modW = if (punctFill) base * 1.12f + gap * 0.2f else base * 1.3f + gap * 0.2f
         val sideGap = gap * 1.6f
         val availMiddle = rowWidth - 2 * modW - 2 * sideGap
         // Few, wide keys (numbers/symbols page: . , ? ! ') stretch to fill like iOS.

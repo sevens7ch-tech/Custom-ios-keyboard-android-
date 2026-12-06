@@ -133,7 +133,7 @@ fun KeyboardPreview(
             val below = prefs.keysBelowKeyboard
             val tools = prefs.toolsKey && !below
             val spec = listOf(rows, below, tools, prefs.emojiKeyInRow, prefs.showPeriodKey, prefs.showCommaKey, language,
-                prefs.customHints, prefs.symbolHints, prefs.longPressNumbers, prefs.showNumberRow)
+                prefs.customHints, prefs.symbolHints, prefs.longPressNumbers, prefs.showNumberRow, prefs.punctInLetterRow)
             if (frame.getTag(R_ROWS) != spec) {
                 frame.setTag(R_ROWS, spec)
                 kv.layout = KeyboardLayoutFactory.createLayout(language, KeyboardMode.LOWERCASE, customRows = rows,
@@ -141,7 +141,8 @@ fun KeyboardPreview(
                     customHints = prefs.customHints, symbolHints = prefs.symbolHints, numberHints = prefs.longPressNumbers,
                     showNumberRow = prefs.showNumberRow,
                     emojiInRow = !tools && (prefs.emojiKeyInRow || !below), dictationInRow = !tools && !below && prefs.dictationEnabled,
-                    showPeriodKey = prefs.showPeriodKey, showCommaKey = prefs.showCommaKey).apply {
+                    showPeriodKey = prefs.showPeriodKey, showCommaKey = prefs.showCommaKey,
+                    punctInLetterRow = prefs.punctInLetterRow).apply {
                     barLeftKey = if (!below) null else if (prefs.emojiKeyInRow) null else KeyType.EMOJI
                     micIsTools = false
                     toolsOnSwitchKey = tools

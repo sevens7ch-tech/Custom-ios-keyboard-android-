@@ -757,3 +757,5 @@ Hvor mange ord forslagslinjen viser
 Bedre oversettelse med KI
 Naturlig grammatikk: når du tar en pause i skrivingen, oversetter KI-tjenesten teksten på nytt (krever internett; teksten sendes til tjenesten)
 Sett opp en KI-tjeneste (Skriveverktøy) for å oversette med naturlig grammatikk; inntil da oversetter telefonen
+! og ? ved siden av bokstavene
+Tysk og nordisk tastatur: et utropstegn til venstre for Z/Y og et spørsmålstegn til høyre for M fyller hullene i nederste bokstavrad

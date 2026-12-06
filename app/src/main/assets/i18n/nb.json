@@ -757,5 +757,7 @@
 "How many words the prediction bar shows": "Hvor mange ord forslagslinjen viser",
 "Better Translation with AI": "Bedre oversettelse med KI",
 "Natural grammar: once you pause typing, your AI service translates the text again (needs internet; the text is sent to that service)": "Naturlig grammatikk: når du tar en pause i skrivingen, oversetter KI-tjenesten teksten på nytt (krever internett; teksten sendes til tjenesten)",
-"Set up an AI service (Writing Tools) to translate with natural grammar; until then translation runs on your phone": "Sett opp en KI-tjeneste (Skriveverktøy) for å oversette med naturlig grammatikk; inntil da oversetter telefonen"
+"Set up an AI service (Writing Tools) to translate with natural grammar; until then translation runs on your phone": "Sett opp en KI-tjeneste (Skriveverktøy) for å oversette med naturlig grammatikk; inntil da oversetter telefonen",
+"! and ? Beside the Letters": "! og ? ved siden av bokstavene",
+"German keyboard: an exclamation mark left of Y and a question mark right of M fill the gaps in the bottom letter row": "Tysk og nordisk tastatur: et utropstegn til venstre for Z/Y og et spørsmålstegn til høyre for M fyller hullene i nederste bokstavrad"
 }

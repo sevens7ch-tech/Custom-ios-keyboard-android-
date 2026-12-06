@@ -757,5 +757,7 @@
 "How many words the prediction bar shows": "Öneri çubuğunun kaç kelime gösterdiği",
 "Better Translation with AI": "Yapay zekâ ile daha iyi çeviri",
 "Natural grammar: once you pause typing, your AI service translates the text again (needs internet; the text is sent to that service)": "Doğal dilbilgisi: yazmaya ara verdiğinde yapay zekâ hizmetin metni yeniden çevirir (internet gerekir; metin bu hizmete gönderilir)",
-"Set up an AI service (Writing Tools) to translate with natural grammar; until then translation runs on your phone": "Doğal dilbilgisiyle çeviri için bir yapay zekâ hizmeti kur (Yazma Araçları); o zamana kadar çeviri telefonda yapılır"
+"Set up an AI service (Writing Tools) to translate with natural grammar; until then translation runs on your phone": "Doğal dilbilgisiyle çeviri için bir yapay zekâ hizmeti kur (Yazma Araçları); o zamana kadar çeviri telefonda yapılır",
+"! and ? Beside the Letters": "Harflerin yanında ! ve ?",
+"German keyboard: an exclamation mark left of Y and a question mark right of M fill the gaps in the bottom letter row": "Almanca klavye: Y'nin solundaki ünlem ve M'nin sağındaki soru işareti alt harf satırındaki boşlukları doldurur"
 }

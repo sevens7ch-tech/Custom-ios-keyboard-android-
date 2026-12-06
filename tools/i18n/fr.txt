@@ -757,3 +757,5 @@ Nombre de mots affichés dans la barre de suggestions
 Meilleure traduction avec l’IA
 Grammaire naturelle : dès que vous faites une pause, votre service d’IA traduit à nouveau le texte (Internet requis ; le texte est envoyé à ce service)
 Configurez un service d’IA (Outils d’écriture) pour traduire avec une grammaire naturelle ; en attendant, la traduction se fait sur votre téléphone
+! et ? à côté des lettres
+Clavier allemand : un point d’exclamation à gauche du Y et un point d’interrogation à droite du M comblent les vides de la rangée du bas

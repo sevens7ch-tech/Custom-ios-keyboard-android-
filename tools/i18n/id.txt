@@ -757,3 +757,5 @@ Berapa banyak kata yang ditampilkan bilah prediksi
 Terjemahan lebih baik dengan AI
 Tata bahasa alami: saat kamu berhenti mengetik, layanan AI menerjemahkan teks lagi (perlu internet; teks dikirim ke layanan itu)
 Siapkan layanan AI (Alat Menulis) untuk menerjemahkan dengan tata bahasa alami; sampai saat itu terjemahan berjalan di ponsel
+! dan ? di samping huruf
+Keyboard Jerman: tanda seru di kiri Y dan tanda tanya di kanan M mengisi celah di baris huruf bawah

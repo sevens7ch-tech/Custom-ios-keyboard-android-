@@ -1210,6 +1210,7 @@ class IOSInputMethodService : InputMethodService(), KeyboardActionListener {
             customSymbols = preferences.customSymbols,
             gboardSymbols = preferences.gboardSymbols,
             customRows = preferences.customLetterRows(currentLanguage),
+            punctInLetterRow = preferences.punctInLetterRow && !split,
             fieldKind = if (preferences.webKeys && !emojiSearchActive && !translateActive && !wtDescribeActive) fieldKind else KeyboardLayoutFactory.FIELD_TEXT,
             symbolHints = preferences.symbolHints,
             customHints = preferences.customHints,

@@ -757,3 +757,5 @@ Hoeveel woorden de voorspellingsbalk toont
 Betere vertaling met AI
 Natuurlijke grammatica: zodra je pauzeert met typen, vertaalt je AI-dienst de tekst opnieuw (internet nodig; de tekst wordt naar die dienst gestuurd)
 Stel een AI-dienst in (Schrijfhulpmiddelen) om met natuurlijke grammatica te vertalen; tot die tijd vertaalt je telefoon
+! en ? naast de letters
+Duits toetsenbord: een uitroepteken links van de Y en een vraagteken rechts van de M vullen de gaten in de onderste letterrij

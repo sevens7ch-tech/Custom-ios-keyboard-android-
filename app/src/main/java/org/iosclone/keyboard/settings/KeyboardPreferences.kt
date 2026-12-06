@@ -574,6 +574,11 @@ class KeyboardPreferences(context: Context) {
         get() = prefs.getLong("background_stamp", 0L)
         set(value) = prefs.edit().putLong("background_stamp", value).apply()
 
+    /** German (and Nordic) letters: "!" left of Y and "?" right of M fill the two gaps. */
+    var punctInLetterRow: Boolean
+        get() = prefs.getBoolean("punct_in_letter_row", true)
+        set(value) = prefs.edit().putBoolean("punct_in_letter_row", value).apply()
+
     /** How many words the prediction bar shows (3, 4 or 5). */
     var suggestionCount: Int
         get() = prefs.getInt("suggestion_count", 3).coerceIn(3, 5)

@@ -146,6 +146,7 @@ private fun IOSSettingsScreenContent(prefs: KeyboardPreferences, onAutoUpdateCha
     var showPeriodKey by remember { mutableStateOf(prefs.showPeriodKey) }
     var gboardSymbols by remember { mutableStateOf(prefs.gboardSymbols) }
     var showCommaKey by remember { mutableStateOf(prefs.showCommaKey) }
+    var punctInLetterRow by remember { mutableStateOf(prefs.punctInLetterRow) }
     var showMicKey by remember { mutableStateOf(prefs.showMicKey) }
     var multilingual by remember { mutableStateOf(prefs.multilingualTyping) }
     var keysBelow by remember { mutableStateOf(prefs.keysBelowKeyboard) }
@@ -1301,6 +1302,15 @@ private fun IOSSettingsScreenContent(prefs: KeyboardPreferences, onAutoUpdateCha
                     onCheckedChange = {
                         showCommaKey = it
                         prefs.showCommaKey = it
+                    }
+                )
+                IOSSettingsToggleRow(
+                    title = "! and ? Beside the Letters",
+                    subtitle = "German keyboard: an exclamation mark left of Y and a question mark right of M fill the gaps in the bottom letter row",
+                    checked = punctInLetterRow,
+                    onCheckedChange = {
+                        punctInLetterRow = it
+                        prefs.punctInLetterRow = it
                     }
                 )
                 IOSSettingsToggleRow(

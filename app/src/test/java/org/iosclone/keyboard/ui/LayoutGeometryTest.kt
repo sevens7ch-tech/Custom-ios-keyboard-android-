@@ -157,4 +157,20 @@ class LayoutGeometryTest {
         val inner = if (bottom[bottom.indexOf(dot) - 1].keyType == KeyType.SPACE) dot.bounds.left + dot.bounds.width() * 0.3f else dot.bounds.right - dot.bounds.width() * 0.3f
         assertEquals(".", layout.findKeyAt(inner, dot.bounds.centerY())?.label)
     }
+
+    @Test
+    fun germanBottomLetterRow_getsExclamationAndQuestionMark() {
+        val layout = KeyboardLayoutFactory.createLayout(LanguageLayout.QWERTZ, KeyboardMode.LOWERCASE, punctInLetterRow = true)
+            .apply { measure(393f * d, 300f * d, d, 20f * d) }
+        val row = layout.rows[2]
+        assertEquals(listOf("⇧", "!", "y", "x", "c", "v", "b", "n", "m", "?", "⌫"), row.map { it.label })
+        val y = row.first { it.label == "y" }
+        val q = layout.rows[0].first { it.label == "q" }
+        assertTrue("letters stay nearly as wide as above", y.bounds.width() > q.bounds.width() * 0.9f)
+        assertEquals(listOf("!", "¡"), row[1].accents)
+        assertEquals(listOf("?", "¿"), row[9].accents)
+        // Off, and on keyboards without the gaps: unchanged.
+        assertEquals(9, KeyboardLayoutFactory.createLayout(LanguageLayout.QWERTZ, KeyboardMode.LOWERCASE).rows[2].size)
+        assertEquals(9, KeyboardLayoutFactory.createLayout(LanguageLayout.QWERTY, KeyboardMode.LOWERCASE, punctInLetterRow = true).rows[2].size)
+    }
 }

@@ -757,3 +757,5 @@ Ile słów pokazuje pasek podpowiedzi
 Lepsze tłumaczenie z AI
 Naturalna gramatyka: gdy przerwiesz pisanie, Twoja usługa AI przetłumaczy tekst ponownie (wymaga internetu; tekst jest wysyłany do tej usługi)
 Skonfiguruj usługę AI (Narzędzia pisania), aby tłumaczyć z naturalną gramatyką; do tego czasu tłumaczy telefon
+! i ? obok liter
+Klawiatura niemiecka: wykrzyknik na lewo od Y i znak zapytania na prawo od M wypełniają luki w dolnym rzędzie liter

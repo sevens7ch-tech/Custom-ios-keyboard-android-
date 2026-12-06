@@ -757,5 +757,7 @@
 "How many words the prediction bar shows": "Berapa banyak kata yang ditampilkan bilah prediksi",
 "Better Translation with AI": "Terjemahan lebih baik dengan AI",
 "Natural grammar: once you pause typing, your AI service translates the text again (needs internet; the text is sent to that service)": "Tata bahasa alami: saat kamu berhenti mengetik, layanan AI menerjemahkan teks lagi (perlu internet; teks dikirim ke layanan itu)",
-"Set up an AI service (Writing Tools) to translate with natural grammar; until then translation runs on your phone": "Siapkan layanan AI (Alat Menulis) untuk menerjemahkan dengan tata bahasa alami; sampai saat itu terjemahan berjalan di ponsel"
+"Set up an AI service (Writing Tools) to translate with natural grammar; until then translation runs on your phone": "Siapkan layanan AI (Alat Menulis) untuk menerjemahkan dengan tata bahasa alami; sampai saat itu terjemahan berjalan di ponsel",
+"! and ? Beside the Letters": "! dan ? di samping huruf",
+"German keyboard: an exclamation mark left of Y and a question mark right of M fill the gaps in the bottom letter row": "Keyboard Jerman: tanda seru di kiri Y dan tanda tanya di kanan M mengisi celah di baris huruf bawah"
 }

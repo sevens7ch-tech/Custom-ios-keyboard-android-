@@ -757,5 +757,7 @@
 "How many words the prediction bar shows": "予測バーに表示する単語の数",
 "Better Translation with AI": "AIでより良い翻訳",
 "Natural grammar: once you pause typing, your AI service translates the text again (needs internet; the text is sent to that service)": "自然な文法：入力を止めると、AIサービスがテキストをもう一度翻訳します（インターネットが必要。テキストはそのサービスに送信されます）",
-"Set up an AI service (Writing Tools) to translate with natural grammar; until then translation runs on your phone": "自然な文法で翻訳するにはAIサービス（作文ツール）を設定してください。それまではスマートフォン上で翻訳します"
+"Set up an AI service (Writing Tools) to translate with natural grammar; until then translation runs on your phone": "自然な文法で翻訳するにはAIサービス（作文ツール）を設定してください。それまではスマートフォン上で翻訳します",
+"! and ? Beside the Letters": "文字の横に ! と ?",
+"German keyboard: an exclamation mark left of Y and a question mark right of M fill the gaps in the bottom letter row": "ドイツ語キーボード：Y の左に感嘆符、M の右に疑問符を置き、下段の隙間を埋めます"
 }

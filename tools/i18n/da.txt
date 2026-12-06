@@ -757,3 +757,5 @@ Hvor mange ord forslagslinjen viser
 Bedre oversættelse med AI
 Naturlig grammatik: når du holder pause i skrivningen, oversætter din AI-tjeneste teksten igen (kræver internet; teksten sendes til tjenesten)
 Opsæt en AI-tjeneste (Skriveværktøjer) for at oversætte med naturlig grammatik; indtil da oversætter telefonen
+! og ? ved siden af bogstaverne
+Tysk og nordisk tastatur: et udråbstegn til venstre for Z/Y og et spørgsmålstegn til højre for M udfylder hullerne i nederste bogstavrække

@@ -107,7 +107,9 @@ object KeyboardLayoutFactory {
         customHints: Map<String, String> = emptyMap(),
         customLetters: String? = null,
         customNumbers: String? = null,
-        customSymbolPage: String? = null
+        customSymbolPage: String? = null,
+        /** German-style rows (11 keys above, 7 letters below): "!" left of Y, "?" right of M. */
+        punctInLetterRow: Boolean = false
     ): KeyboardLayout {
         val bottom = BottomRowSpec(showPeriodKey, emojiInRow, dictationInRow, split, globeInRow, showCommaKey, web = fieldKind)
         val upper = mode == KeyboardMode.UPPERCASE || mode == KeyboardMode.CAPS_LOCK
@@ -127,7 +129,7 @@ object KeyboardLayoutFactory {
             }
             KeyboardMode.LOWERCASE, KeyboardMode.UPPERCASE, KeyboardMode.CAPS_LOCK ->
                 if (myLetters != null) customAlphaRows(language, myLetters, upper, showNumberRow, bottom)
-                else createAlphaRows(language, uppercase = upper, showNumberRow = showNumberRow, bottom = bottom, numberHints = numberHints, customRows = customRows)
+                else createAlphaRows(language, uppercase = upper, showNumberRow = showNumberRow, bottom = bottom, numberHints = numberHints, customRows = customRows, punctInLetterRow = punctInLetterRow)
         }
         // Link / email fields: "." holds the web endings (.com, .org…), on every page.
         if (fieldKind != FIELD_TEXT) rows = rows.map { row -> row.map { k ->
@@ -208,7 +210,8 @@ object KeyboardLayoutFactory {
                 var li = 0
                 val letterRow = ri - first
                 row.map { k ->
-                    if (k.keyType != KeyType.CHARACTER) k else {
+                    // Only letters ("!" / "?" beside the German bottom letters keep their own place).
+                    if (k.keyType != KeyType.CHARACTER || k.label == "!" || k.label == "?") k else {
                         val i = li++
                         val id = k.remappedFrom ?: k.label.lowercase()
                         val sym = if (symbolHints && !(letterRow == 0 && numberHints)) SYMBOL_HINT_ROWS.getOrNull(letterRow)?.getOrNull(i)?.toString() else null
@@ -329,7 +332,8 @@ object KeyboardLayoutFactory {
         showNumberRow: Boolean,
         bottom: BottomRowSpec,
         numberHints: Boolean = false,
-        customRows: List<String>? = null
+        customRows: List<String>? = null,
+        punctInLetterRow: Boolean = false
     ): List<List<KeyDefinition>> {
         val layer = language in SHIFT_LAYER
         val rowsChars = customRows?.takeIf { !layer && isValidArrangement(language, it) } ?: letterRows(language, shifted = uppercase && layer)
@@ -348,7 +352,14 @@ object KeyboardLayoutFactory {
         }
         val lastRow = mutableListOf<KeyDefinition>()
         if (language !in NO_SHIFT) lastRow.add(KeyDefinition(code = -1, label = "⇧", keyType = KeyType.SHIFT, weight = 1.4f))
+        // German layout (and the Nordic ones): 11 keys in the rows above but only 7 letters
+        // here leave two gaps; "!" and "?" fill them (hold for ¡ / ¿).
+        val punct = punctInLetterRow && rowsChars.size == 3 && language !in NO_SHIFT && language !in SHIFT_LAYER &&
+            rowsChars.last().length == 7 && rowsChars.dropLast(1).all { it.length == 11 } &&
+            rowsChars.none { '!' in it || '?' in it }
+        if (punct) lastRow.add(KeyDefinition(code = '!'.code, label = "!", keyType = KeyType.CHARACTER, weight = 1.0f, accents = listOf("!", "¡")))
         for (c in rowsChars.last()) lastRow.add(keyFor(c))
+        if (punct) lastRow.add(KeyDefinition(code = '?'.code, label = "?", keyType = KeyType.CHARACTER, weight = 1.0f, accents = listOf("?", "¿")))
         // AZERTY (6 letters on the bottom row): iOS French adds an apostrophe key there, so the
         // letters keep the same size as the rows above instead of stretching.
         if (rowsChars.size == 3 && rowsChars.last().length == 6 && rowsChars.none { '\'' in it } && language !in NO_SHIFT)

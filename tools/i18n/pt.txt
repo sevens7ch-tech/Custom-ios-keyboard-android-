@@ -757,3 +757,5 @@ Quantas palavras a barra de previsão mostra
 Tradução melhor com IA
 Gramática natural: quando você para de digitar, seu serviço de IA traduz o texto de novo (precisa de internet; o texto é enviado a esse serviço)
 Configure um serviço de IA (Ferramentas de escrita) para traduzir com gramática natural; até lá a tradução é feita no telefone
+! e ? ao lado das letras
+Teclado alemão: um ponto de exclamação à esquerda do Y e um de interrogação à direita do M preenchem os espaços da fila inferior

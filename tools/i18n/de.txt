@@ -757,3 +757,5 @@ Wie viele Wörter die Vorschlagsleiste zeigt
 Bessere Übersetzung mit KI
 Natürliche Grammatik: Sobald du beim Tippen pausierst, übersetzt dein KI-Dienst den Text noch einmal (braucht Internet; der Text wird an diesen Dienst gesendet)
 Richte einen KI-Dienst ein (Schreibwerkzeuge), um mit natürlicher Grammatik zu übersetzen; bis dahin übersetzt dein Handy
+! und ? neben den Buchstaben
+Deutsche Tastatur: Ein Ausrufezeichen links vom Y und ein Fragezeichen rechts vom M füllen die Lücken in der unteren Buchstabenreihe

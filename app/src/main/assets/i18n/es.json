@@ -757,5 +757,7 @@
 "How many words the prediction bar shows": "Cuántas palabras muestra la barra de predicción",
 "Better Translation with AI": "Mejor traducción con IA",
 "Natural grammar: once you pause typing, your AI service translates the text again (needs internet; the text is sent to that service)": "Gramática natural: cuando dejas de escribir, tu servicio de IA vuelve a traducir el texto (necesita internet; el texto se envía a ese servicio)",
-"Set up an AI service (Writing Tools) to translate with natural grammar; until then translation runs on your phone": "Configura un servicio de IA (Herramientas de escritura) para traducir con gramática natural; mientras tanto, la traducción se hace en tu teléfono"
+"Set up an AI service (Writing Tools) to translate with natural grammar; until then translation runs on your phone": "Configura un servicio de IA (Herramientas de escritura) para traducir con gramática natural; mientras tanto, la traducción se hace en tu teléfono",
+"! and ? Beside the Letters": "! y ? junto a las letras",
+"German keyboard: an exclamation mark left of Y and a question mark right of M fill the gaps in the bottom letter row": "Teclado alemán: un signo de exclamación a la izquierda de la Y y uno de interrogación a la derecha de la M llenan los huecos de la fila inferior"
 }
