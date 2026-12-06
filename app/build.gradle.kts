@@ -1,3 +1,7 @@
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.TimeZone
+
 import java.util.Properties
 
 plugins {
@@ -49,7 +53,8 @@ android {
             versionNameSuffix = ".$ciRun"
         }
         buildConfigField("String", "BUILD_SHA", "\"${System.getenv("GITHUB_SHA")?.take(7) ?: "local"}\"")
-        buildConfigField("String", "BUILD_DATE", "\"${java.text.SimpleDateFormat("dd.MM.yyyy HH:mm").apply { timeZone = java.util.TimeZone.getTimeZone("Europe/Berlin") }.format(java.util.Date())}\"")
+        val buildDate = SimpleDateFormat("dd.MM.yyyy HH:mm").apply { timeZone = TimeZone.getTimeZone("Europe/Berlin") }.format(Date())
+        buildConfigField("String", "BUILD_DATE", "\"$buildDate\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
