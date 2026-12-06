@@ -748,3 +748,9 @@ Jedno dotknięcie: przytrzymaj q–p dla 1–0, a inne litery dla symboli jak @ 
 Cyfry i symbole są teraz na klawiszach liter
 Opóźnienie dymków
 Rozmiar podpowiedzi
+Pokazuje pasek podpowiedzi iOS nad klawiszami
+3 słowa
+4 słowa
+5 słów
+Podpowiedzi
+Ile słów pokazuje pasek podpowiedzi

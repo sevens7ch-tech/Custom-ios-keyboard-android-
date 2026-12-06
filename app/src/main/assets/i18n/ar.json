@@ -748,5 +748,11 @@
 "One tap: hold q–p for 1–0 and the other letters for symbols like @ # & ( ) ! ?, with popups after 200 ms": "بلمسة واحدة: اضغط مطولًا على q–p لـ 1–0 وعلى الحروف الأخرى لرموز مثل @ # & ( ) ! ?، مع نوافذ منبثقة بعد 200 مللي ثانية",
 "Numbers and symbols are now on the letter keys": "أصبحت الأرقام والرموز على مفاتيح الحروف",
 "Popup Delay": "تأخير النوافذ المنبثقة",
-"Hint Size": "حجم التلميحات"
+"Hint Size": "حجم التلميحات",
+"Show the iOS suggestion strip above the keys": "يعرض شريط اقتراحات iOS فوق المفاتيح",
+"3 Words": "3 كلمات",
+"4 Words": "4 كلمات",
+"5 Words": "5 كلمات",
+"Suggestions": "الاقتراحات",
+"How many words the prediction bar shows": "عدد الكلمات التي يعرضها شريط التوقعات"
 }

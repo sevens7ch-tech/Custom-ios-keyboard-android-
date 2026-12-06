@@ -748,5 +748,11 @@
 "One tap: hold q–p for 1–0 and the other letters for symbols like @ # & ( ) ! ?, with popups after 200 ms": "ワンタップ：q–p 長押しで 1–0、ほかの文字で @ # & ( ) ! ? などの記号。ポップアップは 200 ms",
 "Numbers and symbols are now on the letter keys": "数字と記号が文字キーに入りました",
 "Popup Delay": "ポップアップの遅延",
-"Hint Size": "ヒントのサイズ"
+"Hint Size": "ヒントのサイズ",
+"Show the iOS suggestion strip above the keys": "キーの上にiOSの予測バーを表示",
+"3 Words": "3語",
+"4 Words": "4語",
+"5 Words": "5語",
+"Suggestions": "候補",
+"How many words the prediction bar shows": "予測バーに表示する単語の数"
 }

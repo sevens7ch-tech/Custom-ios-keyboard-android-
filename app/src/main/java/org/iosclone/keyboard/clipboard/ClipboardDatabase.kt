@@ -68,22 +68,9 @@ class ClipboardDatabase(context: Context) : SQLiteOpenHelper(context, DATABASE_N
             db.insert(TABLE_NAME, null, values)
         }
 
-        // Keep maximum 50 non-pinned items
-        pruneOldClips(db)
+        // Nothing is deleted by itself any more (it used to keep only the newest 50): clips stay
+        // until you delete them, clear the history, or pick "Delete Old Clipboard Items".
         return id
-    }
-
-    private fun pruneOldClips(db: SQLiteDatabase) {
-        db.execSQL("""
-            DELETE FROM $TABLE_NAME 
-            WHERE $COLUMN_PINNED = 0 
-            AND $COLUMN_ID NOT IN (
-                SELECT $COLUMN_ID FROM $TABLE_NAME 
-                WHERE $COLUMN_PINNED = 0 
-                ORDER BY $COLUMN_TIMESTAMP DESC 
-                LIMIT 50
-            )
-        """.trimIndent())
     }
 
     fun getAllClips(): List<ClipboardEntry> {

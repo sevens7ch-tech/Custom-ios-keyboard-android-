@@ -748,5 +748,11 @@
 "One tap: hold q–p for 1–0 and the other letters for symbols like @ # & ( ) ! ?, with popups after 200 ms": "एक टैप: 1–0 के लिए q–p और @ # & ( ) ! ? जैसे प्रतीकों के लिए बाकी अक्षर दबाकर रखें, 200 ms में पॉपअप",
 "Numbers and symbols are now on the letter keys": "नंबर और प्रतीक अब अक्षर कुंजियों पर हैं",
 "Popup Delay": "पॉपअप देरी",
-"Hint Size": "संकेत का आकार"
+"Hint Size": "संकेत का आकार",
+"Show the iOS suggestion strip above the keys": "कुंजियों के ऊपर iOS सुझाव पट्टी दिखाता है",
+"3 Words": "3 शब्द",
+"4 Words": "4 शब्द",
+"5 Words": "5 शब्द",
+"Suggestions": "सुझाव",
+"How many words the prediction bar shows": "सुझाव पट्टी कितने शब्द दिखाए"
 }

@@ -748,5 +748,11 @@
 "One tap: hold q–p for 1–0 and the other letters for symbols like @ # & ( ) ! ?, with popups after 200 ms": "Um toque: segure q–p para 1–0 e as outras letras para símbolos como @ # & ( ) ! ?, pop-ups após 200 ms",
 "Numbers and symbols are now on the letter keys": "Números e símbolos agora estão nas letras",
 "Popup Delay": "Atraso dos pop-ups",
-"Hint Size": "Tamanho das dicas"
+"Hint Size": "Tamanho das dicas",
+"Show the iOS suggestion strip above the keys": "Mostra a barra de sugestões do iOS acima das teclas",
+"3 Words": "3 palavras",
+"4 Words": "4 palavras",
+"5 Words": "5 palavras",
+"Suggestions": "Sugestões",
+"How many words the prediction bar shows": "Quantas palavras a barra de previsão mostra"
 }

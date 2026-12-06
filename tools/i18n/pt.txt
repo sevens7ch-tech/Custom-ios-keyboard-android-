@@ -748,3 +748,9 @@ Um toque: segure q–p para 1–0 e as outras letras para símbolos como @ # & (
 Números e símbolos agora estão nas letras
 Atraso dos pop-ups
 Tamanho das dicas
+Mostra a barra de sugestões do iOS acima das teclas
+3 palavras
+4 palavras
+5 palavras
+Sugestões
+Quantas palavras a barra de previsão mostra

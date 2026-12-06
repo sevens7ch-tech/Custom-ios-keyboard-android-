@@ -748,3 +748,9 @@ Tek dokunuş: 1–0 için q–p'yi, @ # & ( ) ! ? gibi semboller için diğer ha
 Sayılar ve semboller artık harf tuşlarında
 Açılır pencere gecikmesi
 İpucu boyutu
+Tuşların üstünde iOS öneri çubuğunu gösterir
+3 kelime
+4 kelime
+5 kelime
+Öneriler
+Öneri çubuğunun kaç kelime gösterdiği

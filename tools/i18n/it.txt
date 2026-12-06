@@ -748,3 +748,9 @@ Un tocco: tieni premuto q–p per 1–0 e le altre lettere per simboli come @ # 
 Numeri e simboli ora sono sui tasti delle lettere
 Ritardo dei popup
 Dimensione dei suggerimenti
+Mostra la barra dei suggerimenti iOS sopra i tasti
+3 parole
+4 parole
+5 parole
+Suggerimenti
+Quante parole mostra la barra dei suggerimenti

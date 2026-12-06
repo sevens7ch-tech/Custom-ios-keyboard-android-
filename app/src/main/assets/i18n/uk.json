@@ -748,5 +748,11 @@
 "One tap: hold q–p for 1–0 and the other letters for symbols like @ # & ( ) ! ?, with popups after 200 ms": "Одне торкання: утримуйте q–p для 1–0, а інші літери для символів на кшталт @ # & ( ) ! ?, спливні вікна через 200 мс",
 "Numbers and symbols are now on the letter keys": "Цифри й символи тепер на клавішах літер",
 "Popup Delay": "Затримка спливних вікон",
-"Hint Size": "Розмір підказок"
+"Hint Size": "Розмір підказок",
+"Show the iOS suggestion strip above the keys": "Показує панель підказок iOS над клавішами",
+"3 Words": "3 слова",
+"4 Words": "4 слова",
+"5 Words": "5 слів",
+"Suggestions": "Підказки",
+"How many words the prediction bar shows": "Скільки слів показує панель підказок"
 }

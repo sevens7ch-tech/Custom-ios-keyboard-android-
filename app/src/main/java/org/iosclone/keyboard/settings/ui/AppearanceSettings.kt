@@ -75,6 +75,8 @@ fun KeyboardPreview(
     pickMode: Boolean = false,
     /** Changes whenever a size / position setting changes, so the preview redraws. */
     sizeKey: Any? = null,
+    /** Keyboard shown (Customize Keys: the user's own, so ö ä ü can be picked on German). */
+    language: LanguageLayout = LanguageLayout.QWERTY,
     onKeyPicked: (String) -> Unit = {}
 ) {
     val context = LocalContext.current
@@ -96,7 +98,7 @@ fun KeyboardPreview(
                 val kv = IOSKeyboardView(ctx).apply {
                     previewMode = true
                     preferences = prefs
-                    layout = KeyboardLayoutFactory.createLayout(LanguageLayout.QWERTY, KeyboardMode.LOWERCASE).apply {
+                    layout = KeyboardLayoutFactory.createLayout(language, KeyboardMode.LOWERCASE).apply {
                         barLeftKey = KeyType.EMOJI
                         barShowsMic = prefs.dictationEnabled
                     }
@@ -126,14 +128,18 @@ fun KeyboardPreview(
             org.iosclone.keyboard.view.Motion.apply(prefs.animationSpeed, prefs.keyFont)
             kv.invalidate()
             // Your own arrangement from the Layout Editor (English keyboard), as the keyboard shows it.
-            val rows = prefs.customLetterRows(LanguageLayout.QWERTY)?.takeIf { KeyboardLayoutFactory.isValidArrangement(LanguageLayout.QWERTY, it) }
+            val rows = prefs.customLetterRows(language)?.takeIf { KeyboardLayoutFactory.isValidArrangement(language, it) }
             // The bottom row as the keyboard builds it: keys below or in the row, or the ⋮ Tools key.
             val below = prefs.keysBelowKeyboard
             val tools = prefs.toolsKey && !below
-            val spec = listOf(rows, below, tools, prefs.emojiKeyInRow, prefs.showPeriodKey, prefs.showCommaKey)
+            val spec = listOf(rows, below, tools, prefs.emojiKeyInRow, prefs.showPeriodKey, prefs.showCommaKey, language,
+                prefs.customHints, prefs.symbolHints, prefs.longPressNumbers, prefs.showNumberRow)
             if (frame.getTag(R_ROWS) != spec) {
                 frame.setTag(R_ROWS, spec)
-                kv.layout = KeyboardLayoutFactory.createLayout(LanguageLayout.QWERTY, KeyboardMode.LOWERCASE, customRows = rows,
+                kv.layout = KeyboardLayoutFactory.createLayout(language, KeyboardMode.LOWERCASE, customRows = rows,
+                    // The small hints as the keyboard shows them (your own ones from Customize Keys too).
+                    customHints = prefs.customHints, symbolHints = prefs.symbolHints, numberHints = prefs.longPressNumbers,
+                    showNumberRow = prefs.showNumberRow,
                     emojiInRow = !tools && (prefs.emojiKeyInRow || !below), dictationInRow = !tools && !below && prefs.dictationEnabled,
                     showPeriodKey = prefs.showPeriodKey, showCommaKey = prefs.showCommaKey).apply {
                     barLeftKey = if (!below) null else if (prefs.emojiKeyInRow) null else KeyType.EMOJI

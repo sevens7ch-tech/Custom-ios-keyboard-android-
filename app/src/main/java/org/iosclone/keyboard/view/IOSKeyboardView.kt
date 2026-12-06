@@ -594,7 +594,7 @@ class IOSKeyboardView @JvmOverloads constructor(
                     tagPaint.textSize = 14f * d * preferences.hintSizePercent / 100f
                     tagPaint.typeface = hintTypeface
                     tagPaint.textAlign = Paint.Align.RIGHT
-                    canvas.drawText("⋯", b.right - 5f * d, b.top + 12f * d, tagPaint)
+                    canvas.drawText("⋯", b.right - 7f * d, b.top + 13f * d, tagPaint)
                 }
             }
             else -> {
@@ -613,7 +613,8 @@ class IOSKeyboardView @JvmOverloads constructor(
                     tagPaint.textSize = hs
                     tagPaint.typeface = hintTypeface
                     tagPaint.textAlign = Paint.Align.RIGHT
-                    canvas.drawText(hint, b.right - 3.5f * d, b.top + 3f * d + hs * 0.8f, tagPaint)
+                    // Inset from the corner so the key's rounded corner never clips it.
+                    canvas.drawText(hint, b.right - 6.5f * d, b.top + 4.5f * d + hs * 0.8f, tagPaint)
                 }
             }
         }
@@ -752,6 +753,9 @@ class IOSKeyboardView @JvmOverloads constructor(
                 longPressHaptic()
                 popupOverlay?.hideMagnifier()
                 pressedKey = null
+                // The rest of this touch belongs to the hold: lifting (or a small slide) must
+                // not switch to the 123 page as well.
+                toolsHoldDone = true
                 invalidate()
                 actionListener?.onToolsLongPress()
             }
@@ -888,14 +892,26 @@ class IOSKeyboardView @JvmOverloads constructor(
         }
     }
 
+    /** 123 was held and opened the Tools bar: ignore the rest of that touch. */
+    private var toolsHoldDone = false
+
     private fun onSingleTouch(event: MotionEvent): Boolean {
         val l = layout ?: return false
+        if (toolsHoldDone && event.actionMasked != MotionEvent.ACTION_DOWN) {
+            if (event.actionMasked == MotionEvent.ACTION_UP || event.actionMasked == MotionEvent.ACTION_CANCEL) {
+                toolsHoldDone = false
+                pressedKey = null
+                invalidate()
+            }
+            return true
+        }
         val x = event.x
         val y = event.y
         val d = density
 
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
+                toolsHoldDone = false
                 downX = x; downY = y
                 isGliding = false
                 gestureTrailRenderer.clear()

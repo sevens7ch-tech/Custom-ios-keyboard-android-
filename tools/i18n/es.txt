@@ -748,3 +748,9 @@ Un toque: mantén q–p para 1–0 y las demás letras para símbolos como @ # &
 Los números y símbolos ya están en las letras
 Retraso de las ventanas
 Tamaño de las pistas
+Muestra la barra de sugerencias de iOS sobre las teclas
+3 palabras
+4 palabras
+5 palabras
+Sugerencias
+Cuántas palabras muestra la barra de predicción

@@ -104,6 +104,7 @@ private fun IOSSettingsScreenContent(prefs: KeyboardPreferences, onAutoUpdateCha
     var autocorrect by remember { mutableStateOf(prefs.autocorrectEnabled) }
     var autoCapitalization by remember { mutableStateOf(prefs.autoCapitalizationEnabled) }
     var predictiveText by remember { mutableStateOf(prefs.predictiveTextEnabled) }
+    var suggestionCount by remember { mutableStateOf(prefs.suggestionCount) }
     var gestureTyping by remember { mutableStateOf(prefs.gestureTypingEnabled) }
     var doubleSpacePeriod by remember { mutableStateOf(prefs.doubleSpacePeriodEnabled) }
     var spacebarTrackpad by remember { mutableStateOf(prefs.spacebarTrackpadEnabled) }
@@ -846,13 +847,26 @@ private fun IOSSettingsScreenContent(prefs: KeyboardPreferences, onAutoUpdateCha
                 )
                 IOSSettingsToggleRow(
                     title = "Predictive Text Bar",
-                    subtitle = "Show 3-column iOS suggestion strip",
+                    subtitle = "Show the iOS suggestion strip above the keys",
                     checked = predictiveText,
                     onCheckedChange = {
                         predictiveText = it
                         prefs.predictiveTextEnabled = it
                     }
                 )
+                if (predictiveText) {
+                    val countLabels = listOf("3 Words", "4 Words", "5 Words")
+                    IOSSettingsActionRow(
+                        title = "Suggestions",
+                        subtitle = "How many words the prediction bar shows",
+                        trailingText = countLabels[suggestionCount - 3],
+                        onClick = {
+                            sheetSpec = IOSActionSheetSpec("Suggestions", countLabels, suggestionCount - 3) { which ->
+                                suggestionCount = which + 3; prefs.suggestionCount = suggestionCount
+                            }
+                        }
+                    )
+                }
                 IOSSettingsToggleRow(
                     title = "Glide / Gesture Typing",
                     subtitle = "Continuous swipe gestures across letters",

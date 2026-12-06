@@ -194,4 +194,26 @@ class PredictionEngineTest {
         val slots = e.getSuggestions("", listOf("xqzvbnmw")).slots().filter { it.isNotEmpty() }
         assertTrue("three predictions: $slots", slots.size >= 2)
     }
+
+    @Test fun englishSentenceOnGermanKeyboard_predictsEnglish() {
+        val de = engine(LanguageLayout.QWERTZ)
+        de.setSecondaryLanguages(listOf(LanguageLayout.QWERTY))
+        var t = System.currentTimeMillis() + 15_000
+        while (LanguageLayout.QWERTY !in de.secondaryLanguagesForTest() && System.currentTimeMillis() < t) Thread.sleep(50)
+        // "you", "like" are in the German word list too, but far more common in English.
+        val words = listOf("i", "would", "like", "to")
+        assertEquals(LanguageLayout.QWERTY, de.sentenceLanguageForTest(words))
+        assertEquals(null, de.sentenceLanguageForTest(listOf("ich", "bin", "heute", "nicht")))
+        t = System.currentTimeMillis() + 30_000
+        while (!de.sentenceDataReadyForTest(LanguageLayout.QWERTY) && System.currentTimeMillis() < t) Thread.sleep(50)
+        val r = de.getSuggestions("", words)
+        val shown = r.slots() + r.extraCandidates
+        assertTrue("English next words: $shown", shown.any { it in listOf("go", "see", "have", "be", "know", "learn", "do", "get") })
+    }
+
+    @Test fun moreWordsForAWiderBar() {
+        val e = engine()
+        assertTrue(e.getSuggestions("", listOf("i", "would", "like", "to")).extraCandidates.size == 2)
+        assertTrue(e.getSuggestions("th", listOf("i", "think")).extraCandidates.isNotEmpty())
+    }
 }

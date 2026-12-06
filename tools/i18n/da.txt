@@ -748,3 +748,9 @@ Tal og symboler på bogstaver
 Tal og symboler er nu på bogstavtasterne
 Popup-forsinkelse
 Størrelse på hints
+Viser iOS-forslagslinjen over tasterne
+3 ord
+4 ord
+5 ord
+Forslag
+Hvor mange ord forslagslinjen viser

@@ -748,5 +748,11 @@
 "One tap: hold q–p for 1–0 and the other letters for symbols like @ # & ( ) ! ?, with popups after 200 ms": "Sekali ketuk: tahan q–p untuk 1–0 dan huruf lain untuk simbol seperti @ # & ( ) ! ?, popup setelah 200 md",
 "Numbers and symbols are now on the letter keys": "Angka dan simbol kini ada di tombol huruf",
 "Popup Delay": "Jeda Popup",
-"Hint Size": "Ukuran petunjuk"
+"Hint Size": "Ukuran petunjuk",
+"Show the iOS suggestion strip above the keys": "Menampilkan bilah saran iOS di atas tombol",
+"3 Words": "3 kata",
+"4 Words": "4 kata",
+"5 Words": "5 kata",
+"Suggestions": "Saran",
+"How many words the prediction bar shows": "Berapa banyak kata yang ditampilkan bilah prediksi"
 }

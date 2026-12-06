@@ -748,5 +748,11 @@
 "One tap: hold q–p for 1–0 and the other letters for symbols like @ # & ( ) ! ?, with popups after 200 ms": "Tek dokunuş: 1–0 için q–p'yi, @ # & ( ) ! ? gibi semboller için diğer harfleri basılı tutun, açılır pencereler 200 ms'de",
 "Numbers and symbols are now on the letter keys": "Sayılar ve semboller artık harf tuşlarında",
 "Popup Delay": "Açılır pencere gecikmesi",
-"Hint Size": "İpucu boyutu"
+"Hint Size": "İpucu boyutu",
+"Show the iOS suggestion strip above the keys": "Tuşların üstünde iOS öneri çubuğunu gösterir",
+"3 Words": "3 kelime",
+"4 Words": "4 kelime",
+"5 Words": "5 kelime",
+"Suggestions": "Öneriler",
+"How many words the prediction bar shows": "Öneri çubuğunun kaç kelime gösterdiği"
 }

@@ -9,7 +9,9 @@ data class AutocorrectResult(
     val isAutocorrectCandidate: Boolean = false,
     val suggestedEmoji: String? = null,
     val inlinePrediction: String? = null,
-    val shortcutReplacement: String? = null
+    val shortcutReplacement: String? = null,
+    /** More words, most likely first, for a bar with 4 or 5 slots (Settings › Suggestions). */
+    val extraCandidates: List<String> = emptyList()
 ) {
     companion object {
         val Empty = AutocorrectResult(

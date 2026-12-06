@@ -748,3 +748,9 @@ Ein Tipp: halte q–p für 1–0 und die anderen Buchstaben für Symbole wie @ #
 Zahlen und Symbole sind jetzt auf den Buchstabentasten
 Popup-Verzögerung
 Größe der Hinweiszeichen
+Zeigt die iOS-Vorschlagsleiste über den Tasten
+3 Wörter
+4 Wörter
+5 Wörter
+Vorschläge
+Wie viele Wörter die Vorschlagsleiste zeigt

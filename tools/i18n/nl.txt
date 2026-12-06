@@ -748,3 +748,9 @@ Eén tik: houd q–p vast voor 1–0 en de andere letters voor symbolen zoals @ 
 Cijfers en symbolen staan nu op de lettertoetsen
 Pop-upvertraging
 Grootte van hints
+Toont de iOS-suggestiebalk boven de toetsen
+3 woorden
+4 woorden
+5 woorden
+Suggesties
+Hoeveel woorden de voorspellingsbalk toont

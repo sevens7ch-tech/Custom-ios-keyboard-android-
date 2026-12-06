@@ -748,3 +748,9 @@ One tap: hold q–p for 1–0 and the other letters for symbols like @ # & ( ) !
 Numbers and symbols are now on the letter keys
 Popup Delay
 Hint Size
+Show the iOS suggestion strip above the keys
+3 Words
+4 Words
+5 Words
+Suggestions
+How many words the prediction bar shows

@@ -748,5 +748,11 @@
 "One tap: hold q–p for 1–0 and the other letters for symbols like @ # & ( ) ! ?, with popups after 200 ms": "Ett trykk: hold q–p for 1–0 og de andre bokstavene for symboler som @ # & ( ) ! ?, popuper etter 200 ms",
 "Numbers and symbols are now on the letter keys": "Tall og symboler er nå på bokstavtastene",
 "Popup Delay": "Popup-forsinkelse",
-"Hint Size": "Størrelse på hint"
+"Hint Size": "Størrelse på hint",
+"Show the iOS suggestion strip above the keys": "Viser iOS-forslagslinjen over tastene",
+"3 Words": "3 ord",
+"4 Words": "4 ord",
+"5 Words": "5 ord",
+"Suggestions": "Forslag",
+"How many words the prediction bar shows": "Hvor mange ord forslagslinjen viser"
 }

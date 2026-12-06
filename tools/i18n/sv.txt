@@ -748,3 +748,9 @@ Ett tryck: håll q–p för 1–0 och övriga bokstäver för symboler som @ # &
 Siffror och symboler finns nu på bokstavstangenterna
 Popupfördröjning
 Storlek på tips
+Visar iOS-förslagsfältet ovanför tangenterna
+3 ord
+4 ord
+5 ord
+Förslag
+Hur många ord förslagsfältet visar

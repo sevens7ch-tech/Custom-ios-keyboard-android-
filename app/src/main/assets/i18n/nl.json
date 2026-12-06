@@ -748,5 +748,11 @@
 "One tap: hold q–p for 1–0 and the other letters for symbols like @ # & ( ) ! ?, with popups after 200 ms": "Eén tik: houd q–p vast voor 1–0 en de andere letters voor symbolen zoals @ # & ( ) ! ?, pop-ups na 200 ms",
 "Numbers and symbols are now on the letter keys": "Cijfers en symbolen staan nu op de lettertoetsen",
 "Popup Delay": "Pop-upvertraging",
-"Hint Size": "Grootte van hints"
+"Hint Size": "Grootte van hints",
+"Show the iOS suggestion strip above the keys": "Toont de iOS-suggestiebalk boven de toetsen",
+"3 Words": "3 woorden",
+"4 Words": "4 woorden",
+"5 Words": "5 woorden",
+"Suggestions": "Suggesties",
+"How many words the prediction bar shows": "Hoeveel woorden de voorspellingsbalk toont"
 }

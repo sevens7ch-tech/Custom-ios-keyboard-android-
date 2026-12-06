@@ -748,3 +748,9 @@ Une touche : maintenez q–p pour 1–0 et les autres lettres pour des symboles 
 Les chiffres et symboles sont maintenant sur les lettres
 Délai des bulles
 Taille des indications
+Affiche la barre de suggestions iOS au-dessus des touches
+3 mots
+4 mots
+5 mots
+Suggestions
+Nombre de mots affichés dans la barre de suggestions

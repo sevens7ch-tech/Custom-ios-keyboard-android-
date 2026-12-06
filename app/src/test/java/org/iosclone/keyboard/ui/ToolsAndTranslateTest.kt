@@ -70,8 +70,9 @@ class ToolsAndTranslateTest {
         assertFalse(ToolsBar.lastForTest()?.isShowing == true)
         h.service.onModeChange(KeyboardMode.LOWERCASE); h.settle()
 
-        // Real hold on 123: the bar lists every tool, and the page stays on letters.
-        h.holdKey(h.keyOf(KeyType.SWITCH_NUMERIC)); h.settle()
+        // Real hold on 123 (the thumb moves a little before lifting): the bar lists every
+        // tool, and the page stays on letters.
+        h.holdKey(h.keyOf(KeyType.SWITCH_NUMERIC), slidePx = 8f); h.settle()
         assertEquals(KeyboardMode.LOWERCASE, h.keyboard.layout!!.mode)
         val bar = ToolsBar.lastForTest()!!
         assertTrue(bar.isShowing)

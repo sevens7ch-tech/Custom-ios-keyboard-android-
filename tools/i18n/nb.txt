@@ -748,3 +748,9 @@ Ett trykk: hold q–p for 1–0 og de andre bokstavene for symboler som @ # & ( 
 Tall og symboler er nå på bokstavtastene
 Popup-forsinkelse
 Størrelse på hint
+Viser iOS-forslagslinjen over tastene
+3 ord
+4 ord
+5 ord
+Forslag
+Hvor mange ord forslagslinjen viser

@@ -748,5 +748,11 @@
 "One tap: hold q–p for 1–0 and the other letters for symbols like @ # & ( ) ! ?, with popups after 200 ms": "一键设置：长按 q–p 输入 1–0，长按其他字母输入 @ # & ( ) ! ? 等符号，200 毫秒弹出",
 "Numbers and symbols are now on the letter keys": "数字和符号已放到字母键上",
 "Popup Delay": "弹出延迟",
-"Hint Size": "提示字符大小"
+"Hint Size": "提示字符大小",
+"Show the iOS suggestion strip above the keys": "在按键上方显示 iOS 候选栏",
+"3 Words": "3 个词",
+"4 Words": "4 个词",
+"5 Words": "5 个词",
+"Suggestions": "候选词",
+"How many words the prediction bar shows": "候选栏显示的词数"
 }
