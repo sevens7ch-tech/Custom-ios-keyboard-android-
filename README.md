@@ -6,14 +6,15 @@
 
 <p align="center">
   <a href="https://github.com/qxmcu/ios-keyboard-android/actions/workflows/build-apk.yml"><img
+Credits / Danksagung
+
+Dieses Projekt ist ein Fork von ios-keyboard-android, ursprünglich entwickelt von @qmcu OriginalAutor.
 
 An Android keyboard that looks and behaves like the iOS 26 keyboard: Liquid Glass, the new key shapes, the accent bar, the space-bar trackpad, iOS dictation commands and the rest. Works on phones, foldables and tablets (Android 8+). No root, no account, no tracking.
 
 It was a one-person fan project that gets better with every update and now with performance optimization and new features
 
-## Credits
 
-@qxmcu
 
 ## Disclaimer
 
