@@ -562,7 +562,12 @@ class IOSKeyboardView @JvmOverloads constructor(
             KeyType.DELETE -> drawIcon(canvas, "ic_backspace", b.centerX(), b.centerY(), iconSize, fg)
             KeyType.GLOBE -> drawIcon(canvas, "ic_globe", b.centerX(), b.centerY(), iconSize, fg)
             KeyType.EMOJI -> drawIcon(canvas, "ic_emoji", b.centerX(), b.centerY(), iconSize * 1.02f, fg)
-            KeyType.DICTATION -> drawIcon(canvas, if (l.micIsTools) "ic_more_vert" else if (l.micIsTranslate) "ic_translate" else "ic_dictation", b.centerX(), b.centerY(), iconSize, fg)
+            KeyType.DICTATION -> if (dictationActive && !l.micIsTools && !l.micIsTranslate) {
+                // Mic on: the key turns into a red disc (also when it sits in the key rows).
+                discPaint.color = t.dictationActiveFill
+                canvas.drawCircle(b.centerX(), b.centerY(), minOf(b.width(), b.height()) * 0.42f, discPaint)
+                drawIcon(canvas, "ic_dictation", b.centerX(), b.centerY(), iconSize, t.dictationActiveIcon)
+            } else drawIcon(canvas, if (l.micIsTools) "ic_more_vert" else if (l.micIsTranslate) "ic_translate" else "ic_dictation", b.centerX(), b.centerY(), iconSize, fg)
             KeyType.RETURN -> {
                 if (retLabel == "return" || l.returnKeyLabel == "↵") {
                     drawIcon(canvas, "ic_return", b.centerX(), b.centerY(), iconSize, fg)

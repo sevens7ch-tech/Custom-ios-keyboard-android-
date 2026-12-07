@@ -69,6 +69,15 @@ class DictationCommandProcessorTest {
         assertTrue(DictationCommandProcessor.sentenceStart("Line\n"))
         assertTrue(!DictationCommandProcessor.sentenceStart("word "))
     }
+
+    @Test fun germanCommands() {
+        val p = DictationCommandProcessor()
+        assertEquals("Hallo, wie geht es dir?", p.process("hallo komma wie geht es dir fragezeichen", "").text)
+        assertEquals(" Er sagte „ja“.", p.process("er sagte anführungszeichen ja anführungszeichen zu punkt", "Gut.").text)
+        assertEquals("\n\nNeu", p.process("neuer absatz neu", "Text").text.let { it })
+        assertEquals("Ende", p.process("ende diktat beenden", "").text)
+        assertTrue(p.process("diktat beenden", "").stop)
+    }
 }
 
 private fun assertText(expected: String, out: DictationCommandProcessor.Output) = assertEquals(expected, out.text)

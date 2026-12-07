@@ -759,3 +759,4 @@ Gramática natural: quando você para de digitar, seu serviço de IA traduz o te
 Configure um serviço de IA (Ferramentas de escrita) para traduzir com gramática natural; até lá a tradução é feita no telefone
 ! e ? ao lado das letras
 Teclado alemão: um ponto de exclamação à esquerda do Y e um de interrogação à direita do M preenchem os espaços da fila inferior
+Ouvindo… (toque para parar)

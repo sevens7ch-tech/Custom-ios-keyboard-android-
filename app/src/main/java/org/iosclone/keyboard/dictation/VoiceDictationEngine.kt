@@ -224,8 +224,8 @@ class VoiceDictationEngine(private val context: Context) {
             else textBeforeProvider?.invoke() // clears the live (spoken-so-far) words first
             val cmd = m.value.lowercase().replace(Regex("\\s+"), " ")
             onCommandRecognized?.invoke(when {
-                cmd.startsWith("select") -> VoiceCommand.SELECT_ALL
-                cmd.startsWith("clear") || cmd == "delete all" || cmd == "delete everything" -> VoiceCommand.CLEAR_ALL
+                cmd.startsWith("select") || cmd == "alles auswählen" || cmd == "alles markieren" -> VoiceCommand.SELECT_ALL
+                cmd.startsWith("clear") || cmd == "delete all" || cmd == "delete everything" || cmd == "alles löschen" -> VoiceCommand.CLEAR_ALL
                 else -> VoiceCommand.DELETE_LAST_WORD
             })
             rest = rest.substring(m.range.last + 1).trim()
@@ -263,7 +263,7 @@ class VoiceDictationEngine(private val context: Context) {
     private fun silentTooLong() = SystemClock.elapsedRealtime() - lastSpeechAt >= SILENCE_TIMEOUT_MS
 
     companion object {
-        private val EDIT_COMMAND = Regex("""(?i)\b(delete (?:the )?(?:last )?word|delete that|select all|clear all|delete all|delete everything)\b""")
+        private val EDIT_COMMAND = Regex("""(?iu)\b(delete (?:the )?(?:last )?word|delete that|select all|clear all|delete all|delete everything|(?:letztes )?wort löschen|alles auswählen|alles markieren|alles löschen)(?![\p{L}])""")
 
         /** iOS stops dictation after 30 seconds of silence. */
         const val SILENCE_TIMEOUT_MS = 30_000L

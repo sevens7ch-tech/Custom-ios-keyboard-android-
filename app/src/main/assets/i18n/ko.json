@@ -759,5 +759,6 @@
 "Natural grammar: once you pause typing, your AI service translates the text again (needs internet; the text is sent to that service)": "자연스러운 문법: 입력을 멈추면 AI 서비스가 텍스트를 다시 번역합니다(인터넷 필요, 텍스트가 해당 서비스로 전송됨)",
 "Set up an AI service (Writing Tools) to translate with natural grammar; until then translation runs on your phone": "자연스러운 문법으로 번역하려면 AI 서비스(글쓰기 도구)를 설정하세요. 그 전까지는 휴대전화에서 번역합니다",
 "! and ? Beside the Letters": "글자 옆에 ! 와 ?",
-"German keyboard: an exclamation mark left of Y and a question mark right of M fill the gaps in the bottom letter row": "독일어 키보드: Y 왼쪽의 느낌표와 M 오른쪽의 물음표가 아래 글자 줄의 빈칸을 채웁니다"
+"German keyboard: an exclamation mark left of Y and a question mark right of M fill the gaps in the bottom letter row": "독일어 키보드: Y 왼쪽의 느낌표와 M 오른쪽의 물음표가 아래 글자 줄의 빈칸을 채웁니다",
+"Listening…": "듣는 중… (탭하여 중지)"
 }

@@ -759,3 +759,4 @@ Doğal dilbilgisi: yazmaya ara verdiğinde yapay zekâ hizmetin metni yeniden ç
 Doğal dilbilgisiyle çeviri için bir yapay zekâ hizmeti kur (Yazma Araçları); o zamana kadar çeviri telefonda yapılır
 Harflerin yanında ! ve ?
 Almanca klavye: Y'nin solundaki ünlem ve M'nin sağındaki soru işareti alt harf satırındaki boşlukları doldurur
+Dinleniyor… (durdurmak için dokun)

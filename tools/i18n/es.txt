@@ -759,3 +759,4 @@ Gramática natural: cuando dejas de escribir, tu servicio de IA vuelve a traduci
 Configura un servicio de IA (Herramientas de escritura) para traducir con gramática natural; mientras tanto, la traducción se hace en tu teléfono
 ! y ? junto a las letras
 Teclado alemán: un signo de exclamación a la izquierda de la Y y uno de interrogación a la derecha de la M llenan los huecos de la fila inferior
+Escuchando… (toca para parar)

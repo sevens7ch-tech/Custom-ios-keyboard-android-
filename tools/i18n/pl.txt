@@ -759,3 +759,4 @@ Naturalna gramatyka: gdy przerwiesz pisanie, Twoja usługa AI przetłumaczy teks
 Skonfiguruj usługę AI (Narzędzia pisania), aby tłumaczyć z naturalną gramatyką; do tego czasu tłumaczy telefon
 ! i ? obok liter
 Klawiatura niemiecka: wykrzyknik na lewo od Y i znak zapytania na prawo od M wypełniają luki w dolnym rzędzie liter
+Słucham… (dotknij, aby zakończyć)

@@ -759,5 +759,6 @@
 "Natural grammar: once you pause typing, your AI service translates the text again (needs internet; the text is sent to that service)": "ไวยากรณ์เป็นธรรมชาติ: เมื่อคุณหยุดพิมพ์ บริการ AI จะแปลข้อความอีกครั้ง (ต้องใช้อินเทอร์เน็ต ข้อความจะถูกส่งไปยังบริการนั้น)",
 "Set up an AI service (Writing Tools) to translate with natural grammar; until then translation runs on your phone": "ตั้งค่าบริการ AI (เครื่องมือการเขียน) เพื่อแปลด้วยไวยากรณ์ที่เป็นธรรมชาติ ระหว่างนี้การแปลจะทำบนโทรศัพท์",
 "! and ? Beside the Letters": "! และ ? ข้างตัวอักษร",
-"German keyboard: an exclamation mark left of Y and a question mark right of M fill the gaps in the bottom letter row": "แป้นพิมพ์เยอรมัน: เครื่องหมายอัศเจรีย์ทางซ้ายของ Y และเครื่องหมายคำถามทางขวาของ M เติมช่องว่างในแถวตัวอักษรล่าง"
+"German keyboard: an exclamation mark left of Y and a question mark right of M fill the gaps in the bottom letter row": "แป้นพิมพ์เยอรมัน: เครื่องหมายอัศเจรีย์ทางซ้ายของ Y และเครื่องหมายคำถามทางขวาของ M เติมช่องว่างในแถวตัวอักษรล่าง",
+"Listening…": "กำลังฟัง… (แตะเพื่อหยุด)"
 }

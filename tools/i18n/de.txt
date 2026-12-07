@@ -91,7 +91,7 @@ Offline-Diktat ist bereit
 Download fehlgeschlagen – prüfe deine Verbindung
 Schreibt das erste Wort jedes diktierten Satzes groß
 Diktierbefehle
-Satzzeichen: period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\nFormatierung: cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\nBearbeiten: delete word, select all, clear all.\n\nStopp: Mikrofon tippen, „stop dictation“ sagen oder 30 Sekunden still sein. (Die Befehle werden auf Englisch gesprochen.)
+Satzzeichen: Punkt, Komma, Ausrufezeichen, Fragezeichen, Doppelpunkt, Semikolon, Klammer auf / Klammer zu, Anführungszeichen / Anführungszeichen zu, Dollarzeichen, Eurozeichen, Prozentzeichen, Hashtag.\n\nFormatierung: Großschreibung, Großschreibung an / aus, alles groß, alles groß an / aus, Kleinschreibung an / aus, kein Leerzeichen, kein Leerzeichen an / aus, neue Zeile, neuer Absatz.\n\nBearbeiten: Wort löschen, alles auswählen, alles löschen.\n\nStopp: Mikrofon tippen, „Diktat beenden“ sagen oder 30 Sekunden still sein. (Die englischen Befehle funktionieren auch.)
 Sprachen und Layouts
 Tastaturen
 Füge mehr als eine hinzu, um die Globustaste zu bekommen
@@ -759,3 +759,4 @@ Natürliche Grammatik: Sobald du beim Tippen pausierst, übersetzt dein KI-Diens
 Richte einen KI-Dienst ein (Schreibwerkzeuge), um mit natürlicher Grammatik zu übersetzen; bis dahin übersetzt dein Handy
 ! und ? neben den Buchstaben
 Deutsche Tastatur: Ein Ausrufezeichen links vom Y und ein Fragezeichen rechts vom M füllen die Lücken in der unteren Buchstabenreihe
+Höre zu … (tippen zum Beenden)

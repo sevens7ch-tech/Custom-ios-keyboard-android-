@@ -759,3 +759,4 @@ Grammatica naturale: quando smetti di scrivere, il tuo servizio di IA traduce di
 Configura un servizio di IA (Strumenti di scrittura) per tradurre con una grammatica naturale; fino ad allora la traduzione avviene sul telefono
 ! e ? accanto alle lettere
 Tastiera tedesca: un punto esclamativo a sinistra della Y e un punto interrogativo a destra della M riempiono gli spazi della riga inferiore
+In ascolto… (tocca per fermare)

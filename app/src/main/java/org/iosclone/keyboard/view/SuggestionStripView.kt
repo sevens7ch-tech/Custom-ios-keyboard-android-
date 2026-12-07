@@ -144,6 +144,14 @@ class SuggestionStripView @JvmOverloads constructor(
         invalidate()
     }
 
+    /**
+     * The microphone is on: a pulsing red dot leads the bar (with "Listening…" or what is
+     * being heard), so it's always visible that dictation is running. Tap it to stop.
+     */
+    var micActive = false
+        set(v) { if (field != v) { field = v; invalidate() } }
+    private val micPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFFF3B30.toInt() }
+
     fun setDictationStatus(text: String?) {
         status = text
         invalidate()
@@ -234,10 +242,24 @@ class SuggestionStripView @JvmOverloads constructor(
             it.draw(canvas)
         }
 
-        val st = status
+        val st = status ?: if (micActive) org.iosclone.keyboard.i18n.tr("Listening…") else null
         if (st != null) {
             val area = RectF(slotRects[0].left, 0f, slotRects[slotCount - 1].right, height.toFloat())
-            drawText(canvas, st, area, theme.textSecondary, 15.5f, bold = false, ellipsizeStart = true)
+            if (micActive) {
+                // Pulsing red dot at the start of the bar while the mic is on.
+                val d = resources.displayMetrics.density
+                val phase = (android.os.SystemClock.uptimeMillis() % 1200L) / 1200f
+                val pulse = 0.5f + 0.5f * kotlin.math.sin(phase * 2f * Math.PI.toFloat())
+                val cx = area.left + 14f * d
+                val cy = height / 2f
+                micPaint.alpha = (70 + 120 * pulse).toInt()
+                canvas.drawCircle(cx, cy, (6f + 4f * pulse) * d, micPaint)
+                micPaint.alpha = 255
+                canvas.drawCircle(cx, cy, 5f * d, micPaint)
+                area.left += 28f * d
+                postInvalidateDelayed(50)
+            }
+            drawText(canvas, org.iosclone.keyboard.i18n.tr(st), area, if (micActive) theme.suggestionStripText else theme.textSecondary, 15.5f, bold = false, ellipsizeStart = true)
             return
         }
 

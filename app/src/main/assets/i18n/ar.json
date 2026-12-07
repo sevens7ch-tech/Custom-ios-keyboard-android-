@@ -759,5 +759,6 @@
 "Natural grammar: once you pause typing, your AI service translates the text again (needs internet; the text is sent to that service)": "قواعد طبيعية: عندما تتوقف عن الكتابة، تعيد خدمة الذكاء الاصطناعي ترجمة النص (يتطلب الإنترنت؛ يُرسل النص إلى تلك الخدمة)",
 "Set up an AI service (Writing Tools) to translate with natural grammar; until then translation runs on your phone": "أعد خدمة ذكاء اصطناعي (أدوات الكتابة) للترجمة بقواعد طبيعية؛ حتى ذلك الحين تتم الترجمة على هاتفك",
 "! and ? Beside the Letters": "! و ? بجانب الحروف",
-"German keyboard: an exclamation mark left of Y and a question mark right of M fill the gaps in the bottom letter row": "لوحة المفاتيح الألمانية: علامة تعجب يسار Y وعلامة استفهام يمين M تملآن الفراغين في صف الحروف السفلي"
+"German keyboard: an exclamation mark left of Y and a question mark right of M fill the gaps in the bottom letter row": "لوحة المفاتيح الألمانية: علامة تعجب يسار Y وعلامة استفهام يمين M تملآن الفراغين في صف الحروف السفلي",
+"Listening…": "جارٍ الاستماع… (اضغط للإيقاف)"
 }

@@ -759,3 +759,4 @@ Natural grammar: once you pause typing, your AI service translates the text agai
 Set up an AI service (Writing Tools) to translate with natural grammar; until then translation runs on your phone
 ! and ? Beside the Letters
 German keyboard: an exclamation mark left of Y and a question mark right of M fill the gaps in the bottom letter row
+Listening…

@@ -759,3 +759,4 @@ Naturlig grammatik: när du pausar skrivandet översätter din AI-tjänst texten
 Konfigurera en AI-tjänst (Skrivverktyg) för att översätta med naturlig grammatik; tills dess översätter telefonen
 ! och ? bredvid bokstäverna
 Tyskt och nordiskt tangentbord: ett utropstecken till vänster om Z/Y och ett frågetecken till höger om M fyller luckorna i den nedersta bokstavsraden
+Lyssnar… (tryck för att stoppa)

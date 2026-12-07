@@ -759,3 +759,4 @@ Naturlig grammatikk: når du tar en pause i skrivingen, oversetter KI-tjenesten 
 Sett opp en KI-tjeneste (Skriveverktøy) for å oversette med naturlig grammatikk; inntil da oversetter telefonen
 ! og ? ved siden av bokstavene
 Tysk og nordisk tastatur: et utropstegn til venstre for Z/Y og et spørsmålstegn til høyre for M fyller hullene i nederste bokstavrad
+Lytter… (trykk for å stoppe)

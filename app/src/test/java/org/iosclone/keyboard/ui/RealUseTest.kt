@@ -592,4 +592,17 @@ class WideScreenTouchTest {
         h.service.tapSuggestionForTest("house"); h.settle()
         assertEquals("I like this house very much", h.text)
     }
+
+    /** Still typing a word, then tapping back into the text: the word there gets suggestions. */
+    @Test fun tapIntoTextWhileTypingAWord() {
+        val h = TypingHarness()
+        h.service.onModeChange(KeyboardMode.LOWERCASE); h.settle()
+        h.ic.commitText("I like this hause very ", 1); h.idle(50)
+        h.type("muc")
+        val end = h.text.length
+        val inWord = "I like this hau".length
+        h.field.setSelection(inWord); h.idle(20)
+        h.service.onUpdateSelection(end, end, inWord, inWord, -1, -1); h.idle(50)
+        assertTrue("bar: ${h.suggestions}", "house" in h.suggestions)
+    }
 }

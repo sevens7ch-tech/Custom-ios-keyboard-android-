@@ -69,7 +69,45 @@ class DictationCommandProcessor {
         "no caps off" to Cmd.CapsOff,
         "no space" to Cmd.NoSpace,
         "no space on" to Cmd.NoSpaceOn,
-        "no space off" to Cmd.NoSpaceOff
+        "no space off" to Cmd.NoSpaceOff,
+
+        // Deutsch (wie iOS-Diktat auf Deutsch)
+        "diktat beenden" to Cmd.Stop,
+        "diktieren beenden" to Cmd.Stop,
+        "diktat stoppen" to Cmd.Stop,
+        "punkt" to Cmd.Punct(".", Kind.END),
+        "komma" to Cmd.Punct(",", Kind.CLOSE),
+        "ausrufezeichen" to Cmd.Punct("!", Kind.END),
+        "fragezeichen" to Cmd.Punct("?", Kind.END),
+        "doppelpunkt" to Cmd.Punct(":", Kind.CLOSE),
+        "semikolon" to Cmd.Punct(";", Kind.CLOSE),
+        "strichpunkt" to Cmd.Punct(";", Kind.CLOSE),
+        "dollarzeichen" to Cmd.Punct("$", Kind.OPEN),
+        "eurozeichen" to Cmd.Punct("€", Kind.CLOSE),
+        "prozentzeichen" to Cmd.Punct("%", Kind.CLOSE),
+        "klammer auf" to Cmd.Punct("(", Kind.OPEN),
+        "klammer zu" to Cmd.Punct(")", Kind.CLOSE),
+        "anführungszeichen" to Cmd.Punct("„", Kind.OPEN),
+        "anführungszeichen auf" to Cmd.Punct("„", Kind.OPEN),
+        "anführungszeichen unten" to Cmd.Punct("„", Kind.OPEN),
+        "anführungszeichen zu" to Cmd.Punct("“", Kind.CLOSE),
+        "anführungszeichen oben" to Cmd.Punct("“", Kind.CLOSE),
+        "ende anführungszeichen" to Cmd.Punct("“", Kind.CLOSE),
+        "abführungszeichen" to Cmd.Punct("“", Kind.CLOSE),
+        "rautezeichen" to Cmd.Punct("#", Kind.OPEN),
+        "neuer absatz" to Cmd.Newline("\n\n"),
+        "neue zeile" to Cmd.Newline("\n"),
+        "großschreibung" to Cmd.SetCaps(Caps.CAP_NEXT),
+        "großschreibung an" to Cmd.SetCaps(Caps.CAPS_ON),
+        "großschreibung aus" to Cmd.CapsOff,
+        "alles groß" to Cmd.SetCaps(Caps.ALL_CAPS_NEXT),
+        "alles groß an" to Cmd.SetCaps(Caps.ALL_CAPS_ON),
+        "alles groß aus" to Cmd.CapsOff,
+        "kleinschreibung an" to Cmd.SetCaps(Caps.NO_CAPS_ON),
+        "kleinschreibung aus" to Cmd.CapsOff,
+        "kein leerzeichen" to Cmd.NoSpace,
+        "kein leerzeichen an" to Cmd.NoSpaceOn,
+        "kein leerzeichen aus" to Cmd.NoSpaceOff
     )
 
     /**
@@ -128,7 +166,7 @@ class DictationCommandProcessor {
         return Output(out.toString())
     }
 
-    private fun isOpening(c: Char) = c == '(' || c == '"' || c == '“' || c == '$' || c == '#' || c == '\n'
+    private fun isOpening(c: Char) = c == '(' || c == '"' || c == '„' || c == '$' || c == '#' || c == '\n'
 
     private fun appendWord(out: StringBuilder, word: String, prev: Char?) {
         val attach = noSpaceNext || noSpaceOn || prev == null || prev.isWhitespace() || isOpening(prev)

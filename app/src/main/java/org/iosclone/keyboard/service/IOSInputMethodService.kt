@@ -574,7 +574,9 @@ class IOSInputMethodService : InputMethodService(), KeyboardActionListener {
             onToolsRequested = { showToolsBar(null) }
             onStatusTapped = {
                 // tr("Download the offline voice model…") and similar hints open Settings.
-                if (!voiceDictationEngine.isDictationActive) openSettings()
+                // While the mic is on, tapping the bar (red dot + "Listening…") stops dictation.
+                if (voiceDictationEngine.isDictationActive) { voiceDictationEngine.stopListening(); setDictationUi(false) }
+                else openSettings()
             }
             onWritingToolsRequested = { openWritingTools() }
             onSwipe = if (preferences.swipeUndoRedo) { dir -> undoRedo(redo = dir > 0) } else null
@@ -830,6 +832,14 @@ class IOSInputMethodService : InputMethodService(), KeyboardActionListener {
         if (liveDictation.showingLive && (newSelStart != newSelEnd || newSelEnd != candidatesEnd)) liveDictation.userEdited()
         if (keyboardView?.isTrackpadMode == true) return
         noticeAppPaste()
+        // Tapped somewhere else in the text while a word was being typed: that word is done
+        // (it used to stay "open", so the word under the new cursor got no suggestions).
+        if (wordBuffer.isNotEmpty() && newSelStart == newSelEnd && !isComposing() && newSelStart != oldSelStart + 1 &&
+            !cursorStillAfterTypedWord()) {
+            wordBuffer.clear()
+            currentWordTouches.clear()
+            editingFrom = null
+        }
         if (newSelStart == newSelEnd && wordBuffer.isEmpty()) {
             // A jump (tap into the text, cursor keys) rather than the keyboard's own typing.
             checkCursorWordForSuggestions(jumped = kotlin.math.abs(newSelStart - oldSelStart) > 1 || oldSelStart != oldSelEnd)
@@ -837,6 +847,15 @@ class IOSInputMethodService : InputMethodService(), KeyboardActionListener {
         } else {
         }
     }
+
+    /** The text right before the cursor is still the word being typed, and no word goes on after it. */
+    private fun cursorStillAfterTypedWord(): Boolean = try {
+        val ic = currentInputConnection
+        val before = ic?.getTextBeforeCursor(wordBuffer.length + 1, 0)?.toString().orEmpty()
+        val after = ic?.getTextAfterCursor(1, 0)?.toString().orEmpty()
+        before.endsWith(wordBuffer.toString()) && (before.length == wordBuffer.length || !before[0].isLetter()) &&
+            after.firstOrNull()?.isLetter() != true
+    } catch (_: Exception) { true }
 
     // ---------------------------------------------------------------- learning from fixes
 
@@ -2988,12 +3007,14 @@ class IOSInputMethodService : InputMethodService(), KeyboardActionListener {
         voiceDictationEngine.startListening(currentLanguage.localeCode.replace('_', '-'))
         if (voiceDictationEngine.isDictationActive) {
             keyboardView?.dictationActive = true
+            suggestionStripView?.micActive = true
         }
     }
 
     private fun setDictationUi(active: Boolean) {
         if (!active) liveDictation.stop()
         keyboardView?.dictationActive = active
+        suggestionStripView?.micActive = active
         suggestionStripView?.setDictationStatus(if (active) "Listening…" else null)
     }
 
