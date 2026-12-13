@@ -91,7 +91,7 @@ Google की बोलने वाली सेवा
 डाउनलोड नहीं हुआ — कनेक्शन जांचें
 बोले गए हर वाक्य का पहला शब्द कैपिटल करता है
 डिक्टेशन कमांड
-विराम चिह्न: period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\nफ़ॉर्मैटिंग: cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\nबदलाव: delete word, select all, clear all.\n\nरोकें: माइक पर टैप करें, “stop dictation” बोलें या 30 सेकंड चुप रहें। (कमांड अंग्रेज़ी में बोले जाते हैं।)
+विराम चिह्न: period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\nफ़ॉर्मैटिंग: cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\nबदलाव: delete word, select all, clear all.\n\nरोकें: माइक पर टैप करें, “stop dictation” बोलें या 60 सेकंड चुप रहें। (कमांड अंग्रेज़ी में बोले जाते हैं।)
 भाषाएं और लेआउट
 कीबोर्ड
 ग्लोब कुंजी के लिए एक से ज़्यादा जोड़ें
@@ -760,3 +760,17 @@ AI से बेहतर अनुवाद
 अक्षरों के बगल में ! और ?
 जर्मन कीबोर्ड: Y के बाईं ओर विस्मयादिबोधक चिह्न और M के दाईं ओर प्रश्नचिह्न नीचे की अक्षर पंक्ति की खाली जगह भरते हैं
 सुन रहा है… (रोकने के लिए टैप करें)
+छोटा (1.5 से)
+सामान्य (2.5 से)
+लंबा (4 से)
+बहुत लंबा (6 से)
+30 सेकंड
+1 मिनट
+2 मिनट
+5 मिनट
+बोलने में ठहराव
+वाक्य पूरा होने से पहले आप कितनी देर रुक सकते हैं
+चुप्पी के बाद रोकें
+इतनी चुप्पी के बाद डिक्टेशन अपने-आप रुकता है; आख़िरी सेकंड पट्टी में गिने जाते हैं
+प्रोसेस हो रहा है…
+{0} से में रुकेगा

@@ -91,7 +91,7 @@ Offline dicteren is klaar
 Download mislukt — controleer je verbinding
 Zet een hoofdletter aan het begin van elke gedicteerde zin
 Dicteeropdrachten
-Leestekens: period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\nOpmaak: cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\nBewerken: delete word, select all, clear all.\n\nStoppen: tik op de microfoon, zeg 'stop dictation' of zwijg 30 seconden. (De opdrachten spreek je in het Engels uit.)
+Leestekens: period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\nOpmaak: cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\nBewerken: delete word, select all, clear all.\n\nStoppen: tik op de microfoon, zeg 'stop dictation' of zwijg 60 seconden. (De opdrachten spreek je in het Engels uit.)
 Talen en indelingen
 Toetsenborden
 Voeg er meer dan één toe voor de wereldbolknop
@@ -760,3 +760,17 @@ Stel een AI-dienst in (Schrijfhulpmiddelen) om met natuurlijke grammatica te ver
 ! en ? naast de letters
 Duits toetsenbord: een uitroepteken links van de Y en een vraagteken rechts van de M vullen de gaten in de onderste letterrij
 Luisteren… (tik om te stoppen)
+Kort (1,5 s)
+Normaal (2,5 s)
+Lang (4 s)
+Heel lang (6 s)
+30 seconden
+1 minuut
+2 minuten
+5 minuten
+Spreekpauzes
+Hoe lang je kunt pauzeren voordat een zin klaar is
+Stoppen na stilte
+Dicteren stopt vanzelf na deze stilte; de laatste seconden worden in de balk afgeteld
+Verwerken…
+Stopt over {0} s

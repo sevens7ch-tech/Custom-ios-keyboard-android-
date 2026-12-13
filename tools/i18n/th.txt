@@ -91,7 +91,7 @@ Google
 ดาวน์โหลดไม่สำเร็จ — ตรวจสอบการเชื่อมต่อ
 ขึ้นต้นทุกประโยคที่พูดด้วยตัวพิมพ์ใหญ่
 คำสั่งป้อนตามคำบอก
-เครื่องหมายวรรคตอน: period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\nการจัดรูปแบบ: cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\nการแก้ไข: delete word, select all, clear all.\n\nหยุด: แตะไมโครโฟน พูดว่า “stop dictation” หรือเงียบ 30 วินาที (พูดคำสั่งเป็นภาษาอังกฤษ)
+เครื่องหมายวรรคตอน: period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\nการจัดรูปแบบ: cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\nการแก้ไข: delete word, select all, clear all.\n\nหยุด: แตะไมโครโฟน พูดว่า “stop dictation” หรือเงียบ 60 วินาที (พูดคำสั่งเป็นภาษาอังกฤษ)
 ภาษาและเลย์เอาต์
 แป้นพิมพ์
 เพิ่มมากกว่าหนึ่งเพื่อให้มีปุ่มลูกโลก
@@ -760,3 +760,17 @@ JSON นี้ไม่ใช่รายการแถว
 ! และ ? ข้างตัวอักษร
 แป้นพิมพ์เยอรมัน: เครื่องหมายอัศเจรีย์ทางซ้ายของ Y และเครื่องหมายคำถามทางขวาของ M เติมช่องว่างในแถวตัวอักษรล่าง
 กำลังฟัง… (แตะเพื่อหยุด)
+สั้น (1.5 วิ)
+ปกติ (2.5 วิ)
+ยาว (4 วิ)
+ยาวมาก (6 วิ)
+30 วินาที
+1 นาที
+2 นาที
+5 นาที
+ช่วงหยุดพูด
+หยุดพูดได้นานแค่ไหนก่อนจบประโยค
+หยุดหลังเงียบ
+การบอกให้พิมพ์จะหยุดเองหลังเงียบเท่านี้ และนับถอยหลังวินาทีสุดท้ายในแถบ
+กำลังประมวลผล…
+หยุดใน {0} วิ

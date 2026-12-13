@@ -91,7 +91,7 @@ Yüksek doğruluk modeli
 İndirme başarısız — bağlantını kontrol et
 Dikte edilen her cümlenin ilk kelimesini büyük harfle başlatır
 Dikte komutları
-Noktalama: period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\nBiçimlendirme: cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\nDüzenleme: delete word, select all, clear all.\n\nDurdurma: mikrofona dokun, “stop dictation” de veya 30 saniye sessiz kal. (Komutlar İngilizce söylenir.)
+Noktalama: period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\nBiçimlendirme: cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\nDüzenleme: delete word, select all, clear all.\n\nDurdurma: mikrofona dokun, “stop dictation” de veya 60 saniye sessiz kal. (Komutlar İngilizce söylenir.)
 Diller ve düzenler
 Klavyeler
 Dünya tuşu için birden fazla ekle
@@ -760,3 +760,17 @@ Doğal dilbilgisiyle çeviri için bir yapay zekâ hizmeti kur (Yazma Araçları
 Harflerin yanında ! ve ?
 Almanca klavye: Y'nin solundaki ünlem ve M'nin sağındaki soru işareti alt harf satırındaki boşlukları doldurur
 Dinleniyor… (durdurmak için dokun)
+Kısa (1,5 sn)
+Normal (2,5 sn)
+Uzun (4 sn)
+Çok uzun (6 sn)
+30 saniye
+1 dakika
+2 dakika
+5 dakika
+Konuşma araları
+Bir cümle bitmeden ne kadar ara verebileceğin
+Sessizlikten sonra durdur
+Dikte bu kadar sessizlikten sonra kendiliğinden durur; son saniyeler çubukta geri sayılır
+İşleniyor…
+{0} sn içinde duruyor

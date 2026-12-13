@@ -96,15 +96,16 @@ class SymSpellLexicon private constructor(
         if (prefix.isEmpty()) return emptyList()
         var lo = 0; var hi = sortedIdx.size
         while (lo < hi) { val m = (lo + hi) ushr 1; if (words[sortedIdx[m]] < prefix) lo = m + 1 else hi = m }
-        val best = ArrayList<Int>(limit + 1)
+        // Keep the [limit] lowest ranks (= most frequent) in a max-heap: one comparison per
+        // word scanned (the old list search cost ~limit steps each, slow for short prefixes).
+        val best = java.util.PriorityQueue<Int>(limit + 1, compareByDescending { it })
         var i = lo
         var scanned = 0
         while (i < sortedIdx.size && scanned < maxScan) {
             val idx = sortedIdx[i]
             if (!words[idx].startsWith(prefix)) break
             if (words[idx].length > prefix.length) {
-                // keep the [limit] lowest ranks (= most frequent)
-                if (best.size < limit) best.add(idx) else if (idx < best.max()) { best.remove(best.max()); best.add(idx) }
+                if (best.size < limit) best.add(idx) else if (idx < best.peek()!!) { best.poll(); best.add(idx) }
             }
             i++; scanned++
         }

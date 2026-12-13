@@ -91,7 +91,7 @@ Google 音声サービス
 ダウンロードに失敗しました — 接続を確認してください
 音声入力した各文の最初の単語を大文字にします
 音声入力コマンド
-句読点: period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\n書式: cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\n編集: delete word, select all, clear all.\n\n停止: マイクをタップするか、「stop dictation」と言うか、30 秒黙ってください。（コマンドは英語で話します。）
+句読点: period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\n書式: cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\n編集: delete word, select all, clear all.\n\n停止: マイクをタップするか、「stop dictation」と言うか、60 秒黙ってください。（コマンドは英語で話します。）
 言語と配列
 キーボード
 2 つ以上追加すると地球儀キーが出ます
@@ -760,3 +760,17 @@ AIでより良い翻訳
 文字の横に ! と ?
 ドイツ語キーボード：Y の左に感嘆符、M の右に疑問符を置き、下段の隙間を埋めます
 聞き取り中…（タップで停止）
+短い（1.5秒）
+標準（2.5秒）
+長い（4秒）
+とても長い（6秒）
+30秒
+1分
+2分
+5分
+話の間（ま）
+文が確定するまでに置ける間の長さ
+無音で停止
+この時間無音が続くと音声入力が自動で終了します。最後の数秒はバーでカウントダウンされます
+処理中…
+{0}秒後に停止

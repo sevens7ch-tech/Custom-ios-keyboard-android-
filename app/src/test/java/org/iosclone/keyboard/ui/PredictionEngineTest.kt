@@ -226,4 +226,13 @@ class PredictionEngineTest {
         // Never the word itself.
         assertFalse(e.alternativesInContext("house", listOf("my"), "is").contains("house"))
     }
+
+    @Test fun unfinishedWordIsCompletedFirst() {
+        val de = engine(LanguageLayout.QWERTZ)
+        val r = de.getSuggestions("verk", listOf("der"))
+        assertTrue("completion in the middle: ${r.slots()}", r.centerCandidate.lowercase().startsWith("verk") && r.centerCandidate.length > 4)
+        val en = engine()
+        val t = en.getSuggestions("tomor", listOf("see", "you"))
+        assertEquals("tomorrow", t.centerCandidate.lowercase())
+    }
 }

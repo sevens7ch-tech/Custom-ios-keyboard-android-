@@ -91,7 +91,7 @@ La dettatura offline è pronta
 Download non riuscito — controlla la connessione
 Mette la maiuscola alla prima parola di ogni frase dettata
 Comandi di dettatura
-Punteggiatura: period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\nFormattazione: cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\nModifica: delete word, select all, clear all.\n\nStop: tocca il microfono, di' «stop dictation» o resta in silenzio per 30 secondi. (I comandi si dicono in inglese.)
+Punteggiatura: period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\nFormattazione: cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\nModifica: delete word, select all, clear all.\n\nStop: tocca il microfono, di' «stop dictation» o resta in silenzio per 60 secondi. (I comandi si dicono in inglese.)
 Lingue e layout
 Tastiere
 Aggiungine più di una per avere il tasto globo
@@ -760,3 +760,17 @@ Configura un servizio di IA (Strumenti di scrittura) per tradurre con una gramma
 ! e ? accanto alle lettere
 Tastiera tedesca: un punto esclamativo a sinistra della Y e un punto interrogativo a destra della M riempiono gli spazi della riga inferiore
 In ascolto… (tocca per fermare)
+Breve (1,5 s)
+Normale (2,5 s)
+Lunga (4 s)
+Molto lunga (6 s)
+30 secondi
+1 minuto
+2 minuti
+5 minuti
+Pause nel parlato
+Quanto puoi fare pausa prima che una frase venga chiusa
+Ferma dopo silenzio
+La dettatura si ferma da sola dopo questo silenzio; gli ultimi secondi vengono contati nella barra
+Elaborazione…
+Si ferma tra {0} s

@@ -91,7 +91,7 @@ Google
 فشل التنزيل — تحقّق من الاتصال
 يبدأ كل جملة مُملاة بحرف كبير
 أوامر الإملاء
-علامات الترقيم: period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\nالتنسيق: cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\nالتحرير: delete word, select all, clear all.\n\nالإيقاف: المس الميكروفون، أو قل «stop dictation»، أو اصمت 30 ثانية. (تُقال الأوامر بالإنجليزية.)
+علامات الترقيم: period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\nالتنسيق: cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\nالتحرير: delete word, select all, clear all.\n\nالإيقاف: المس الميكروفون، أو قل «stop dictation»، أو اصمت 60 ثانية. (تُقال الأوامر بالإنجليزية.)
 اللغات والتخطيطات
 لوحات المفاتيح
 أضف أكثر من واحدة ليظهر مفتاح الكرة الأرضية
@@ -760,3 +760,17 @@ Material You
 ! و ? بجانب الحروف
 لوحة المفاتيح الألمانية: علامة تعجب يسار Y وعلامة استفهام يمين M تملآن الفراغين في صف الحروف السفلي
 جارٍ الاستماع… (اضغط للإيقاف)
+قصيرة (1.5 ث)
+عادية (2.5 ث)
+طويلة (4 ث)
+طويلة جدًا (6 ث)
+30 ثانية
+دقيقة واحدة
+دقيقتان
+5 دقائق
+فترات التوقف أثناء الكلام
+المدة التي يمكنك التوقف فيها قبل إنهاء الجملة
+الإيقاف بعد الصمت
+يتوقف الإملاء تلقائيًا بعد هذا الصمت؛ ويُعد تنازليًا للثواني الأخيرة في الشريط
+جارٍ المعالجة…
+يتوقف بعد {0} ث

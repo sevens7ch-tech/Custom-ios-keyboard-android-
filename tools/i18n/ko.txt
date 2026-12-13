@@ -91,7 +91,7 @@ Google 음성 서비스
 다운로드 실패 — 연결을 확인하세요
 받아쓴 문장의 첫 단어를 대문자로 시작합니다
 받아쓰기 명령
-문장 부호: period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\n서식: cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\n편집: delete word, select all, clear all.\n\n멈추기: 마이크를 탭하거나 “stop dictation”이라고 말하거나 30초 동안 조용히 있으세요. (명령은 영어로 말합니다.)
+문장 부호: period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\n서식: cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\n편집: delete word, select all, clear all.\n\n멈추기: 마이크를 탭하거나 “stop dictation”이라고 말하거나 60초 동안 조용히 있으세요. (명령은 영어로 말합니다.)
 언어 및 배열
 키보드
 여러 개를 추가하면 지구본 키가 생깁니다
@@ -760,3 +760,17 @@ AI로 더 나은 번역
 글자 옆에 ! 와 ?
 독일어 키보드: Y 왼쪽의 느낌표와 M 오른쪽의 물음표가 아래 글자 줄의 빈칸을 채웁니다
 듣는 중… (탭하여 중지)
+짧게 (1.5초)
+보통 (2.5초)
+길게 (4초)
+아주 길게 (6초)
+30초
+1분
+2분
+5분
+말 사이 멈춤
+문장이 끝나기 전까지 멈출 수 있는 시간
+무음 후 중지
+이만큼 조용하면 받아쓰기가 자동으로 끝나며, 마지막 몇 초는 막대에서 카운트다운됩니다
+처리 중…
+{0}초 후 중지

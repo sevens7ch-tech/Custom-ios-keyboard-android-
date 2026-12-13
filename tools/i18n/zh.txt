@@ -91,7 +91,7 @@ Google 语音服务
 下载失败 — 请检查网络连接
 每个听写句子的第一个词首字母大写
 听写命令
-标点：period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\n格式：cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\n编辑：delete word, select all, clear all.\n\n停止：轻点麦克风、说“stop dictation”，或保持安静 30 秒。（命令需用英语说。）
+标点：period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\n格式：cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\n编辑：delete word, select all, clear all.\n\n停止：轻点麦克风、说“stop dictation”，或保持安静 60 秒。（命令需用英语说。）
 语言与布局
 键盘
 添加多个键盘后会出现地球键
@@ -760,3 +760,17 @@ Material You
 字母旁的 ! 和 ?
 德语键盘：Y 左侧的感叹号和 M 右侧的问号填补底部字母行的空位
 正在聆听…（轻点停止）
+短（1.5 秒）
+正常（2.5 秒）
+长（4 秒）
+很长（6 秒）
+30 秒
+1 分钟
+2 分钟
+5 分钟
+说话停顿
+句子结束前可以停顿多久
+静音后停止
+静音达到此时长后听写自动结束；最后几秒会在栏中倒计时
+正在处理…
+{0} 秒后停止

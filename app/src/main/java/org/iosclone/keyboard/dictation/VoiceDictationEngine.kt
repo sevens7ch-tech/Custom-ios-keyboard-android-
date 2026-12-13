@@ -23,7 +23,7 @@ import androidx.core.content.ContextCompat
  * clearly when neither is available instead of pretending to listen.
  *
  * Text goes through [DictationCommandProcessor] (iOS punctuation / formatting
- * commands). Dictation stops on mic tap, "stop dictation", or 30 s of silence.
+ * commands). Dictation stops on mic tap, "stop dictation", or a silence as long as set in Settings › Dictation.
  */
 class VoiceDictationEngine(private val context: Context) {
 
@@ -43,6 +43,10 @@ class VoiceDictationEngine(private val context: Context) {
 
     /** Which engine the user picked (Settings › Dictation › Engine). */
     var enginePreference: () -> Engine = { Engine.AUTO }
+    /** Settings › Dictation: how long a pause may be before a sentence is finished (ms). */
+    var pauseLengthMs: () -> Int = { 2500 }
+    /** Settings › Dictation: silence after which dictation stops by itself (ms); 0 = never. */
+    var autoStopMs: () -> Long = { 60_000L }
     var textBeforeProvider: (() -> String)? = null
     var autoCapitalize = true
 
@@ -141,8 +145,14 @@ class VoiceDictationEngine(private val context: Context) {
                 speechRecognizer = SpeechRecognizer.createSpeechRecognizer(context.applicationContext)
                 speechRecognizer?.setRecognitionListener(listener)
             }
+            val pause = pauseLengthMs().toLong()
             val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
                 putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                // Longer pauses are allowed before a phrase is finished (the default cuts off
+                // after about a second of thinking). Honoured by Google's recognizer.
+                putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, pause)
+                putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, pause)
+                putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS, 10_000L)
                 putExtra(RecognizerIntent.EXTRA_LANGUAGE, locale)
                 putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
                 putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, context.packageName)
@@ -155,7 +165,11 @@ class VoiceDictationEngine(private val context: Context) {
         }
     }
 
-    private fun restartGoogle(delay: Long) = main.postDelayed({ if (isDictationActive) startGoogle() }, delay)
+    private fun restartGoogle(delay: Long) {
+        // Between two phrases the recognizer restarts: say so, so it's clear it goes on.
+        if (isDictationActive) onStatusChanged?.invoke("Listening…")
+        main.postDelayed({ if (isDictationActive) startGoogle() }, delay)
+    }
 
     /** Google failed for good: switch to the offline model if it is there. */
     private fun fallbackOrFail(reason: String) {
@@ -179,7 +193,7 @@ class VoiceDictationEngine(private val context: Context) {
         override fun onBeginningOfSpeech() { noteSpeech() }
         override fun onRmsChanged(rmsdB: Float) {}
         override fun onBufferReceived(buffer: ByteArray?) {}
-        override fun onEndOfSpeech() {}
+        override fun onEndOfSpeech() { if (isDictationActive) onStatusChanged?.invoke(org.iosclone.keyboard.i18n.tr("Processing…")) }
         override fun onEvent(eventType: Int, params: Bundle?) {}
 
         override fun onPartialResults(partialResults: Bundle?) {
@@ -250,7 +264,25 @@ class VoiceDictationEngine(private val context: Context) {
     private fun noteSpeech() {
         lastSpeechAt = SystemClock.elapsedRealtime()
         main.removeCallbacks(silenceStop)
-        main.postDelayed(silenceStop, SILENCE_TIMEOUT_MS)
+        main.removeCallbacks(countdown)
+        val limit = autoStopMs()
+        if (limit > 0) {
+            main.postDelayed(silenceStop, limit)
+            main.postDelayed(countdown, (limit - COUNTDOWN_MS).coerceAtLeast(0))
+        }
+    }
+
+    /** The last seconds before stopping for silence are counted down in the bar. */
+    private val countdown = object : Runnable {
+        override fun run() {
+            if (!isDictationActive) return
+            val limit = autoStopMs()
+            if (limit <= 0) return
+            val left = ((limit - (SystemClock.elapsedRealtime() - lastSpeechAt)) / 1000L).toInt()
+            if (left <= 0) return
+            onStatusChanged?.invoke(org.iosclone.keyboard.i18n.tr("Stops in $left s"))
+            main.postDelayed(this, 1000)
+        }
     }
 
     private val silenceStop = Runnable {
@@ -260,12 +292,13 @@ class VoiceDictationEngine(private val context: Context) {
         }
     }
 
-    private fun silentTooLong() = SystemClock.elapsedRealtime() - lastSpeechAt >= SILENCE_TIMEOUT_MS
+    private fun silentTooLong() = autoStopMs().let { it > 0 && SystemClock.elapsedRealtime() - lastSpeechAt >= it }
 
     companion object {
         private val EDIT_COMMAND = Regex("""(?iu)\b(delete (?:the )?(?:last )?word|delete that|select all|clear all|delete all|delete everything|(?:letztes )?wort löschen|alles auswählen|alles markieren|alles löschen)(?![\p{L}])""")
 
         /** iOS stops dictation after 30 seconds of silence. */
         const val SILENCE_TIMEOUT_MS = 30_000L
+        private const val COUNTDOWN_MS = 5_000L
     }
 }

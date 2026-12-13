@@ -250,6 +250,8 @@ class IOSInputMethodService : InputMethodService(), KeyboardActionListener {
             if (voiceDictationEngine.isDictationActive) suggestionStripView?.setDictationStatus(status)
         }
         voiceDictationEngine.onPermissionNeeded = { requestAudioPermission() }
+        voiceDictationEngine.pauseLengthMs = { preferences.dictationPauseMs }
+        voiceDictationEngine.autoStopMs = { preferences.dictationAutoStopSec * 1000L }
         voiceDictationEngine.enginePreference = {
             org.iosclone.keyboard.dictation.VoskModels.preferHighAccuracy = preferences.voskHighAccuracy
             preferences.dictationEngine

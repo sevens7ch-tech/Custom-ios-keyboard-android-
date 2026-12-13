@@ -91,7 +91,7 @@ Offlinediktering er klar
 Hentningen mislykkedes — tjek forbindelsen
 Starter hver dikteret sætning med stort bogstav
 Dikteringskommandoer
-Tegnsætning: period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\nFormatering: cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\nRedigering: delete word, select all, clear all.\n\nStop: tryk på mikrofonen, sig "stop dictation", eller vær stille i 30 sekunder. (Kommandoerne siges på engelsk.)
+Tegnsætning: period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\nFormatering: cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\nRedigering: delete word, select all, clear all.\n\nStop: tryk på mikrofonen, sig "stop dictation", eller vær stille i 60 sekunder. (Kommandoerne siges på engelsk.)
 Sprog og layouts
 Tastaturer
 Tilføj mere end ét for at få globustasten
@@ -760,3 +760,17 @@ Opsæt en AI-tjeneste (Skriveværktøjer) for at oversætte med naturlig grammat
 ! og ? ved siden af bogstaverne
 Tysk og nordisk tastatur: et udråbstegn til venstre for Z/Y og et spørgsmålstegn til højre for M udfylder hullerne i nederste bogstavrække
 Lytter… (tryk for at stoppe)
+Kort (1,5 s)
+Normal (2,5 s)
+Lang (4 s)
+Meget lang (6 s)
+30 sekunder
+1 minut
+2 minutter
+5 minutter
+Talepauser
+Hvor længe du kan holde pause, før en sætning afsluttes
+Stop efter stilhed
+Diktering stopper af sig selv efter så lang stilhed; de sidste sekunder tælles ned i linjen
+Behandler…
+Stopper om {0} s

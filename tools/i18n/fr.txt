@@ -91,7 +91,7 @@ La dictée hors ligne est prête
 Échec du téléchargement — vérifiez votre connexion
 Met une majuscule au premier mot de chaque phrase dictée
 Commandes de dictée
-Ponctuation : period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\nMise en forme : cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\nModification : delete word, select all, clear all.\n\nArrêt : touchez le micro, dites « stop dictation » ou restez silencieux 30 secondes. (Les commandes se disent en anglais.)
+Ponctuation : period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\nMise en forme : cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\nModification : delete word, select all, clear all.\n\nArrêt : touchez le micro, dites « stop dictation » ou restez silencieux 60 secondes. (Les commandes se disent en anglais.)
 Langues et dispositions
 Claviers
 Ajoutez-en plusieurs pour avoir la touche globe
@@ -760,3 +760,17 @@ Configurez un service d’IA (Outils d’écriture) pour traduire avec une gramm
 ! et ? à côté des lettres
 Clavier allemand : un point d’exclamation à gauche du Y et un point d’interrogation à droite du M comblent les vides de la rangée du bas
 J’écoute… (touchez pour arrêter)
+Courte (1,5 s)
+Normale (2,5 s)
+Longue (4 s)
+Très longue (6 s)
+30 secondes
+1 minute
+2 minutes
+5 minutes
+Pauses de parole
+Durée de pause possible avant qu’une phrase soit terminée
+Arrêt après silence
+La dictée s’arrête seule après ce silence ; les dernières secondes sont décomptées dans la barre
+Traitement…
+Arrêt dans {0} s

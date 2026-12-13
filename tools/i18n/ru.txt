@@ -91,7 +91,7 @@ Google
 Ошибка загрузки — проверьте подключение
 Начинает каждое продиктованное предложение с заглавной буквы
 Команды диктовки
-Пунктуация: period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\nФорматирование: cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\nПравка: delete word, select all, clear all.\n\nСтоп: нажмите на микрофон, скажите «stop dictation» или помолчите 30 секунд. (Команды произносятся по-английски.)
+Пунктуация: period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\nФорматирование: cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\nПравка: delete word, select all, clear all.\n\nСтоп: нажмите на микрофон, скажите «stop dictation» или помолчите 60 секунд. (Команды произносятся по-английски.)
 Языки и раскладки
 Клавиатуры
 Добавьте больше одной, чтобы появилась клавиша глобуса
@@ -760,3 +760,17 @@ Material You
 ! и ? рядом с буквами
 Немецкая клавиатура: восклицательный знак слева от Y и вопросительный справа от M заполняют пустоты в нижнем ряду букв
 Слушаю… (нажмите, чтобы остановить)
+Короткая (1,5 с)
+Обычная (2,5 с)
+Длинная (4 с)
+Очень длинная (6 с)
+30 секунд
+1 минута
+2 минуты
+5 минут
+Паузы в речи
+Сколько можно молчать, прежде чем фраза завершится
+Остановка после тишины
+Диктовка останавливается сама после такой тишины; последние секунды отсчитываются на панели
+Обработка…
+Остановка через {0} с

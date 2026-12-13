@@ -91,7 +91,7 @@ Dyktowanie offline jest gotowe
 Pobieranie nie powiodło się — sprawdź połączenie
 Zaczyna każde dyktowane zdanie wielką literą
 Polecenia dyktowania
-Interpunkcja: period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\nFormatowanie: cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\nEdycja: delete word, select all, clear all.\n\nStop: dotknij mikrofonu, powiedz „stop dictation” albo milcz przez 30 sekund. (Polecenia wypowiada się po angielsku.)
+Interpunkcja: period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\nFormatowanie: cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\nEdycja: delete word, select all, clear all.\n\nStop: dotknij mikrofonu, powiedz „stop dictation” albo milcz przez 60 sekund. (Polecenia wypowiada się po angielsku.)
 Języki i układy
 Klawiatury
 Dodaj więcej niż jedną, by mieć klawisz globusa
@@ -760,3 +760,17 @@ Skonfiguruj usługę AI (Narzędzia pisania), aby tłumaczyć z naturalną grama
 ! i ? obok liter
 Klawiatura niemiecka: wykrzyknik na lewo od Y i znak zapytania na prawo od M wypełniają luki w dolnym rzędzie liter
 Słucham… (dotknij, aby zakończyć)
+Krótka (1,5 s)
+Normalna (2,5 s)
+Długa (4 s)
+Bardzo długa (6 s)
+30 sekund
+1 minuta
+2 minuty
+5 minut
+Pauzy w mówieniu
+Jak długo możesz zrobić pauzę, zanim zdanie się zakończy
+Zatrzymaj po ciszy
+Dyktowanie kończy się samo po takiej ciszy; ostatnie sekundy są odliczane na pasku
+Przetwarzanie…
+Koniec za {0} s

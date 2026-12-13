@@ -91,7 +91,7 @@ Frakoblet diktering er klar
 Nedlastingen mislyktes — sjekk tilkoblingen
 Starter hver diktert setning med stor bokstav
 Dikteringskommandoer
-Tegnsetting: period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\nFormatering: cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\nRedigering: delete word, select all, clear all.\n\nStopp: trykk på mikrofonen, si «stop dictation» eller vær stille i 30 sekunder. (Kommandoene sies på engelsk.)
+Tegnsetting: period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\nFormatering: cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\nRedigering: delete word, select all, clear all.\n\nStopp: trykk på mikrofonen, si «stop dictation» eller vær stille i 60 sekunder. (Kommandoene sies på engelsk.)
 Språk og oppsett
 Tastaturer
 Legg til mer enn ett for å få globustasten
@@ -760,3 +760,17 @@ Sett opp en KI-tjeneste (Skriveverktøy) for å oversette med naturlig grammatik
 ! og ? ved siden av bokstavene
 Tysk og nordisk tastatur: et utropstegn til venstre for Z/Y og et spørsmålstegn til høyre for M fyller hullene i nederste bokstavrad
 Lytter… (trykk for å stoppe)
+Kort (1,5 s)
+Normal (2,5 s)
+Lang (4 s)
+Svært lang (6 s)
+30 sekunder
+1 minutt
+2 minutter
+5 minutter
+Talepauser
+Hvor lenge du kan pause før en setning avsluttes
+Stopp etter stillhet
+Dikteringen stopper av seg selv etter så lang stillhet; de siste sekundene telles ned i linjen
+Behandler…
+Stopper om {0} s

@@ -91,7 +91,7 @@ Offlinediktering är klar
 Hämtningen misslyckades — kontrollera anslutningen
 Börjar varje dikterad mening med stor bokstav
 Dikteringskommandon
-Skiljetecken: period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\nFormatering: cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\nRedigering: delete word, select all, clear all.\n\nStopp: tryck på mikrofonen, säg ”stop dictation” eller var tyst i 30 sekunder. (Kommandona sägs på engelska.)
+Skiljetecken: period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\nFormatering: cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\nRedigering: delete word, select all, clear all.\n\nStopp: tryck på mikrofonen, säg ”stop dictation” eller var tyst i 60 sekunder. (Kommandona sägs på engelska.)
 Språk och layouter
 Tangentbord
 Lägg till fler än ett för att få jordglobstangenten
@@ -760,3 +760,17 @@ Konfigurera en AI-tjänst (Skrivverktyg) för att översätta med naturlig gramm
 ! och ? bredvid bokstäverna
 Tyskt och nordiskt tangentbord: ett utropstecken till vänster om Z/Y och ett frågetecken till höger om M fyller luckorna i den nedersta bokstavsraden
 Lyssnar… (tryck för att stoppa)
+Kort (1,5 s)
+Normal (2,5 s)
+Lång (4 s)
+Mycket lång (6 s)
+30 sekunder
+1 minut
+2 minuter
+5 minuter
+Talpauser
+Hur länge du kan pausa innan en mening avslutas
+Stoppa efter tystnad
+Dikteringen slutar av sig själv efter så här lång tystnad; de sista sekunderna räknas ned i fältet
+Bearbetar…
+Stoppar om {0} s

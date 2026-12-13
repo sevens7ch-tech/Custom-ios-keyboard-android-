@@ -489,7 +489,14 @@ class DictionaryEngine(private val context: Context) {
             // Finishing the word being typed comes first (iOS), then spelling alternatives.
             val fixes = (listOfNotNull(split?.takeIf { useSplit }?.first) + ranked.map { it.first.term }).map { applyCasing(preferredForm(it, nounCaps), rawInput) }
             val others = (listOfNotNull(recased?.takeIf { caseFix == null }) +
-                (if (known) completionWords else fixes.take(1) + completionWords.take(1) + fixes.drop(1) + completionWords.drop(1))
+                // An unfinished word: finishing it comes first (two completions, then the best
+                // spelling fix). Before, a "fix" of the half word often took the middle slot and
+                // the word you were typing only showed up a few letters later.
+                // (Unless the fix is a much more common word: "helo" → "hello", not "helots".)
+                (if (known || (completionWords.isNotEmpty() && fixes.isEmpty())) completionWords
+                 else if (completionWords.isNotEmpty() && completionsFirst(d, completions.firstOrNull()?.term, ranked.firstOrNull()?.first?.term))
+                     completionWords.take(2) + fixes.take(1) + completionWords.drop(2) + fixes.drop(1)
+                 else fixes.take(1) + completionWords.take(1) + fixes.drop(1) + completionWords.drop(1))
                     .filter { !it.equals(rawInput, true) }).distinct()
             val emoji = emojiFor(lower)
             if (caseFix != null) return AutocorrectResult(
@@ -535,6 +542,13 @@ class DictionaryEngine(private val context: Context) {
     private var channel = NoisyChannel(autocorrectTuning.channel)
 
     /** Corpus count of a real word (0 for junk entries and unknown words). */
+    /** The best completion is at least a fifth as common as the best fix of the half word. */
+    private fun completionsFirst(d: LangData, completion: String?, fix: String?): Boolean {
+        if (completion == null) return false
+        if (fix == null) return true
+        return unigram(d, completion) * 5 >= unigram(d, fix)
+    }
+
     private fun unigram(d: LangData, w: String): Long {
         val r = d.lexicon.rankOf(w)
         val c = if (r >= 0) d.cleanCount[r] else 0L

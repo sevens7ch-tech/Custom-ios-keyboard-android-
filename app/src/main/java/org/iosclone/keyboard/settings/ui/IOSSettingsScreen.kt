@@ -1239,13 +1239,42 @@ private fun IOSSettingsScreenContent(prefs: KeyboardPreferences, onAutoUpdateCha
                         prefs.dictationAutoPunctuation = it
                     }
                 )
+                run {
+                    // How long you may pause while speaking, and when dictation stops by itself.
+                    var pauseMs by remember { mutableStateOf(prefs.dictationPauseMs) }
+                    var stopSec by remember { mutableStateOf(prefs.dictationAutoStopSec) }
+                    val pauses = listOf(1500, 2500, 4000, 6000)
+                    val pauseLabels = listOf("Short (1.5 s)", "Normal (2.5 s)", "Long (4 s)", "Very Long (6 s)")
+                    val stops = listOf(30, 60, 120, 300, 0)
+                    val stopLabels = listOf("30 Seconds", "1 Minute", "2 Minutes", "5 Minutes", "Never")
+                    IOSSettingsActionRow(
+                        title = "Speaking Pauses",
+                        subtitle = "How long you can pause before a sentence is finished",
+                        trailingText = pauseLabels[pauses.indexOf(pauseMs).coerceAtLeast(0)],
+                        onClick = {
+                            sheetSpec = IOSActionSheetSpec("Speaking Pauses", pauseLabels, pauses.indexOf(pauseMs)) { i ->
+                                pauseMs = pauses[i]; prefs.dictationPauseMs = pauseMs
+                            }
+                        }
+                    )
+                    IOSSettingsActionRow(
+                        title = "Stop After Silence",
+                        subtitle = "Dictation ends by itself after this much silence; the last seconds are counted down in the bar",
+                        trailingText = stopLabels[stops.indexOf(stopSec).coerceAtLeast(0)],
+                        onClick = {
+                            sheetSpec = IOSActionSheetSpec("Stop After Silence", stopLabels, stops.indexOf(stopSec)) { i ->
+                                stopSec = stops[i]; prefs.dictationAutoStopSec = stopSec
+                            }
+                        }
+                    )
+                }
                 IOSSettingsActionRow(
                     title = "Dictation Commands",
                     showDivider = false,
                     onClick = {
                         alertSpec = IOSAlertSpec(
                             title = "Dictation Commands",
-                            message = "Punctuation: period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\nFormatting: cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\nEditing: delete word, select all, clear all.\n\nStop: tap the mic, say “stop dictation”, or stay silent for 30 seconds."
+                            message = "Punctuation: period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\nFormatting: cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\nEditing: delete word, select all, clear all.\n\nStop: tap the mic, say “stop dictation”, or stay silent for 60 seconds."
                         )
                     }
                 )

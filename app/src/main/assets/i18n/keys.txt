@@ -91,7 +91,7 @@ Offline dictation is ready
 Download failed — check your connection
 Capitalize the first word of each dictated sentence
 Dictation Commands
-Punctuation: period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\nFormatting: cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\nEditing: delete word, select all, clear all.\n\nStop: tap the mic, say “stop dictation”, or stay silent for 30 seconds.
+Punctuation: period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\nFormatting: cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\nEditing: delete word, select all, clear all.\n\nStop: tap the mic, say “stop dictation”, or stay silent for 60 seconds.
 Languages & Layouts
 Keyboards
 Add more than one to get the globe key
@@ -760,3 +760,17 @@ Set up an AI service (Writing Tools) to translate with natural grammar; until th
 ! and ? Beside the Letters
 German keyboard: an exclamation mark left of Y and a question mark right of M fill the gaps in the bottom letter row
 Listening…
+Short (1.5 s)
+Normal (2.5 s)
+Long (4 s)
+Very Long (6 s)
+30 Seconds
+1 Minute
+2 Minutes
+5 Minutes
+Speaking Pauses
+How long you can pause before a sentence is finished
+Stop After Silence
+Dictation ends by itself after this much silence; the last seconds are counted down in the bar
+Processing…
+Stops in {0} s

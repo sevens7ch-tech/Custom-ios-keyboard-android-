@@ -579,6 +579,16 @@ class KeyboardPreferences(context: Context) {
         get() = prefs.getBoolean("punct_in_letter_row", true)
         set(value) = prefs.edit().putBoolean("punct_in_letter_row", value).apply()
 
+    /** Dictation: a pause this long (ms) finishes a phrase. */
+    var dictationPauseMs: Int
+        get() = prefs.getInt("dictation_pause_ms", 2500)
+        set(value) = prefs.edit().putInt("dictation_pause_ms", value).apply()
+
+    /** Dictation stops by itself after this many seconds of silence; 0 = only when you stop it. */
+    var dictationAutoStopSec: Int
+        get() = prefs.getInt("dictation_auto_stop_sec", 60)
+        set(value) = prefs.edit().putInt("dictation_auto_stop_sec", value).apply()
+
     /** How many words the prediction bar shows (3, 4 or 5). */
     var suggestionCount: Int
         get() = prefs.getInt("suggestion_count", 3).coerceIn(3, 5)

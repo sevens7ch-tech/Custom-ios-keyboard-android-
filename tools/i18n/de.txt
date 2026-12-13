@@ -91,7 +91,7 @@ Offline-Diktat ist bereit
 Download fehlgeschlagen – prüfe deine Verbindung
 Schreibt das erste Wort jedes diktierten Satzes groß
 Diktierbefehle
-Satzzeichen: Punkt, Komma, Ausrufezeichen, Fragezeichen, Doppelpunkt, Semikolon, Klammer auf / Klammer zu, Anführungszeichen / Anführungszeichen zu, Dollarzeichen, Eurozeichen, Prozentzeichen, Hashtag.\n\nFormatierung: Großschreibung, Großschreibung an / aus, alles groß, alles groß an / aus, Kleinschreibung an / aus, kein Leerzeichen, kein Leerzeichen an / aus, neue Zeile, neuer Absatz.\n\nBearbeiten: Wort löschen, alles auswählen, alles löschen.\n\nStopp: Mikrofon tippen, „Diktat beenden“ sagen oder 30 Sekunden still sein. (Die englischen Befehle funktionieren auch.)
+Satzzeichen: Punkt, Komma, Ausrufezeichen, Fragezeichen, Doppelpunkt, Semikolon, Klammer auf / Klammer zu, Anführungszeichen / Anführungszeichen zu, Dollarzeichen, Eurozeichen, Prozentzeichen, Hashtag.\n\nFormatierung: Großschreibung, Großschreibung an / aus, alles groß, alles groß an / aus, Kleinschreibung an / aus, kein Leerzeichen, kein Leerzeichen an / aus, neue Zeile, neuer Absatz.\n\nBearbeiten: Wort löschen, alles auswählen, alles löschen.\n\nStopp: Mikrofon tippen, „Diktat beenden“ sagen oder 60 Sekunden still sein. (Die englischen Befehle funktionieren auch.)
 Sprachen und Layouts
 Tastaturen
 Füge mehr als eine hinzu, um die Globustaste zu bekommen
@@ -760,3 +760,17 @@ Richte einen KI-Dienst ein (Schreibwerkzeuge), um mit natürlicher Grammatik zu 
 ! und ? neben den Buchstaben
 Deutsche Tastatur: Ein Ausrufezeichen links vom Y und ein Fragezeichen rechts vom M füllen die Lücken in der unteren Buchstabenreihe
 Höre zu … (tippen zum Beenden)
+Kurz (1,5 s)
+Normal (2,5 s)
+Lang (4 s)
+Sehr lang (6 s)
+30 Sekunden
+1 Minute
+2 Minuten
+5 Minuten
+Sprechpausen
+Wie lange du pausieren kannst, bevor ein Satz abgeschlossen wird
+Beenden nach Stille
+Das Diktat endet nach so viel Stille von selbst; die letzten Sekunden werden in der Leiste heruntergezählt
+Verarbeite …
+Stoppt in {0} s

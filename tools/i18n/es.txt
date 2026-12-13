@@ -91,7 +91,7 @@ El dictado sin conexión está listo
 Error en la descarga — revisa tu conexión
 Pone en mayúscula la primera palabra de cada frase dictada
 Comandos de dictado
-Puntuación: period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\nFormato: cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\nEdición: delete word, select all, clear all.\n\nParar: toca el micrófono, di «stop dictation» o quédate en silencio 30 segundos. (Los comandos se dicen en inglés.)
+Puntuación: period, comma, exclamation point, question mark, dollar sign, open / close parenthesis, quote / end quote, colon, semicolon, hashtag.\n\nFormato: cap, caps on / off, all caps, all caps on / off, no caps on / off, no space, no space on / off, new line, new paragraph.\n\nEdición: delete word, select all, clear all.\n\nParar: toca el micrófono, di «stop dictation» o quédate en silencio 60 segundos. (Los comandos se dicen en inglés.)
 Idiomas y distribuciones
 Teclados
 Añade más de uno para tener la tecla del globo
@@ -760,3 +760,17 @@ Configura un servicio de IA (Herramientas de escritura) para traducir con gramá
 ! y ? junto a las letras
 Teclado alemán: un signo de exclamación a la izquierda de la Y y uno de interrogación a la derecha de la M llenan los huecos de la fila inferior
 Escuchando… (toca para parar)
+Corta (1,5 s)
+Normal (2,5 s)
+Larga (4 s)
+Muy larga (6 s)
+30 segundos
+1 minuto
+2 minutos
+5 minutos
+Pausas al hablar
+Cuánto puedes pausar antes de que se cierre una frase
+Parar tras silencio
+El dictado se detiene solo tras este silencio; los últimos segundos se cuentan en la barra
+Procesando…
+Se detiene en {0} s
